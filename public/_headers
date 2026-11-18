@@ -36,6 +36,10 @@ https://portfolio.williamlarsen2005.workers.dev/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
+/projekter/case-20261021d.css
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 /nav-20261021c.css
   ! Cache-Control
   Cache-Control: public, max-age=2592000

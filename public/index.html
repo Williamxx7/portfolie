@@ -63,6 +63,26 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
 
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 200;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .skip-link:focus { left: 0; }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
         body {
             font-family: var(--sans);
             background: var(--paper);
@@ -489,6 +509,8 @@
             font-family: var(--serif);
             font-size: 1.4rem;
             font-weight: 400;
+            font-variant-numeric: lining-nums;
+            font-feature-settings: "lnum" 1, "onum" 0;
             margin-bottom: 0.25rem;
             color: var(--ink);
         }
@@ -556,7 +578,7 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 0;
             border: 1px solid var(--paper-mid);
         }
@@ -826,6 +848,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#om">Spring til indhold</a>
+
 <header class="wx-header">
   <div class="wx-header-inner">
     <a class="wx-logo" href="/">WX7</a>
@@ -859,7 +883,7 @@
                 <span style="display:block; margin-top: 0.2em;">&amp; fotografering</span>
             </h1>
                 <p class="hero-desc">
-                    Cybersikkerhedsstuderende med passion for sikre systemer, AI og fotografering. 
+                    Læser Cyber- og Computerteknologi på AAU København, hvor jeg arbejder med netværkssikkerhed, SIEM og programmering.
                 </p>
                 <div class="hero-actions">
                     <a href="#uddannelse" class="btn-ghost">Uddannelse</a>
@@ -905,23 +929,23 @@
             <div class="about-grid reveal" style="transition-delay: 0.1s">
                 <div class="about-card">
                     <div class="about-card-num">01</div>
-                    <h3 class="about-card-title">Cybersecurity</h3>
-                    <p class="about-card-text">Netværkssikkerhed, penetration testing og sikker systemdesign. Studerer Cyber &amp; Computer Technology på AAU.</p>
+                    <h3 class="about-card-title">Cybersikkerhed</h3>
+                    <p class="about-card-text">Netværkssikkerhed, penetration testing og sikker systemdesign. Arbejder med Wazuh SIEM, loganalyse og hærdning af egne systemer.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-num">02</div>
-                    <h3 class="about-card-title">IT-udvikling</h3>
-                    <p class="about-card-text">Udvikler bl.a. værktøjer til cybersikkerhed og optimering af arbejdsopgaver.</p>
+                    <h3 class="about-card-title">Udvikling</h3>
+                    <p class="about-card-text">Bygger værktøjer og webapplikationer i Python og JavaScript, blandt andet et sikkerhedstoolkit til portscanning og OSINT.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-num">03</div>
                     <h3 class="about-card-title">AI</h3>
-                    <p class="about-card-text">AI-udvikling af applikationer og hjemmesider.</p>
+                    <p class="about-card-text">Bygger AI-assistenter og bruger sprogmodeller i den daglige udvikling, blandt andet chat-assistenten på denne side.</p>
                 </div>
                 <div class="about-card">
                     <div class="about-card-num">04</div>
                     <h3 class="about-card-title">Fotografering</h3>
-                    <p class="about-card-text">Event-, portræt- og bryllupsfotografering.</p>
+                    <p class="about-card-text">Bryllup, forlovelse, sport, portræt og event for private og virksomheder.</p>
                 </div>
             </div>
         </div>
@@ -980,7 +1004,7 @@
                     <div class="tl-date">2020 — nu</div>
                     <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
                     <div class="tl-body">
-                        <h3 class="tl-title">Pho2.one</h3>
+                        <h3 class="tl-title">PHO2ONE</h3>
                         <p class="tl-subtitle">Selvstændig eventfotograf</p>
                         <ul class="tl-list">
                             <li>Driver eventfotografi-firma med ansvar for deadlines og levering.</li>
@@ -1012,10 +1036,12 @@
             <div class="skills-domains reveal" style="transition-delay: 0.1s">
 
                 <div class="domain-col">
-                    <p class="domain-title">Cybersecurity</p>
+                    <p class="domain-title">Cybersikkerhed</p>
                     <div class="domain-tags">
                         <span class="dtag">Network Security</span>
                         <span class="dtag">Penetration Testing</span>
+                        <span class="dtag">Wazuh SIEM</span>
+                        <span class="dtag">Loganalyse</span>
                         <span class="dtag">Kryptografi</span>
                         <span class="dtag">Linux</span>
                         <span class="dtag">CTF</span>
@@ -1035,13 +1061,15 @@
                 </div>
 
                 <div class="domain-col">
-                    <p class="domain-title">Web & Udvikling</p>
+                    <p class="domain-title">Web & drift</p>
                     <div class="domain-tags">
                         <span class="dtag">HTML / CSS</span>
                         <span class="dtag">Git</span>
                         <span class="dtag">GitHub Actions</span>
-                        <span class="dtag">Linux Admin</span>
+                        <span class="dtag">Serverdrift</span>
+                        <span class="dtag">Docker</span>
                         <span class="dtag">PostgreSQL</span>
+                        <span class="dtag">Cloudflare Workers</span>
                         <span class="dtag">Thymeleaf</span>
                     </div>
                 </div>
@@ -1049,8 +1077,9 @@
                 <div class="domain-col">
                     <p class="domain-title">AI</p>
                     <div class="domain-tags">
-                        <span class="dtag">Prompt Engineering</span>
-                        <span class="dtag">AI Agenter</span>
+                        <span class="dtag">Sprogmodeller</span>
+                        <span class="dtag">AI-agenter</span>
+                        <span class="dtag">Prompt engineering</span>
                     </div>
                 </div>
 
@@ -1100,6 +1129,10 @@
                     <a href="mailto:william@aekko.com" class="contact-value">william@aekko.com</a>
                 </div>
                 <div class="contact-card">
+                    <p class="contact-type">Telefon</p>
+                    <a href="tel:+4522417026" class="contact-value">+45 22 41 70 26</a>
+                </div>
+                <div class="contact-card">
                     <p class="contact-type">LinkedIn</p>
                     <a href="https://linkedin.com/in/william-larsen-5b12002a0/" target="_blank" class="contact-value">linkedin.com/in/william-larsen</a>
                 </div>
@@ -1122,6 +1155,7 @@
             <a href="https://github.com/Williamxx7">GitHub</a>
             <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
             <a href="mailto:william@aekko.com">Email</a>
+            <a href="tel:+4522417026">+45 22 41 70 26</a>
         </nav>
     </footer>
 
