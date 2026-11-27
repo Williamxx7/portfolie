@@ -172,12 +172,12 @@
       ".pw canvas{image-rendering:pixelated;image-rendering:crisp-edges}" +
       ".pw.pw-live canvas{animation:pw-bob 1.4s steps(1,end) infinite}" +
       "@keyframes pw-bob{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(calc(var(--pw-px) * -1))}}" +
-      ".pixel-chat{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:flex;flex-direction:column;align-items:center;gap:6px}" +
-      ".pixel-chat-bubble{position:relative;max-width:220px;padding:9px 12px;background:#fffdf9;color:#1a1917;border:2px solid #1a1917;box-shadow:3px 3px 0 #d5d9de;font:500 12px/1.35 'DM Sans',system-ui,sans-serif;text-align:center;border-radius:0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}" +
+      ".pixel-chat{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:6px}" +
+      ".pixel-chat-bubble{position:relative;max-width:190px;padding:9px 12px;background:#fffdf9;color:#1a1917;border:2px solid #1a1917;box-shadow:3px 3px 0 #d5d9de;font:500 12px/1.35 'DM Sans',system-ui,sans-serif;text-align:center;border-radius:0;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}" +
       ".pixel-chat-bubble.is-visible{opacity:1;visibility:visible;transform:translateY(0)}" +
-      ".pixel-chat-bubble::after{content:'';position:absolute;left:50%;bottom:-9px;width:12px;height:12px;background:#fffdf9;border-right:2px solid #1a1917;border-bottom:2px solid #1a1917;transform:translateX(-50%) rotate(45deg);box-shadow:2px 2px 0 #d5d9de}" +
+      ".pixel-chat-bubble::after{content:'';position:absolute;left:auto;right:18px;bottom:-9px;width:12px;height:12px;background:#fffdf9;border-right:2px solid #1a1917;border-bottom:2px solid #1a1917;transform:rotate(45deg);box-shadow:2px 2px 0 #d5d9de}" +
       "@media(prefers-reduced-motion:reduce){.pixel-chat-bubble{transition:none}}" +
-      "@media(max-width:520px){.pixel-chat-bubble{max-width:168px;padding:7px 9px;font-size:11px}}" +
+      "@media(max-width:520px){.pixel-chat-bubble{max-width:148px;padding:7px 9px;font-size:11px}}" +
       ".pw.pw-jump{animation:pw-jump .5s steps(1,end)}" +
       "@keyframes pw-jump{0%,100%{transform:translateY(0)}20%,80%{transform:translateY(calc(var(--pw-px) * -2))}40%,60%{transform:translateY(calc(var(--pw-px) * -4))}}" +
       ".pw-flash canvas{filter:brightness(1.8)}";
