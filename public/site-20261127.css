@@ -213,7 +213,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.15; }
 
 .hero {
   position: relative;
-  padding-block: clamp(64px, 9vw, 112px) clamp(56px, 7vw, 88px);
+  padding-block: clamp(32px, 4.5vw, 60px) clamp(48px, 6vw, 80px);
   overflow: hidden;
 }
 
@@ -273,7 +273,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.15; }
 
 .hero-portrait {
   margin: 0 0 0 auto;
-  max-width: 340px;
+  max-width: 300px;
 }
 
 .portrait-frame {
@@ -732,7 +732,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.15; }
 
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: var(--sp-6); }
-  .hero-portrait { max-width: 300px; margin-left: 0; margin-right: auto; }
+  .hero-portrait { max-width: 270px; margin-left: 0; margin-right: auto; }
   .bg-grid { grid-template-columns: 1fr; gap: var(--sp-6); }
   .contact { grid-template-columns: 1fr; }
 }
@@ -742,6 +742,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); line-height: 1.15; }
   .skill-row { grid-template-columns: 1fr; gap: var(--sp-3); }
   .skill-row h3 { padding-top: 0; }
   .hero-actions .btn { flex: 1 1 100%; }
+  .hero-portrait { max-width: 240px; }
 
   .status-strip { grid-template-columns: 1fr 1fr; }
   .status-strip > div { padding: 0.85rem 0.9rem; }
