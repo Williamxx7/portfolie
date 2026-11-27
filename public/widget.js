@@ -82,8 +82,8 @@
   .p2-root.open .p2-panel { display: flex; }
   .p2-root.open .p2-btn { display: none; }
   .p2-root.p2-hide-button .p2-btn { display: none; }
-  .p2-root.p2-pixel-trigger { bottom: 160px; }
-  .p2-root.p2-pixel-trigger .p2-panel { height: min(520px, calc(100dvh - 180px)); }
+  .p2-root.p2-pixel-trigger { bottom: 128px; }
+  .p2-root.p2-pixel-trigger .p2-panel { height: min(520px, calc(100dvh - 148px)); }
   .p2-head {
     display: flex;
     justify-content: space-between;
