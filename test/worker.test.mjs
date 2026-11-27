@@ -41,7 +41,7 @@ test("photography on the main domain redirects to the subdomain", async () => {
 
 test("photography host maps pages to the /fotografi folder", async () => {
   const cases = [
-    ["https://foto.williamlarsen.dk/", "/fotografi/index.html"],
+    ["https://foto.williamlarsen.dk/", "/fotografi/"],
     ["https://foto.williamlarsen.dk/bryllup/", "/fotografi/bryllup/"],
     ["https://foto.williamlarsen.dk/style-20261030.css", "/fotografi/style-20261030.css"],
     ["https://foto.williamlarsen.dk/fotografi/bryllup/", "/fotografi/bryllup/"]

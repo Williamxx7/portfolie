@@ -19,7 +19,7 @@ function isShared(pathname) {
 function fotoAssetPath(pathname) {
   if (isShared(pathname)) return pathname;
   if (pathname.startsWith("/fotografi/")) return pathname;
-  if (pathname === "/") return "/fotografi/index.html";
+  if (pathname === "/") return "/fotografi/";
   return `/fotografi${pathname}`;
 }
 
