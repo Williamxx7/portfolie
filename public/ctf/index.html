@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://williamlarsen.dk/image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+<meta property="og:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
 <meta property="og:url" content="https://williamlarsen.dk/ctf/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="da_DK">
@@ -18,16 +18,17 @@
 <meta name="twitter:title" content="CTF & writeups | William Larsen">
 <meta name="twitter:description" content="Praktisk cybersikkerhed fra Campfire og TryHackMe.">
 <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
 <meta name="theme-color" content="#8b6c4f">
 <title>CTF & writeups | William Larsen</title>
 <link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/projekter/case-20261021b.css">
 <link rel="stylesheet" href="/ctf/ctf.css">
-<link rel="stylesheet" href="/nav-20261021c.css">
+<link rel="stylesheet" href="/nav-20261127.css">
+<link rel="stylesheet" href="/theme-20261127.css">
 <script src="/nav-20261021.js" defer></script>
 <script type="application/ld+json">
 {
@@ -66,6 +67,17 @@
         "description": "Exploitation-opgave med Shellshock og privilege escalation via overlayfs.",
         "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
       }
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "item": {
+        "@type": "TechArticle",
+        "name": "Who Left a Clue",
+        "url": "https://williamlarsen.dk/ctf/who-left-a-clue/",
+        "description": "OSINT og web-enumerering med base64, EXIF, binwalk og ffuf.",
+        "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
+      }
     }
   ]
 }
@@ -74,17 +86,15 @@
 <body>
 <header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
       <a href="/">Forside</a>
       <a href="/projekter/">Projekter</a>
-      <a href="/fotografi/">Fotografi</a>
       <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/" class="is-active" aria-current="page">CTF</a>
-      <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
@@ -97,14 +107,14 @@
   <p class="lead ctf-intro">Capture The Flag-opgaver er min praktiske træning i netværk, exploitation og analyse. Her samler jeg writeups med fokus på metoden og det, jeg lærte undervejs.</p>
 
   <div class="ctf-stats" aria-label="Overblik">
-    <div class="ctf-stat"><strong>2</strong><span>offentlige writeups</span></div>
+    <div class="ctf-stat"><strong>3</strong><span>offentlige writeups</span></div>
     <div class="ctf-stat"><strong>Campfire</strong><span>første platform</span></div>
     <div class="ctf-stat"><strong>TryHackMe</strong><span>seneste platform</span></div>
   </div>
 
   <div class="ctf-filters" role="group" aria-label="Filtrér efter platform">
-    <button class="ctf-filter active" type="button" data-platform="alle" aria-pressed="true">Alle (2)</button>
-    <button class="ctf-filter" type="button" data-platform="campfire" aria-pressed="false">Campfire (1)</button>
+    <button class="ctf-filter active" type="button" data-platform="alle" aria-pressed="true">Alle (3)</button>
+    <button class="ctf-filter" type="button" data-platform="campfire" aria-pressed="false">Campfire (2)</button>
     <button class="ctf-filter" type="button" data-platform="tryhackme" aria-pressed="false">TryHackMe (1)</button>
   </div>
 
@@ -121,6 +131,21 @@
         <h2 class="ctf-title">0day</h2>
         <p class="ctf-desc">Shellshock i en CGI-tjeneste giver en shell, og en gammel kernel giver root via overlayfs.</p>
         <div class="ctf-tags"><span>Shellshock</span><span>Privilege Escalation</span><span>Bash</span><span>Overlayfs</span></div>
+        <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup →</strong></div>
+      </div>
+    </a>
+    <a class="ctf-card" href="/ctf/who-left-a-clue/" data-platform="campfire">
+      <div class="ctf-cover" aria-hidden="true">
+        <div class="ctf-cover-top"><span>Campfire CTF</span><span>OSINT / Web</span></div>
+        <pre><span class="prompt">$</span> exiftool bil2.jpg
+<span class="prompt">$</span> seq 0 9999 &gt; cpr.txt
+<span class="prompt">$</span> ffuf -u TARGET/cpr/011090-FUZZ</pre>
+      </div>
+      <div class="ctf-body">
+        <span class="ctf-platform">Campfire</span>
+        <h2 class="ctf-title">Who Left a Clue</h2>
+        <p class="ctf-desc">Base64 i et blogindlæg, EXIF og en zipfil bag et JPEG giver login, og fødselsdagen brute-forces til et CPR-nummer.</p>
+        <div class="ctf-tags"><span>OSINT</span><span>EXIF</span><span>ffuf</span><span>Web</span></div>
         <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup →</strong></div>
       </div>
     </a>
@@ -148,10 +173,8 @@
   <span>© 2026 William Larsen</span>
   <div class="footer-links">
     <a href="/projekter/">Projekter</a>
-    <a href="/fotografi/">Fotografi</a>
     <a href="/certifikater/">Certifikater</a>
     <a href="/ctf/">CTF</a>
-    <a href="https://lab.williamlarsen.dk/">Lab</a>
     <a href="https://github.com/Williamxx7">GitHub</a>
     <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
     <a href="tel:+4522417026">+45 22 41 70 26</a>

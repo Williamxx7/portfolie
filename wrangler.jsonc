@@ -9,10 +9,12 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "williamlarsen.dk", "custom_domain": true },
+    { "pattern": "foto.williamlarsen.dk", "custom_domain": true },
     { "pattern": "portfolio.williamlarsen.dk", "custom_domain": true },
     { "pattern": "www.williamlarsen.dk", "custom_domain": true }
   ],

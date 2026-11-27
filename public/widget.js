@@ -26,14 +26,16 @@
 
   var css = `
   .p2-root {
-    --p2-bg: #faf9f7;
-    --p2-ink: #1a1917;
-    --p2-muted: #6b6760;
-    --p2-line: #e8e5e0;
-    --p2-accent: #8b6c4f;
-    --p2-accent-ink: #faf9f7;
-    --p2-user: #8b6c4f;
-    --p2-bot: #f3f1ed;
+    /* Falls back to the light palette on pages without theme tokens. */
+    --p2-bg: var(--surface, #faf9f7);
+    --p2-ink: var(--text, #1a1917);
+    --p2-muted: var(--muted, #6b6760);
+    --p2-line: var(--line, #e8e5e0);
+    --p2-accent: var(--accent, #8b6c4f);
+    --p2-accent-ink: var(--bg, #faf9f7);
+    --p2-user: var(--accent, #8b6c4f);
+    --p2-bot: var(--surface-2, #f3f1ed);
+    --p2-head: var(--surface-2, #fffdf9);
     position: fixed;
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
@@ -89,7 +91,7 @@
     gap: 8px;
     padding: 14px 16px;
     border-bottom: 1px solid var(--p2-line);
-    background: #fffdf9;
+    background: var(--p2-head, #fffdf9);
   }
   .p2-title { font-weight: 600; }
   .p2-sub {
@@ -139,11 +141,11 @@
     gap: 8px;
     padding: 12px;
     border-top: 1px solid var(--p2-line);
-    background: #fffdf9;
+    background: var(--p2-head, #fffdf9);
   }
   .p2-footnote {
     padding: 0 12px 10px;
-    background: #fffdf9;
+    background: var(--p2-head, #fffdf9);
     color: var(--p2-muted);
     font-size: 10px;
     line-height: 1.4;

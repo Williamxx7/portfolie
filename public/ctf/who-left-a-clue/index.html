@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Writeup af Campfire-opgaven Who Left a Clue. Base64 i et blogindlæg, EXIF og binwalk på billeder, login, og ffuf mod CPR-API'et med seq-genererede kandidater.">
+<link rel="canonical" href="https://williamlarsen.dk/ctf/who-left-a-clue/">
+<meta property="og:title" content="Who Left a Clue — CTF-writeup | William Larsen">
+<meta property="og:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
+<meta property="og:image" content="https://williamlarsen.dk/image.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
+<meta property="og:url" content="https://williamlarsen.dk/ctf/who-left-a-clue/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="da_DK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Who Left a Clue — CTF-writeup | William Larsen">
+<meta name="twitter:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
+<meta name="twitter:image" content="https://williamlarsen.dk/image.png">
+<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
+<meta name="theme-color" content="#8b6c4f">
+<title>Who Left a Clue — CTF-writeup | William Larsen</title>
+<link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/projekter/case-20261021b.css">
+<link rel="stylesheet" href="/ctf/ctf.css">
+<link rel="stylesheet" href="/nav-20261127.css">
+<link rel="stylesheet" href="/theme-20261127.css">
+<script src="/nav-20261021.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Who Left a Clue — CTF-writeup",
+  "description": "OSINT og web med base64, EXIF, binwalk, login og ffuf mod et CPR-API.",
+  "url": "https://williamlarsen.dk/ctf/who-left-a-clue/",
+  "inLanguage": "da-DK",
+  "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" },
+  "publisher": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" },
+  "about": ["Capture The Flag", "OSINT", "EXIF", "ffuf", "Web enumeration"],
+  "isPartOf": { "@type": "CollectionPage", "name": "CTF & writeups", "url": "https://williamlarsen.dk/ctf/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://williamlarsen.dk/" },
+    { "@type": "ListItem", "position": 2, "name": "CTF & writeups", "item": "https://williamlarsen.dk/ctf/" },
+    { "@type": "ListItem", "position": 3, "name": "Who Left a Clue", "item": "https://williamlarsen.dk/ctf/who-left-a-clue/" }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="wx-header">
+  <div class="wx-header-inner">
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
+      <a href="/">Forside</a>
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/" class="is-active" aria-current="page">CTF</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="breadcrumbs" aria-label="Brødkrumme">
+    <a href="/">Forside</a><span>/</span><a href="/ctf/">CTF</a><span>/</span><span>Who Left a Clue</span>
+  </nav>
+  <p class="eyebrow">Campfire · writeup</p>
+  <h1>Who Left a Clue</h1>
+  <p class="lead">En opgave hvor svarene ikke lå i sårbarheder, men i det folk glemmer at rydde op efter: base64 i et blogindlæg, EXIF i et billede og en zipfil gemt bag et JPEG. Adgangen til bloggen gav en fødselsdag, og den blev brugt til at brute-force et CPR-nummer og trække resten ud af to API-endpoints.</p>
+  <div class="meta-row">
+    <span class="meta-chip live">Løst</span>
+    <span class="meta-chip">OSINT / Web</span>
+    <span class="meta-chip">Campfire</span>
+    <span class="meta-chip">2026</span>
+  </div>
+  <div class="tech-tags">
+    <span>base64</span>
+    <span>EXIF</span>
+    <span>binwalk</span>
+    <span>seq</span>
+    <span>ffuf</span>
+    <span>curl</span>
+  </div>
+
+  <div class="writeup-note">Flags er fjernet fra denne offentlige version, og personoplysninger er udeladt eller skrevet som REDACTED. Alle data i opgaven er fiktive.</div>
+
+  <article class="writeup-body">
+    <h2>Opgaven</h2>
+    <p>Der var et blogsite og et tilhørende API. Målet var at finde oplysninger om en bestemt person og til sidst flaget.</p>
+    <p>Jeg arbejdede i Campfires browser-lab, så alle kommandoer nedenfor blev kørt i den medfølgende terminal. Det betød ingen lokal opsætning, men til gengæld et begrænset sæt værktøjer, hvor <code>curl</code>, <code>exiftool</code>, <code>binwalk</code> og <code>ffuf</code> var dem, jeg endte med at bruge.</p>
+
+    <h2>1. Base64 i blogindlægget</h2>
+    <p>Det første fund var i selve indholdet. I et af blogindlæggene stod en lang base64-streng som en del af en URL. En kodet streng i teksten er et af de første steder, man bør kigge.</p>
+<pre><code>printf 'BASE64_STRENG' | base64 -d</code></pre>
+    <p>Det gav forfatterens fulde navn og det første flag. Base64 er ikke kryptering, og strengen var ikke sværere at læse end ren tekst, hvis man lige tager et sekund på den.</p>
+
+    <h2>2. Billederne</h2>
+    <p>Næste skridt var at hente billederne fra bloggens <code>/static/img/</code> og se på dem. Et af dem gav svar direkte i metadata.</p>
+<pre><code>mkdir -p ~/wac &amp;&amp; cd ~/wac
+curl -sS -O http://TARGET/static/img/bil2.jpg
+exiftool bil2.jpg</code></pre>
+    <p>EXIF indeholdt et <code>Author</code>-felt med forfatterens mailadresse og et <code>User Comment</code>-felt med det andet flag. Metadata er et af de mest oversete steder at lede, og her stod svaret i klartekst.</p>
+    <p>Et andet billede havde en zipfil gemt efter selve JPEG-dataene, altså en polyglot-fil, der er både gyldigt billede og arkiv.</p>
+<pre><code>binwalk -e bil.jpg
+ls _bil.jpg.extracted/
+cat _bil.jpg.extracted/password.txt</code></pre>
+    <p>Filen indeholdt genbrugte passwords til flere tjenester, blandt andet bloggen og mailen. Det er et godt eksempel på, hvorfor genbrug er farligt: et enkelt læk giver adgang flere steder.</p>
+
+    <h2>3. Login og profil</h2>
+    <p>Login-formularen havde feltet <code>username</code>, men var mærket "Email", så mailadressen var brugernavnet. Med mail fra EXIF og password fra <code>password.txt</code> kom jeg ind.</p>
+<pre><code>curl -sS -c /tmp/ck -b /tmp/ck \
+  --data-urlencode "username=REDACTED" \
+  --data-urlencode "password=REDACTED" \
+  http://TARGET/login -o /dev/null -w "%{http_code}\n"
+
+curl -sS -b /tmp/ck http://TARGET/profile</code></pre>
+    <p>En <code>302</code> og en gyldig session gav adgang til profilen med brugernavn, fødselsdag, arbejdsgiver og det tredje flag. Flaget var i sig selv et hint om udbedringen, da det pegede på manglende to-faktor.</p>
+    <p>Den vigtigste oplysning her var fødselsdagen, fordi den udgør første halvdel af et CPR-nummer.</p>
+
+    <h2>4. Brute force af CPR-nummeret</h2>
+    <p>Et CPR-nummer har formen <code>DDMMYY-XXXX</code>. Med fødselsdagen kendt fra profilen var de første seks cifre givet, og tilbage var 10.000 kombinationer. Det er et lille nok søgerum til, at en almindelig ordbogsfil med tal kan bruges.</p>
+<pre><code>seq 0 9999 &gt; cpr.txt
+
+ffuf -u http://TARGET/cpr/011090-FUZZ \
+     -w cpr.txt \
+     -mc all \
+     -fs 27 \
+     -t 20</code></pre>
+    <p>To detaljer gjorde resultatet brugbart:</p>
+    <ul>
+      <li><code>seq 0 9999</code> genererer de fire sidste cifre som en almindelig ordbog, så <code>ffuf</code> kan bruge den direkte.</li>
+      <li><code>-fs 27</code> filtrerer de svar væk, der er 27 tegn lange. Det er præcis længden på <code>{"error":"User not found"}</code>, så kun de poster, der faktisk findes, bliver vist.</li>
+    </ul>
+    <p>Alternativt kan <code>-fw 1</code> bruges, som filtrerer på ord-antal i stedet. Det er mere robust, hvis fejlteksten en dag ændrer sig. Det gav CPR-nummeret på den person, profilen tilhørte.</p>
+
+    <h2>5. Fra CPR til brugernavn til flag</h2>
+    <p>API'et havde to endpoints og ingen adgangskontrol.</p>
+<pre><code>GET /cpr/&lt;cpr_number&gt;
+GET /user/&lt;username&gt;</code></pre>
+    <p>Først blev CPR-nummeret slået op, hvilket gav brugernavnet.</p>
+<pre><code>curl -sS http://TARGET/cpr/011090-XXXX
+curl -sS http://TARGET/user/BRUGERNAVN | python3 -m json.tool</code></pre>
+    <p>Det andet opslag gav de detaljerede data og flaget. Kæden er kort: fødselsdag fra profilen, CPR via brute force, brugernavn via CPR-endpointet, og flag via bruger-endpointet.</p>
+
+    <h2>Hvad jeg lærte</h2>
+    <p>Ingen af fundene krævede en exploit. De krævede, at man kiggede de steder, folk glemmer: i sidekilden, i metadata og i filer, der ligger i webroden. Det er også derfor, opgaven er god træning frem for bare sjov.</p>
+    <p>Den anden lærdom er om søgerum. Da fødselsdagen var kendt, var der kun 10.000 kandidater tilbage, og det er små nok til at køre igennem på under et minut. Det er samme princip som ved brugernavne med tal-suffix: kend formatet, og søgningen bliver pludselig overskuelig.</p>
+    <p>Den tredje er, at <code>ffuf</code> ikke kun er til mapper og filer. Den kan lige så godt bruges mod et API, hvor parameteren er en identifikator.</p>
+
+    <h2>Udbedring</h2>
+    <p>Scenariet viser fem konkrete svagheder, som alle har enkle modtræk.</p>
+    <ul>
+      <li><strong>Følsomme data i metadata og filer.</strong> Fjern EXIF ved publicering, og læg aldrig backups eller passwordlister i webroden.</li>
+      <li><strong>Kodede hemmeligheder i indhold.</strong> Base64 er ikke beskyttelse. Behandl det som klartekst.</li>
+      <li><strong>Genbrug af passwords.</strong> Et læk et sted må ikke give adgang andre steder. Brug en password manager.</li>
+      <li><strong>API uden adgangskontrol.</strong> Kræv autentifikation, begræns svaret til det nødvendige, og log opslag.</li>
+      <li><strong>Ingen to-faktor.</strong> Netop det flaget pegede på.</li>
+    </ul>
+    <p>Derudover bør et API med personoplysninger rate-limites og overvåges, så masseopslag opdages. Her var 10.000 requests nok til at finde en post, og det burde være synligt i loggene.</p>
+  </article>
+
+  <div class="writeup-footer">
+    <a href="/ctf/">← Alle CTF-writeups</a>
+    <span class="note">Flags er fjernet. Personoplysninger er udeladt eller skrevet som REDACTED.</span>
+  </div>
+</main>
+<footer class="site-footer">
+  <span>© 2026 William Larsen</span>
+  <div class="footer-links">
+    <a href="/projekter/">Projekter</a>
+    <a href="https://foto.williamlarsen.dk/">Fotografi</a>
+    <a href="/certifikater/">Certifikater</a>
+    <a href="/ctf/">CTF</a>
+    <a href="https://github.com/Williamxx7">GitHub</a>
+    <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+    <a href="tel:+4522417026">+45 22 41 70 26</a>
+  </div>
+</footer>
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
+</body>
+</html>

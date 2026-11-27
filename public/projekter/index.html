@@ -3,1202 +3,368 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projekter fra William Larsen. Se studieprojekter og personlige projekter.">
+
+    <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <meta name="description" content="Alle projekter og lab-værktøjer fra William Larsen: sikkerhed, homelab, uddannelsesprojekter og små værktøjer der kører i browseren.">
     <link rel="canonical" href="https://williamlarsen.dk/projekter/">
+
     <meta property="og:title" content="Projekter — William Larsen">
-    <meta property="og:description" content="Projekter fra William Larsen. Se studieprojekter og personlige projekter.">
+    <meta property="og:description" content="Alle projekter og lab-værktøjer: sikkerhed, homelab, uddannelsesprojekter og små værktøjer der kører i browseren.">
     <meta property="og:image" content="https://williamlarsen.dk/image.png">
-    <meta property="og:image:width" content="2400">
-    <meta property="og:image:height" content="1260">
-    <meta property="og:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
     <meta property="og:url" content="https://williamlarsen.dk/projekter/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="William Larsen">
     <meta property="og:locale" content="da_DK">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projekter — William Larsen">
-    <meta name="twitter:description" content="Projekter fra William Larsen. Se studieprojekter og personlige projekter.">
+    <meta name="twitter:description" content="Alle projekter og lab-værktøjer: sikkerhed, homelab, uddannelsesprojekter og små værktøjer der kører i browseren.">
     <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-    <meta name="twitter:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
-    <meta name="theme-color" content="#8b6c4f">
+
+    <meta name="theme-color" content="#16191c">
     <title>Projekter — William Larsen</title>
     <link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ink: #1a1917;
-            --ink-soft: #6b6760;
-            --ink-faint: #b0ada8;
-            --paper: #faf9f7;
-            --paper-warm: #f3f1ed;
-            --paper-mid: #e8e5e0;
-            --accent: #8b6c4f;
-            --accent-light: #c4a882;
-            --serif: 'Cormorant Garamond', Georgia, serif;
-            --sans: 'DM Sans', system-ui, sans-serif;
-            --max: 1100px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--sans);
-            background: var(--paper);
-            color: var(--ink);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* NAV */
-        header {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 1.5rem 5%;
-            background: rgba(250, 249, 247, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--paper-mid);
-        }
-
-        nav {
-            max-width: var(--max);
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: var(--serif);
-            font-size: 1.25rem;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            color: var(--ink);
-            text-decoration: none;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .nav-lab {
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink-soft);
-            text-decoration: none;
-            border: 1px solid var(--paper-mid);
-            padding: 0.35rem 0.85rem;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .nav-lab:hover {
-            border-color: var(--accent-light);
-            color: var(--accent);
-        }
-
-        .nav-lab-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-            display: inline-block;
-        }
-
-        .nav-back {
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: gap 0.2s;
-        }
-
-        .nav-back:hover { gap: 0.8rem; }
-
-        /* PAGE HERO */
-        .page-hero {
-            padding: 4rem 5% 3rem;
-            max-width: var(--max);
-            margin: 0 auto;
-            border-bottom: 1px solid var(--paper-mid);
-        }
-
-        .page-eyebrow {
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .page-eyebrow::before {
-            content: '';
-            display: block;
-            width: 28px;
-            height: 1px;
-            background: var(--accent-light);
-        }
-
-        .page-hero h1 {
-            font-family: var(--serif);
-            font-size: clamp(3rem, 7vw, 5.5rem);
-            font-weight: 300;
-            line-height: 1.05;
-            letter-spacing: -0.01em;
-            margin-bottom: 1.25rem;
-        }
-
-        .page-hero h1 em { font-style: italic; color: var(--accent); }
-
-        .page-hero p {
-            font-size: 1rem;
-            color: var(--ink-soft);
-            max-width: 480px;
-            line-height: 1.75;
-        }
-
-        /* FILTER TABS */
-        .filter-bar {
-            padding: 2.5rem 5% 0;
-            max-width: var(--max);
-            margin: 0 auto;
-        }
-
-        .tabs {
-            display: flex;
-            gap: 0;
-            border-bottom: 1px solid var(--paper-mid);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-        }
-
-        .tabs::-webkit-scrollbar { display: none; }
-
-        .tab-btn {
-            padding: 1rem 1.75rem;
-            background: none;
-            border: none;
-            border-bottom: 2px solid transparent;
-            font-family: var(--sans);
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-soft);
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-bottom: -1px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .tab-btn:hover { color: var(--ink); }
-
-        .tab-btn:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: -2px;
-        }
-
-        .tab-btn.active {
-            color: var(--ink);
-            border-bottom-color: var(--accent);
-        }
-
-        /* SECTIONS */
-        .content-section {
-            padding: 4rem 5%;
-            max-width: var(--max);
-            margin: 0 auto;
-            display: none;
-        }
-
-        .content-section.active { display: block; }
-
-        .section-label {
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent);
-            font-weight: 400;
-            margin-bottom: 2.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .section-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--paper-mid);
-        }
-
-        /* CODE PROJECTS */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0;
-            border: 1px solid var(--paper-mid);
-        }
-
-        .project-card {
-            padding: 2.5rem;
-            border-right: 1px solid var(--paper-mid);
-            border-bottom: 1px solid var(--paper-mid);
-            transition: background 0.2s;
-            position: relative;
-        }
-
-        .project-card:nth-child(even) { border-right: none; }
-        .project-card:nth-last-child(-n+2) { border-bottom: none; }
-        .projects-grid .project-card:nth-last-child(2):nth-child(even) { border-bottom: 1px solid var(--paper-mid); }
-        .project-card:hover { background: var(--paper-warm); }
-
-        .project-group-title {
-            font-family: var(--serif);
-            font-size: 1.25rem;
-            font-weight: 400;
-            letter-spacing: 0.02em;
-            margin: 2.5rem 0 1rem;
-        }
-
-        .project-group-title:first-of-type { margin-top: 0; }
-
-        .project-tag {
-            display: inline-block;
-            font-size: 0.68rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            border: 1px solid var(--accent-light);
-            padding: 0.2rem 0.6rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .project-meta {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .project-meta .project-tag { margin-bottom: 0; }
-
-        .project-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding-top: 0.25rem;
-            font-size: 0.62rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-soft);
-            white-space: nowrap;
-        }
-
-        .project-status::before {
-            content: '';
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--ink-faint);
-        }
-
-        .project-status.live { color: #4a6b53; }
-        .project-status.live::before { background: #5f8a6b; }
-        .project-status.study { color: var(--accent); }
-        .project-status.study::before { background: var(--accent-light); }
-        .project-status.wip { color: #c94f2a; }
-        .project-status.wip::before { background: #c94f2a; }
-
-        .project-title {
-            font-family: var(--serif);
-            font-size: 1.5rem;
-            font-weight: 400;
-            margin-bottom: 0.75rem;
-            line-height: 1.2;
-        }
-
-        .project-desc {
-            font-size: 0.88rem;
-            color: var(--ink-soft);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1.75rem;
-        }
-
-        .stack-tag {
-            font-size: 0.7rem;
-            letter-spacing: 0.06em;
-            background: var(--paper-mid);
-            color: var(--ink-soft);
-            padding: 0.25rem 0.65rem;
-        }
-
-        .project-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
-
-        .project-link {
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            transition: color 0.2s;
-        }
-
-        .project-link:hover { color: var(--accent); }
-        .project-link svg { width: 12px; height: 12px; }
-
-        .project-link.lab-link {
-            color: var(--accent);
-            border: 1px solid var(--accent-light);
-            padding: 0.25rem 0.65rem;
-        }
-
-        .project-link.lab-link:hover { background: var(--paper-warm); }
-
-        .project-card.placeholder { opacity: 0.4; cursor: default; }
-        .project-card.placeholder:hover { background: none; }
-
-        /* PHOTOGRAPHY — masonry */
-        #photo-filters {
-            margin-bottom: 2rem;
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-
-        #photo-filters button {
-            border: 1px solid var(--paper-mid);
-            background: none;
-            padding: 0.45rem 1rem;
-            font-family: var(--sans);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            cursor: pointer;
-            text-transform: uppercase;
-            color: var(--ink-soft);
-            transition: all 0.2s;
-        }
-
-        #photo-filters button:hover { color: var(--ink); border-color: var(--ink-faint); }
-        #photo-filters button.active { border-color: var(--accent); color: var(--accent); }
-
-        /* Masonry via CSS columns */
-        .photo-masonry {
-            columns: 3;
-            column-gap: 3px;
-        }
-
-        @media (max-width: 860px) { .photo-masonry { columns: 2; } }
-        @media (max-width: 480px) { .photo-masonry { columns: 1; } }
-
-        .photo-item {
-            break-inside: avoid;
-            position: relative;
-            display: block;
-            margin-bottom: 3px;
-            overflow: hidden;
-            cursor: pointer;
-            background: var(--paper-warm);
-            /* aspect-ratio sættes dynamisk via JS fra JSON */
-        }
-
-        /* Blur-up placeholder */
-        .photo-item .thumb-blur {
-            position: absolute;
-            inset: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            filter: blur(12px);
-            transform: scale(1.05);
-            transition: opacity 0.5s ease;
-            z-index: 1;
-        }
-
-        .photo-item.loaded .thumb-blur { opacity: 0; }
-
-        .photo-item picture {
-            display: block;
-            width: 100%;
-        }
-
-        .photo-item picture img {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                        opacity 0.5s ease;
-            opacity: 0;
-        }
-
-        .photo-item picture img.loaded { opacity: 1; }
-        .photo-item:hover picture img.loaded { transform: scale(1.03); }
-
-        /* Caption overlay */
-        .photo-overlay {
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            padding: 2rem 1.25rem 1.25rem;
-            background: linear-gradient(transparent, rgba(26,25,23,0.65));
-            opacity: 0;
-            transition: opacity 0.3s;
-            z-index: 3;
-            pointer-events: none;
-        }
-
-        .photo-item:hover .photo-overlay { opacity: 1; }
-        .photo-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-
-        .photo-caption {
-            font-family: var(--serif);
-            font-size: 0.95rem;
-            font-style: italic;
-            color: rgba(250,249,247,0.9);
-        }
-
-        /* LIGHTBOX */
-        .lightbox-bg {
-            position: fixed;
-            inset: 0;
-            background: rgba(10,9,8,0.97);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            cursor: zoom-out;
-        }
-
-        .lightbox-bg.open { opacity: 1; }
-
-        .lightbox-inner {
-            position: relative;
-            max-width: 90vw;
-            max-height: 90vh;
-            transform: scale(0.96);
-            transition: transform 0.3s ease;
-        }
-
-        .lightbox-bg.open .lightbox-inner { transform: scale(1); }
-
-        .lightbox-inner picture img {
-            display: block;
-            max-width: 90vw;
-            max-height: 90vh;
-            object-fit: contain;
-        }
-
-        .lightbox-caption {
-            position: absolute;
-            bottom: -2rem; left: 0;
-            font-family: var(--serif);
-            font-style: italic;
-            font-size: 0.88rem;
-            color: rgba(255,255,255,0.35);
-            letter-spacing: 0.04em;
-        }
-
-        .lightbox-count {
-            position: fixed;
-            top: 1.75rem; left: 1.75rem;
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            color: rgba(255,255,255,0.4);
-            z-index: 10000;
-        }
-
-        .lightbox-close {
-            position: fixed;
-            top: 1.5rem; right: 1.5rem;
-            width: 36px; height: 36px;
-            display: flex; align-items: center; justify-content: center;
-            color: rgba(255,255,255,0.5);
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: color 0.2s;
-            z-index: 10000;
-        }
-        .lightbox-close:hover { color: #fff; }
-
-        .lightbox-nav {
-            position: fixed;
-            top: 50%; transform: translateY(-50%);
-            width: 48px; height: 48px;
-            display: flex; align-items: center; justify-content: center;
-            color: rgba(255,255,255,0.4);
-            font-size: 1.75rem;
-            cursor: pointer;
-            transition: color 0.2s;
-            z-index: 10000;
-            user-select: none;
-        }
-        .lightbox-nav:hover { color: #fff; }
-        .lightbox-nav.prev { left: 1.5rem; }
-        .lightbox-nav.next { right: 1.5rem; }
-
-        .lightbox-close:focus-visible,
-        .lightbox-nav:focus-visible {
-            outline: 2px solid rgba(255,255,255,0.6);
-            outline-offset: 4px;
-        }
-
-        /* CERTIFICATES */
-        .certs-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0;
-            border: 1px solid var(--paper-mid);
-        }
-
-        .cert-card {
-            padding: 2rem;
-            border-right: 1px solid var(--paper-mid);
-            border-bottom: 1px solid var(--paper-mid);
-            transition: background 0.2s;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .cert-card:nth-child(3n) { border-right: none; }
-        .cert-card:nth-last-child(-n+3) { border-bottom: none; }
-        .cert-card:hover { background: var(--paper-warm); }
-
-        .cert-issuer-row { display: flex; align-items: center; gap: 0.75rem; }
-
-        .cert-logo {
-            width: 32px; height: 32px;
-            border-radius: 4px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            flex-shrink: 0;
-        }
-
-        .cert-logo.tryhackme {
-            background: #1a1f2e;
-            color: #c11111;
-            font-size: 0.6rem;
-            font-weight: 700;
-            letter-spacing: 0;
-        }
-
-        .cert-logo.placeholder-logo { background: var(--paper-mid); color: var(--ink-faint); }
-
-        .cert-issuer {
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink-faint);
-        }
-
-        .cert-title {
-            font-family: var(--serif);
-            font-size: 1.2rem;
-            font-weight: 400;
-            line-height: 1.3;
-            color: var(--ink);
-        }
-
-        .cert-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: auto;
-        }
-
-        .cert-date {
-            font-size: 0.75rem;
-            color: var(--ink-faint);
-            font-style: italic;
-            font-family: var(--serif);
-        }
-
-        .cert-badge {
-            font-size: 0.65rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 0.2rem 0.6rem;
-        }
-
-        .cert-badge.earned     { background: #eef4ee; color: #3a6b3a; border: 1px solid #b8d4b8; }
-        .cert-badge.inprogress { background: var(--paper-warm); color: var(--accent); border: 1px solid var(--accent-light); }
-        .cert-badge.planned    { background: var(--paper-mid); color: var(--ink-faint); border: 1px solid var(--paper-mid); }
-
-        .cert-link {
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            transition: gap 0.15s;
-        }
-        .cert-link:hover { gap: 0.5rem; }
-
-        /* THM Banner */
-        .thm-banner {
-            margin-bottom: 2rem;
-            padding: 2rem;
-            background: #1a1f2e;
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .thm-left { display: flex; flex-direction: column; gap: 1.5rem; }
-        .thm-badge { overflow: hidden; flex-shrink: 0; }
-
-        .thm-logo-text {
-            font-family: var(--serif);
-            font-size: 1.3rem;
-            font-style: italic;
-            color: #c11111;
-            letter-spacing: 0.02em;
-        }
-
-        .thm-stats { display: flex; gap: 3rem; flex-wrap: wrap; }
-
-        .thm-stat-num {
-            font-family: var(--serif);
-            font-size: 2rem;
-            font-weight: 300;
-            color: #fff;
-            line-height: 1;
-            margin-bottom: 0.25rem;
-        }
-
-        .thm-stat-label {
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.35);
-        }
-
-        .thm-link {
-            margin-left: auto;
-            font-size: 0.75rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: rgba(255,255,255,0.4);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .thm-link:hover { color: #c11111; }
-
-        /* REVEAL */
-        .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease, transform 0.65s ease;
-        }
-        .reveal.visible { opacity: 1; transform: none; }
-
-        /* FOOTER */
-        footer {
-            padding: 2rem 5%;
-            border-top: 1px solid var(--paper-mid);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        footer p { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.04em; }
-
-        footer a {
-            font-size: 0.78rem;
-            color: var(--accent);
-            text-decoration: none;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-        }
-
-        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-        .footer-links a { font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: none; }
-        .footer-links a:hover { color: var(--accent); }
-
-        /* PHOTO INTRO TEXT */
-        .photo-intro {
-            max-width: 640px;
-            color: var(--ink-soft);
-            font-size: 0.95rem;
-            line-height: 1.85;
-            margin-bottom: 2.5rem;
-        }
-
-        .photo-intro strong {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        .photo-intro-link {
-            display: inline-block;
-            margin-left: 0.25rem;
-            color: var(--accent);
-            text-decoration: none;
-            border-bottom: 1px solid var(--accent-light);
-        }
-
-        .photo-intro-link:hover { color: var(--ink); }
-
-        /* RESPONSIVE */
-        @media (max-width: 860px) {
-            .projects-grid { grid-template-columns: 1fr; }
-            .project-card { border-right: none !important; }
-            .project-card:nth-last-child(-n+2) { border-bottom: 1px solid var(--paper-mid); }
-            .project-card:last-child { border-bottom: none; }
-
-            .certs-grid { grid-template-columns: 1fr 1fr; }
-            .cert-card:nth-child(3n) { border-right: 1px solid var(--paper-mid); }
-            .cert-card:nth-child(even) { border-right: none; }
-            .cert-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--paper-mid); }
-            .cert-card:nth-last-child(-n+2) { border-bottom: none; }
-        }
-
-        @media (max-width: 600px) {
-            .tab-btn { padding: 0.85rem 1.1rem; font-size: 0.72rem; letter-spacing: 0.06em; }
-            .nav-lab span:last-child { display: none; }
-
-            .certs-grid { grid-template-columns: 1fr; }
-            .cert-card { border-right: none !important; }
-            .cert-card:nth-last-child(-n+3) { border-bottom: 1px solid var(--paper-mid); }
-            .cert-card:last-child { border-bottom: none; }
-
-            .thm-banner { gap: 1.5rem; padding: 1.5rem; }
-            .thm-stats { gap: 1.5rem; }
-            .thm-link { margin-left: 0; }
-        }
-    </style>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Projekter",
-  "url": "https://williamlarsen.dk/projekter/",
-  "description": "Projekter fra William Larsen.",
-  "isPartOf": {
-    "@type": "WebSite",
-    "url": "https://williamlarsen.dk/"
-  },
-  "hasPart": [
-    {
-      "@type": "SoftwareApplication",
-      "name": "Egalitarian",
-      "url": "https://williamlarsen.dk/projekter/egalitarian/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "P3: Akustisk tastetryk",
-      "url": "https://williamlarsen.dk/projekter/p3/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Sentinel",
-      "url": "https://sentinel.williamlarsen2005.workers.dev/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Homelab og Wazuh-lab",
-      "url": "https://williamlarsen.dk/projekter/homelab/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Dansk Skat-beregner",
-      "url": "https://lab.williamlarsen.dk/skat/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "EXIF Inspector",
-      "url": "https://lab.williamlarsen.dk/exif/"
-    },
-    {
-      "@type": "WebSite",
-      "name": "Portfolio Website",
-      "url": "https://williamlarsen.dk/"
-    },
-    {
-      "@type": "WebSite",
-      "name": "Lab",
-      "url": "https://lab.williamlarsen.dk/"
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Cyber Toolkit",
-      "url": "https://github.com/Williamxx7/Cyber_toolkit"
-    }
-  ]
-}
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Forside",
-          "item": "https://williamlarsen.dk/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Projekter",
-          "item": "https://williamlarsen.dk/projekter/"
-        }
-      ]
-    }
-    </script>
-    <link rel="stylesheet" href="/nav-20261021c.css">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/nav-20261127.css">
+    <link rel="stylesheet" href="/site-20261127.css">
     <script src="/nav-20261021.js" defer></script>
 </head>
 <body>
 
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+
 <header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
-        <a href="/">Forside</a>
-        <a href="/projekter/" class="is-active" aria-current="page">Projekter</a>
-        <a href="/fotografi/">Fotografi</a>
-        <a href="/certifikater/">Certifikater</a>
+      <a href="/">Forside</a>
+      <a href="/projekter/" class="is-active" aria-current="page">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
-        <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
 
-    <div class="page-hero reveal">
-        <p class="page-eyebrow">Kode &amp; projekter</p>
-        <h1>Projekter</h1>
-        <p>Et samlet overblik over kode jeg har skrevet, og kompetencer jeg har dokumenteret.</p>
+<main id="indhold">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Brødkrumme">
+        <a href="/">Forside</a><span aria-hidden="true">/</span><span>Projekter</span>
+      </nav>
+      <p class="label">Alt samlet</p>
+      <h1>Projekter</h1>
+      <p class="lead">
+        Sikkerhed, homelab, uddannelsesprojekter og små værktøjer. Værktøjerne
+        åbner i et nyt vindue.
+      </p>
     </div>
+  </section>
 
-
-    <!-- KODE PROJEKTER -->
-    <div class="content-section active" id="tab-kode">
-        <h2 class="section-label reveal">Projekter</h2>
-        <h3 class="project-group-title reveal">Uddannelsesprojekter</h3>
-        <div class="projects-grid reveal" style="transition-delay:0.1s">
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Egalitarian · P1 + P2</span>
-                    <span class="project-status study">Studieprojekt</span>
-                </div>
-                <h3 class="project-title">Egalitarian: Digital Management System</h3>
-                <p class="project-desc">
-                    Internationalt samarbejde med universiteter i Brasilien, Portugal og Holland.
-                    P1 var en ESP32-baseret vægtenhed, der sender vægtdata til mobilappen via Bluetooth.
-                    P2 var en multi-kooperativ platform med rollebaseret adgang, tenant-isolation og JWT.
-                    Løsningen opfyldte 13 funktionelle krav og blev valideret med tests.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">Java</span>
-                    <span class="stack-tag">Spring Boot</span>
-                    <span class="stack-tag">PostgreSQL</span>
-                    <span class="stack-tag">React Native</span>
-                    <span class="stack-tag">TypeScript</span>
-                    <span class="stack-tag">ESP32</span>
-                    <span class="stack-tag">BLE</span>
-                    <span class="stack-tag">JWT</span>
-                </div>
-                <div class="project-links">
-                    <a href="/projekter/egalitarian/" class="project-link">Læs case</a>
-                    <a href="https://github.com/Williamxx7/Brasilien-p1" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">P3 · AAU</span>
-                    <span class="project-status wip">I gang</span>
-                </div>
-                <h3 class="project-title">Indlejrede systemer: akustisk tastetryk</h3>
-                <p class="project-desc">
-                    Projekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon
-                    og PyTorch. Vi arbejder med signalbehandling, datasæt og klassifikation i et
-                    gruppeprojekt på 3. semester.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">Python</span>
-                    <span class="stack-tag">PyTorch</span>
-                    <span class="stack-tag">Raspberry Pi</span>
-                    <span class="stack-tag">INMP441</span>
-                    <span class="stack-tag">Signalbehandling</span>
-                </div>
-                <div class="project-links">
-                    <a href="/projekter/p3/" class="project-link">Læs case</a>
-                </div>
-            </div>
-
+  <section class="section" id="sikkerhed">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">01 / Sikkerhed</p>
+          <h2>Sikkerhed og homelab</h2>
         </div>
+        <span class="section-count">3</span>
+      </div>
 
-        <h3 class="project-group-title reveal">Personlige og professionelle projekter</h3>
-        <div class="projects-grid reveal" style="transition-delay:0.15s">
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-meta">
+            <span>Cybersikkerhed</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Sentinel</h3>
+          <p>Personligt sikkerhedsdashboard til enheder, uptime, hændelser, breach-check og krypterede noter. En agent på Proxmox scanner netværket og sender data til en Cloudflare Worker med D1.</p>
+          <div class="project-stack">
+            <span>Astro</span><span>TypeScript</span><span>Workers</span><span>D1</span>
+          </div>
+          <div class="project-actions">
+            <a href="/projekter/sentinel/">Læs case</a>
+            <a href="https://sentinel.williamlarsen2005.workers.dev/" target="_blank" rel="noopener">Åbn dashboard</a>
+          </div>
+        </article>
 
+        <article class="project reveal" style="transition-delay:.06s">
+          <div class="project-meta">
+            <span>Homelab</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> I drift</span>
+          </div>
+          <h3>Homelab og Wazuh</h3>
+          <p>Proxmox med isolerede netværkssegmenter, Wazuh SIEM, Kali og et Ubuntu-mål. Brugt til at øve angreb og bagefter følge dem i logs og alarmer.</p>
+          <div class="project-stack">
+            <span>Proxmox</span><span>Wazuh</span><span>Kali</span><span>Ubuntu</span><span>Hydra</span>
+          </div>
+          <div class="project-actions">
+            <a href="/projekter/homelab/">Læs case</a>
+          </div>
+        </article>
 
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Cybersikkerhed</span>
-                    <span class="project-status">Open source</span>
-                </div>
-                <h3 class="project-title">Cybersecurity Terminal Toolkit</h3>
-                <p class="project-desc">
-                    Python-værktøj til egne systemer, CTF-opgaver og lab-miljøer. Samler en bred vifte af
-                    sikkerheds- og netværksværktøjer i én terminalapplikation: portscanning,
-                    OSINT og domæne-recon, JWT-analyse og mere.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">Python</span>
-                    <span class="stack-tag">Network</span>
-                    <span class="stack-tag">Hashing</span>
-                    <span class="stack-tag">Kryptografi</span>
-                    <span class="stack-tag">AI</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/Williamxx7/Cyber_toolkit" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Web</span>
-                    <span class="project-status live">Live</span>
-                </div>
-                <h3 class="project-title">Portfolio Website</h3>
-                <p class="project-desc">
-                    Denne side — designet fra bunden med fokus på tidsløs æstetik, ren typografi og ingen afhængigheder. Ren HTML, CSS og vanilla JS.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">HTML</span>
-                    <span class="stack-tag">CSS</span>
-                    <span class="stack-tag">JavaScript</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://williamlarsen.dk/" target="_blank" rel="noopener" class="project-link lab-link">
-                        ↗ Se siden
-                    </a>
-                    <a href="https://github.com/Williamxx7/portfolie" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Finans</span>
-                    <span class="project-status live">Live</span>
-                </div>
-                <h3 class="project-title">Dansk Skat-beregner</h3>
-                <p class="project-desc">
-                    Beregn din danske indkomstskat hurtigt og enkelt. Håndterer personfradrag, AM-bidrag og kommuneskat. Bygget som et standalone værktøj under lab.williamlarsen.dk.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">HTML</span>
-                    <span class="stack-tag">CSS</span>
-                    <span class="stack-tag">JavaScript</span>
-                    <span class="stack-tag">Cloudflare Workers</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://lab.williamlarsen.dk/skat/" target="_blank" rel="noopener" class="project-link lab-link">
-                        ⬡ Åbn beregner
-                    </a>
-                    <a href="/projekter/skat/" class="project-link">Læs case</a>
-                    <a href="https://github.com/Williamxx7/Dansk_skat_beregner" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Cybersikkerhed</span>
-                    <span class="project-status live">Live</span>
-                </div>
-                <h3 class="project-title">Sentinel: sikkerhedsdashboard</h3>
-                <p class="project-desc">
-                    Personligt sikkerhedsdashboard til enheder, uptime, hændelser, breach-check og krypterede noter.
-                    En agent på Proxmox scanner netværket og sender data til en Cloudflare Worker med D1.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">Astro</span>
-                    <span class="stack-tag">TypeScript</span>
-                    <span class="stack-tag">Cloudflare Workers</span>
-                    <span class="stack-tag">D1</span>
-                </div>
-                <div class="project-links">
-                    <a href="/projekter/sentinel/" class="project-link">Læs case</a>
-                    <a href="https://github.com/Williamxx7/sentinel" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Homelab</span>
-                    <span class="project-status live">I drift</span>
-                </div>
-                <h3 class="project-title">Homelab og Wazuh-lab</h3>
-                <p class="project-desc">
-                    Selvbygget lab på Proxmox med isolerede netværkssegmenter, Wazuh SIEM, Kali og et Ubuntu-mål.
-                    Brugt til at øve brute force mod SSH og bagefter følge hændelserne i logs og alarmer.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">Proxmox VE</span>
-                    <span class="stack-tag">Wazuh</span>
-                    <span class="stack-tag">Kali Linux</span>
-                    <span class="stack-tag">Ubuntu</span>
-                    <span class="stack-tag">Hydra</span>
-                    <span class="stack-tag">SSH</span>
-                </div>
-                <div class="project-links">
-                    <a href="/projekter/homelab/" class="project-link">Læs case</a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Web</span>
-                    <span class="project-status live">Live</span>
-                </div>
-                <h3 class="project-title">Pixel: AI-assistent</h3>
-                <p class="project-desc">
-                    En lille pixelfigur i ren JavaScript, der viser hvad chat-assistenten laver.
-                    Figuren skifter tema efter siden og reagerer, når chatten tænker eller svarer.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">HTML</span>
-                    <span class="stack-tag">CSS</span>
-                    <span class="stack-tag">JavaScript</span>
-                    <span class="stack-tag">Cloudflare Workers</span>
-                </div>
-                <div class="project-links">
-                    <a href="/projekter/pixel/" class="project-link">Læs case</a>
-                    <a href="https://github.com/Williamxx7/portfolie" target="_blank" rel="noopener" class="project-link">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6.5"/><path d="M6 10c0-1.5.7-2.5 2-2.5s2 1 2 2.5v1.5H6V10z"/><circle cx="8" cy="5" r="1"/></svg>
-                        GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-meta">
-                    <span class="project-tag">Værktøjer</span>
-                    <span class="project-status live">Live</span>
-                </div>
-                <h3 class="project-title">Lab: små værktøjer</h3>
-                <p class="project-desc">
-                    Samling af små, praktiske værktøjer. Lige nu en dansk skat-beregner og en EXIF-viewer,
-                    bygget som statiske sider og hostet på Cloudflare Workers.
-                </p>
-                <div class="project-stack">
-                    <span class="stack-tag">HTML</span>
-                    <span class="stack-tag">CSS</span>
-                    <span class="stack-tag">JavaScript</span>
-                    <span class="stack-tag">Cloudflare Workers</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://lab.williamlarsen.dk/" target="_blank" rel="noopener" class="project-link lab-link">
-                        ⬡ Åbn Lab
-                    </a>
-                    <a href="/projekter/exif/" class="project-link">EXIF-case</a>
-                </div>
-            </div>
-
-        </div>
+        <article class="project reveal" style="transition-delay:.12s">
+          <div class="project-meta">
+            <span>Værktøj</span>
+            <span class="project-status">Open source</span>
+          </div>
+          <h3>Cybersecurity Terminal Toolkit</h3>
+          <p>Python-værktøj til egne systemer, CTF og lab. Samler portscanning, OSINT, domæne-recon og JWT-analyse i én terminalapplikation.</p>
+          <div class="project-stack">
+            <span>Python</span><span>Network</span><span>Kryptografi</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/Williamxx7/Cyber_toolkit" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </div>
     </div>
+  </section>
 
+  <section class="section" id="vaerktoejer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">02 / Lab</p>
+          <h2>Værktøjer</h2>
+        </div>
+        <span class="section-count">5</span>
+      </div>
+      <p class="section-note reveal">Alle værktøjer kører lokalt i browseren. Ingen data sendes videre.</p>
 
-    <footer>
-        <p>© 2026 William Larsen</p>
-        <nav class="footer-links" aria-label="Sidefodet navigation">
-            <a href="/projekter/">Projekter</a>
-            <a href="/fotografi/">Fotografi</a>
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-meta">
+            <span>Finans</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Skat-beregner</h3>
+          <p>Beregner dansk indkomstskat, AM-bidrag, fradrag og kommuneskat. Viser effektiv skattesats, kan lave et budget og eksportere resultatet.</p>
+          <div class="project-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://lab.williamlarsen.dk/skat/" target="_blank" rel="noopener">Åbn værktøj</a>
+            <a href="/projekter/skat/">Læs case</a>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.06s">
+          <div class="project-meta">
+            <span>Billeder</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>EXIF Inspector</h3>
+          <p>Læser EXIF-metadata fra billeder og viser kamera, optagelsestid, GPS og andre felter. Billedet forlader ikke browseren.</p>
+          <div class="project-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>JSZip</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://lab.williamlarsen.dk/exif/" target="_blank" rel="noopener">Åbn værktøj</a>
+            <a href="/projekter/exif/">Læs case</a>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.12s">
+          <div class="project-meta">
+            <span>Billeder</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Photo Export</h3>
+          <p>Batch-eksport til JPEG, PNG, WebP eller AVIF. Skalér, komprimer, fjern metadata, omdøb og download som zip. Alt sker lokalt.</p>
+          <div class="project-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://lab.williamlarsen.dk/photo-export/" target="_blank" rel="noopener">Åbn værktøj</a>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-meta">
+            <span>Finans</span>
+            <span class="project-status">Kræver login</span>
+          </div>
+          <h3>Løn</h3>
+          <p>Holder styr på løn, vagter, tillæg, overarbejde, skattekort og SU. Beregner udbetaling pr. måned og henter vagter fra et kalenderlink.</p>
+          <div class="project-stack">
+            <span>Astro</span><span>Workers</span><span>D1</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://lab.williamlarsen.dk/lon/" target="_blank" rel="noopener">Åbn værktøj</a>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.06s">
+          <div class="project-meta">
+            <span>Sikkerhed</span>
+            <span class="project-status">Kræver login</span>
+          </div>
+          <h3>Sentinel</h3>
+          <p>Samme dashboard som under Sikkerhed. Står også her, fordi det er bygget og driftet sammen med de andre værktøjer.</p>
+          <div class="project-stack">
+            <span>Astro</span><span>Tailwind</span><span>Workers</span><span>D1</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://sentinel.williamlarsen2005.workers.dev/" target="_blank" rel="noopener">Åbn dashboard</a>
+            <a href="/projekter/sentinel/">Læs case</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="uddannelse">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">03 / Studie</p>
+          <h2>Uddannelsesprojekter</h2>
+        </div>
+        <span class="section-count">2</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-meta">
+            <span>Egalitarian · P1 + P2</span>
+            <span class="project-status">Studieprojekt</span>
+          </div>
+          <h3>Egalitarian: Digital Management System</h3>
+          <p>Internationalt samarbejde med universiteter i Brasilien, Portugal og Holland. P1 var en ESP32-vægtenhed, der sender data til mobilappen via Bluetooth. P2 var en multi-kooperativ platform med rollebaseret adgang, tenant-isolation og JWT.</p>
+          <div class="project-stack">
+            <span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>React Native</span><span>ESP32</span><span>JWT</span>
+          </div>
+          <div class="project-actions">
+            <a href="/projekter/egalitarian/">Læs case</a>
+            <a href="https://github.com/Williamxx7/Brasilien-p1" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.06s">
+          <div class="project-meta">
+            <span>P3 · AAU</span>
+            <span class="project-status">I gang</span>
+          </div>
+          <h3>Indlejrede systemer: akustisk tastetryk</h3>
+          <p>Akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch. Vi arbejder med signalbehandling, datasæt og klassifikation.</p>
+          <div class="project-stack">
+            <span>Python</span><span>PyTorch</span><span>Raspberry Pi</span><span>Signalbehandling</span>
+          </div>
+          <div class="project-actions">
+            <a href="/projekter/p3/">Læs case</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="web">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">04 / Web og AI</p>
+          <h2>Web og AI</h2>
+        </div>
+        <span class="section-count">2</span>
+      </div>
+
+      <div class="project-grid">
+        <article class="project reveal">
+          <div class="project-meta">
+            <span>Web</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Portfolio</h3>
+          <p>Denne side. Ren HTML, CSS og JavaScript på Cloudflare Workers, med foto-delen på sit eget subdomæne og en lille AI-assistent.</p>
+          <div class="project-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Workers</span>
+          </div>
+          <div class="project-actions">
+            <a href="https://github.com/Williamxx7/portfolie" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+
+        <article class="project reveal" style="transition-delay:.06s">
+          <div class="project-meta">
+            <span>AI</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Pixel: AI-assistent</h3>
+          <p>En lille pixelfigur i ren JavaScript, der viser hvad chat-assistenten laver. Figuren skifter tema efter siden og reagerer, når chatten tænker eller svarer.</p>
+          <div class="project-stack">
+            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Workers</span>
+          </div>
+          <div class="project-actions">
+            <a href="/projekter/pixel/">Læs case</a>
+            <a href="https://github.com/Williamxx7/portfolie" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <p class="label">Videre</p>
+          <h2>Se også</h2>
+          <p>Certifikater, CTF-writeups og alle værktøjerne ovenfor.</p>
+          <div class="contact-links">
             <a href="/certifikater/">Certifikater</a>
-      <a href="/ctf/">CTF</a>
-            <a href="https://lab.williamlarsen.dk/">Lab</a>
-            <a href="https://github.com/Williamxx7">GitHub</a>
-            <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
-            <a href="mailto:william@aekko.com">Email</a>
-            <a href="tel:+4522417026">+45 22 41 70 26</a>
-        </nav>
-    </footer>
-
-    <script>
-    if (location.hash === '#certs') location.replace('/certifikater/');
-
-    /* =========================
-       REVEAL
-    ========================= */
-    function triggerReveals() {
-        const reveals = document.querySelectorAll('.reveal:not(.visible)');
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('visible');
-                    io.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.1 });
-        reveals.forEach(el => io.observe(el));
-    }
-
-    triggerReveals();
-    </script>
-
-    <div class="pixel-chat">
-        <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
-        <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
+            <a href="/ctf/">CTF og writeups</a>
+            <a href="https://github.com/Williamxx7" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
     </div>
-    <script src="/pixel-william.js" defer></script>
-    <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Sidefodet navigation">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/">CTF</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
+</script>
+
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
 </body>
 </html>

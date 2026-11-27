@@ -4,59 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16191c">
   <title>404: Siden findes ikke | William Larsen</title>
   <link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nav-20261127.css">
+  <link rel="stylesheet" href="/site-20261127.css">
+  <script src="/nav-20261021.js" defer></script>
   <style>
-    :root { --ink: #1a1917; --ink-soft: #6b6760; --paper: #faf9f7; --paper-mid: #e8e5e0; --accent: #8b6c4f; --serif: Georgia, serif; --sans: system-ui, sans-serif; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
-    header { padding: 1.5rem 5%; border-bottom: 1px solid var(--paper-mid); }
-    .logo { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); text-decoration: none; letter-spacing: 0.04em; }
-    main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4rem 5%; }
-    .inner { max-width: 560px; }
-    .eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-    h1 { font-family: var(--serif); font-size: clamp(3.5rem, 12vw, 7rem); font-weight: 400; line-height: 1; color: var(--accent); margin-bottom: 1rem; }
-    h2 { font-family: var(--serif); font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 400; margin-bottom: 1rem; }
-    p { color: var(--ink-soft); margin-bottom: 2rem; max-width: 440px; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .links a { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border: 1px solid var(--paper-mid); padding: 0.65rem 1rem; transition: border-color 0.2s, color 0.2s; }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    footer { padding: 1.5rem 5%; border-top: 1px solid var(--paper-mid); font-size: 0.72rem; color: var(--ink-soft); }
+    .notfound { padding-block: clamp(48px, 8vw, 96px); }
+    .notfound h1 {
+      font-family: var(--mono);
+      font-size: clamp(3.5rem, 12vw, 7rem);
+      font-weight: 500;
+      line-height: 1;
+      color: var(--accent);
+      margin-bottom: var(--sp-4);
+      letter-spacing: -0.04em;
+    }
+    .notfound .links { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-5); }
   </style>
-    <link rel="stylesheet" href="/nav-20261021c.css">
-    <script src="/nav-20261021.js" defer></script>
 </head>
 <body>
-  <header class="wx-header">
+
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+
+<header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
-        <a href="/">Forside</a>
-        <a href="/projekter/">Projekter</a>
-        <a href="/fotografi/">Fotografi</a>
-        <a href="/certifikater/">Certifikater</a>
+      <a href="/">Forside</a>
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
-        <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
-  <main>
-    <div class="inner">
-      <p class="eyebrow">Fejl 404</p>
-      <h1>404</h1>
-      <h2>Siden findes ikke</h2>
-      <p>Siden kan være flyttet, eller linket kan være forkert. Prøv en af vejene herunder.</p>
-      <div class="links">
-        <a href="/">Forside</a>
-        <a href="/projekter/">Projekter</a>
-        <a href="/fotografi/">Fotografi</a>
-        <a href="https://lab.williamlarsen.dk/">Lab</a>
-      </div>
-    </div>
-  </main>
-  <footer>© 2026 William Larsen</footer>
+
+<main id="indhold" class="wrap notfound">
+  <p class="label">Fejl 404</p>
+  <h1>404</h1>
+  <h2>Siden findes ikke</h2>
+  <p class="lead">Siden kan være flyttet, eller linket kan være forkert. Prøv en af vejene herunder.</p>
+  <div class="links">
+    <a class="btn" href="/">Forside</a>
+    <a class="btn" href="/projekter/">Projekter</a>
+    <a class="btn" href="https://foto.williamlarsen.dk/">Fotografi</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Sidefodet navigation">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/">CTF</a>
+      <a href="mailto:william@aekko.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
 </body>
 </html>

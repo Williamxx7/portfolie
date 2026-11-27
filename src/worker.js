@@ -1,15 +1,56 @@
+const MAIN_HOST = "williamlarsen.dk";
+const FOTO_HOST = "foto.williamlarsen.dk";
+
+// Assets that live at the root of the public folder and are shared by both sites.
+const SHARED_PREFIXES = [
+  "/images/",
+  "/nav-",
+  "/favicon",
+  "/pixel-william.js",
+  "/widget.js"
+];
+
+function isShared(pathname) {
+  return SHARED_PREFIXES.some(prefix => pathname.startsWith(prefix));
+}
+
+// On the photography host every page lives under /fotografi/ in the assets
+// folder, but should be served from the root of the subdomain.
+function fotoAssetPath(pathname) {
+  if (isShared(pathname)) return pathname;
+  if (pathname.startsWith("/fotografi/")) return pathname;
+  if (pathname === "/") return "/fotografi/index.html";
+  return `/fotografi${pathname}`;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const oldHosts = new Set([
-      "portfolio.williamlarsen.dk",
-      "www.williamlarsen.dk"
-    ]);
+    // Locally wrangler reports localhost in the URL, so read the host header too.
+    const host = (request.headers.get("host") || url.hostname).split(":")[0].toLowerCase();
 
-    if (oldHosts.has(url.hostname)) {
+    // Old hosts keep pointing at the main site.
+    if (host === "portfolio.williamlarsen.dk" || host === "www.williamlarsen.dk") {
       const target = new URL(request.url);
       target.protocol = "https:";
-      target.hostname = "williamlarsen.dk";
+      target.hostname = MAIN_HOST;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    // Photography now lives on its own subdomain.
+    if (host === FOTO_HOST) {
+      const target = new URL(request.url);
+      target.pathname = fotoAssetPath(url.pathname);
+      return env.ASSETS.fetch(new Request(target.toString(), request));
+    }
+
+    // Photography paths on the main site are gone for good.
+    if (url.pathname === "/fotografi" || url.pathname.startsWith("/fotografi/")) {
+      const target = new URL(request.url);
+      target.protocol = "https:";
+      target.hostname = FOTO_HOST;
+      const rest = url.pathname.replace(/^\/fotografi/, "");
+      target.pathname = rest || "/";
       return Response.redirect(target.toString(), 301);
     }
 

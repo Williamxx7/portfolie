@@ -5,28 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
-    
-<!-- preload tag -->
-<!-- ERSTAT den eksisterende preload med dette -->
-<link rel="preload" as="image"
-    href="/images/photography/portræt/William_Larsen_1-800.webp"
-    imagesrcset="
-        /images/photography/portræt/William_Larsen_1-400.webp 400w,
-        /images/photography/portræt/William_Larsen_1-800.webp 800w,
-        /images/photography/portræt/William_Larsen_1-1200.webp 1200w,
-        /images/photography/portræt/William_Larsen_1-1600.webp 1600w"
-    imagesizes="(max-width: 600px) 100vw, (max-width: 900px) 280px, 380px">
- 
-    <meta name="description" content="Cybersikkerhedsstuderende på AAU København. Bygger sikre systemer og AI-værktøjer og fotograferer events, portrætter og bryllupper.">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="preload" as="image"
+        href="/images/photography/portræt/William_Larsen_1-800.webp"
+        imagesrcset="/images/photography/portræt/William_Larsen_1-400.webp 400w,
+                     /images/photography/portræt/William_Larsen_1-800.webp 800w,
+                     /images/photography/portræt/William_Larsen_1-1200.webp 1200w"
+        imagesizes="(max-width: 900px) 340px, 440px">
+
+    <meta name="description" content="Cybersikkerhedsstuderende på AAU København. Bygger og tester systemer, driver et Wazuh-homelab og skriver CTF-writeups.">
     <link rel="canonical" href="https://williamlarsen.dk/">
 
     <!-- Open Graph / link preview -->
-    <meta property="og:title" content="William Larsen — Cybersikkerhed, udvikling & fotografi">
-    <meta property="og:description" content="Cybersikkerhedsstuderende på AAU København. Bygger sikre systemer og AI-værktøjer og fotograferer events, portrætter og bryllupper.">
+    <meta property="og:title" content="William Larsen — Cybersikkerhed og systemudvikling">
+    <meta property="og:description" content="Cybersikkerhedsstuderende på AAU København. Bygger og tester systemer, driver et Wazuh-homelab og skriver CTF-writeups.">
     <meta property="og:image" content="https://williamlarsen.dk/image.png">
     <meta property="og:image:width" content="2400">
     <meta property="og:image:height" content="1260">
-    <meta property="og:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+    <meta property="og:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
     <meta property="og:url" content="https://williamlarsen.dk/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="William Larsen">
@@ -34,764 +32,21 @@
 
     <!-- Twitter/X card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="William Larsen — Cybersikkerhed, udvikling & fotografi">
-    <meta name="twitter:description" content="Cybersikkerhedsstuderende på AAU København. Bygger sikre systemer og AI-værktøjer og fotograferer events, portrætter og bryllupper.">
+    <meta name="twitter:title" content="William Larsen — Cybersikkerhed og systemudvikling">
+    <meta name="twitter:description" content="Cybersikkerhedsstuderende på AAU København. Bygger og tester systemer, driver et Wazuh-homelab og skriver CTF-writeups.">
     <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-    <meta name="twitter:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+    <meta name="twitter:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
 
-    <meta name="theme-color" content="#8b6c4f">
-    <title>William Larsen — Cybersikkerhed, udvikling & fotografi</title>
+    <meta name="theme-color" content="#0b0d0e">
+    <title>William Larsen — Cybersikkerhed og systemudvikling</title>
     <link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --ink: #1a1917;
-            --ink-soft: #6b6760;
-            --ink-faint: #b0ada8;
-            --paper: #faf9f7;
-            --paper-warm: #f3f1ed;
-            --paper-mid: #e8e5e0;
-            --accent: #8b6c4f;
-            --accent-light: #c4a882;
-            --serif: 'Cormorant Garamond', Georgia, serif;
-            --sans: 'DM Sans', system-ui, sans-serif;
-            --max: 1100px;
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/nav-20261127.css">
+    <link rel="stylesheet" href="/site-20261127.css">
+    <script src="/nav-20261021.js" defer></script>
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: 0;
-            z-index: 200;
-            background: var(--ink);
-            color: var(--paper);
-            padding: 0.75rem 1.25rem;
-            font-size: 0.9rem;
-            text-decoration: none;
-        }
-
-        .skip-link:focus { left: 0; }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
-
-        body {
-            font-family: var(--sans);
-            background: var(--paper);
-            color: var(--ink);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* NAV */
-        header {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 1.5rem 5%;
-            background: rgba(250, 249, 247, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--paper-mid);
-        }
-
-        nav {
-            max-width: var(--max);
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-family: var(--serif);
-            font-size: 1.25rem;
-            font-weight: 400;
-            letter-spacing: 0.04em;
-            color: var(--ink);
-            text-decoration: none;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            font-size: 0.82rem;
-            font-weight: 400;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink-soft);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--ink); }
-
-        /* HAMBURGER */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-            z-index: 200;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 1.5px;
-            background: var(--ink);
-            transition: all 0.3s;
-            transform-origin: center;
-        }
-
-        .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-
-        .mobile-menu {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(250, 249, 247, 0.97);
-            backdrop-filter: blur(16px);
-            z-index: 150;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2.5rem;
-        }
-
-        .mobile-menu.open { display: flex; }
-
-        .mobile-menu a {
-            font-family: var(--serif);
-            font-size: 2.5rem;
-            font-weight: 300;
-            color: var(--ink);
-            text-decoration: none;
-            letter-spacing: 0.02em;
-            transition: color 0.2s;
-        }
-
-        .mobile-menu a:hover,
-        .mobile-menu a:active { color: var(--accent); }
-
-        /* HERO */
-        .hero {
-            min-height: calc(100vh - 64px);
-            display: flex;
-            align-items: flex-start;
-            padding: 4rem 5% 5rem;
-            position: relative;
-        }
-        .hero-inner {
-            max-width: var(--max);
-            margin: 0 auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-            padding-top: 0;
-        }
-
-        .hero-eyebrow {
-            font-size: 0.78rem;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--accent);
-            font-weight: 400;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        .hero-eyebrow::before {
-            content: '';
-            display: block;
-            width: 28px;
-            height: 1px;
-            background: var(--accent-light);
-        }
-
-        .hero h1 {
-        font-family: var(--serif);
-        font-size: clamp(3.2rem, 6vw, 5.5rem);
-        font-weight: 300;
-        line-height: 1.0;
-        letter-spacing: -0.02em;
-        margin-bottom: 1.75rem;
-        color: var(--ink);
-    }
-
-        .hero h1 em { font-style: italic; color: var(--accent); }
-
-        .hero-desc {
-            font-size: 1rem;
-            color: var(--ink-soft);
-            line-height: 1.75;
-            max-width: 420px;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
-
-        .btn-primary {
-            display: inline-block;
-            padding: 0.8rem 1.8rem;
-            background: var(--ink);
-            color: var(--paper);
-            font-family: var(--sans);
-            font-size: 0.82rem;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-
-        .btn-primary:hover { background: var(--accent); }
-
-        .btn-ghost {
-            display: inline-block;
-            padding: 0.8rem 1.8rem;
-            border: 1px solid var(--paper-mid);
-            color: var(--ink-soft);
-            font-family: var(--sans);
-            font-size: 0.82rem;
-            font-weight: 400;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
-
-        /* PROFILE IMAGE */
-        .hero-image-wrap {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .profile-frame {
-            position: relative;
-            width: 380px;
-            height: 460px;
-        }
-
-        .profile-frame::before {
-            content: '';
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            right: -16px;
-            bottom: -16px;
-            border: 1px solid var(--paper-mid);
-            z-index: 0;
-        }
-
-        .profile-img {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center center;
-            display: block;
-        }
-
-        .profile-badge {
-            position: absolute;
-            bottom: -1.5rem;
-            right: -2rem;
-            z-index: 2;
-            background: var(--accent);
-            color: #fff;
-            padding: 0.65rem 1.2rem;
-            font-size: 0.72rem;
-            font-weight: 400;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-
-        /* SECTIONS */
-        section { padding: 7rem 5%; }
-
-        .section-inner { max-width: var(--max); margin: 0 auto; }
-
-        .section-label {
-            font-size: 0.72rem;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent);
-            font-weight: 400;
-            margin-bottom: 3.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .section-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--paper-mid);
-        }
-
-        /* ABOUT CARDS */
-        .about-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            border: 1px solid var(--paper-mid);
-        }
-
-        .about-card {
-            padding: 2.5rem 2rem;
-            border-right: 1px solid var(--paper-mid);
-            transition: background 0.2s;
-        }
-
-        .about-card:last-child { border-right: none; }
-        .about-card:hover { background: var(--paper-warm); }
-
-        .about-card-num {
-            font-family: var(--serif);
-            font-size: 2.2rem;
-            font-weight: 300;
-            color: var(--accent-light);
-            margin-bottom: 1rem;
-            line-height: 1;
-        }
-
-        .about-card-title {
-            font-family: var(--serif);
-            font-size: 1.25rem;
-            font-weight: 400;
-            margin-bottom: 0.75rem;
-            color: var(--ink);
-        }
-
-        .about-card-text {
-            font-size: 0.88rem;
-            color: var(--ink-soft);
-            line-height: 1.7;
-        }
-
-        /* SKILLS */
-       /* SKILLS — domæner */
-.skills-section { background: var(--paper-warm); }
-
-.skills-domains {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border: 1px solid var(--paper-mid);
-}
-
-.domain-col {
-    padding: 2rem;
-    border-right: 1px solid var(--paper-mid);
-}
-
-.domain-col:last-child { border-right: none; }
-
-.domain-title {
-    font-family: var(--serif);
-    font-size: 1.1rem;
-    font-weight: 400;
-    color: var(--ink);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--paper-mid);
-}
-
-.domain-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.dtag {
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    background: var(--paper);
-    color: var(--ink-soft);
-    border: 1px solid var(--paper-mid);
-    padding: 0.3rem 0.7rem;
-    transition: all 0.2s;
-}
-
-.dtag:hover {
-    background: var(--paper-mid);
-    color: var(--ink);
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-    .skills-domains { grid-template-columns: 1fr 1fr; }
-    .domain-col:nth-child(2) { border-right: none; }
-    .domain-col:nth-child(1),
-    .domain-col:nth-child(2) { border-bottom: 1px solid var(--paper-mid); }
-}
-
-@media (max-width: 600px) {
-    .skills-domains { grid-template-columns: 1fr; }
-    .domain-col { border-right: none; border-bottom: 1px solid var(--paper-mid); }
-    .domain-col:last-child { border-bottom: none; }
-}
-
-        /* TIMELINE */
-        .timeline { display: flex; flex-direction: column; }
-
-        .tl-item {
-            display: grid;
-            grid-template-columns: 180px 1px 1fr;
-            gap: 0 3rem;
-            padding-bottom: 3.5rem;
-        }
-
-        .tl-item:last-child { padding-bottom: 0; }
-
-        .tl-date {
-            font-family: var(--serif);
-            font-size: 0.9rem;
-            font-style: italic;
-            color: var(--ink-soft);
-            padding-top: 0.2rem;
-            text-align: right;
-        }
-
-        .tl-line {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .tl-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
-            margin-top: 0.35rem;
-        }
-
-        .tl-connector {
-            flex: 1;
-            width: 1px;
-            background: var(--paper-mid);
-            margin-top: 6px;
-        }
-
-        .tl-item:last-child .tl-connector { display: none; }
-        .tl-body { padding-top: 0.1rem; }
-
-        .tl-title {
-            font-family: var(--serif);
-            font-size: 1.4rem;
-            font-weight: 400;
-            font-variant-numeric: lining-nums;
-            font-feature-settings: "lnum" 1, "onum" 0;
-            margin-bottom: 0.25rem;
-            color: var(--ink);
-        }
-
-        .tl-subtitle {
-            font-size: 0.8rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.85rem;
-        }
-
-        .tl-text {
-            font-size: 0.9rem;
-            color: var(--ink-soft);
-            line-height: 1.75;
-            max-width: 560px;
-        }
-
-        .tl-list {
-            list-style: none;
-            display: grid;
-            gap: 0.35rem;
-            margin-top: 0.55rem;
-            max-width: 560px;
-        }
-
-        .tl-list li {
-            position: relative;
-            padding-left: 1rem;
-            color: var(--ink-soft);
-            font-size: 0.86rem;
-            line-height: 1.7;
-        }
-
-        .tl-list li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.65em;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background: var(--accent-light);
-        }
-
-        .tl-link {
-            display: inline-block;
-            margin-top: 0.9rem;
-            color: var(--accent);
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-bottom: 1px solid var(--accent-light);
-            padding-bottom: 0.2rem;
-        }
-
-        .tl-link:hover { color: var(--ink); }
-
-        /* CONTACT */
-        .contact-section { background: var(--paper-warm); color: var(--ink); }
-        .contact-section .section-label { color: var(--accent); }
-        .contact-section .section-label::after { background: var(--paper-mid); }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            border: 1px solid var(--paper-mid);
-        }
-
-        .contact-card {
-            padding: 2.5rem 2rem;
-            border-right: 1px solid var(--paper-mid);
-            transition: background 0.2s;
-        }
-
-        .contact-card:last-child { border-right: none; }
-        .contact-card:hover { background: var(--paper-mid); }
-
-        .contact-type {
-            font-size: 0.72rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--ink-faint);
-            margin-bottom: 0.75rem;
-        }
-
-        .contact-value {
-            font-family: var(--serif);
-            font-size: 1.2rem;
-            font-weight: 300;
-            color: var(--ink);
-            text-decoration: none;
-            display: block;
-            margin-bottom: 0.5rem;
-            transition: color 0.2s;
-        }
-
-        .contact-value:hover { color: var(--accent); }
-
-        /* FOOTER */
-        footer {
-            padding: 2rem 5%;
-            border-top: 1px solid var(--paper-mid);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        footer p { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.04em; }
-
-        .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-        .footer-links a { font-size: 0.72rem; color: var(--ink-soft); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
-        .footer-links a:hover { color: var(--accent); }
-
-        /* ANIMATIONS */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-
-        .reveal.visible { opacity: 1; transform: none; }
-
-        /* SCROLL ARROW */
-        .scroll-arrow {
-        position: absolute;
-        bottom: 2.5rem;
-        left: 50%;
-        transform: translateX(-50%);
-        color: var(--ink-faint);
-        text-decoration: none;
-        animation: arrowBounce 2s ease-in-out infinite;
-        transition: opacity 0.4s ease, color 0.2s;
-        z-index: 10;
-        cursor: pointer;
-    }
-
-
-        .scroll-arrow svg {
-            width: 24px;
-            height: 24px;
-            display: block;
-        }
-
-        .scroll-arrow:hover {
-            color: var(--accent);
-            animation: none;
-            transform: translateX(-50%) translateY(4px);
-        }
-
-        @keyframes arrowBounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(8px); }
-        }
-
-        @media (max-width: 900px) {
-            .scroll-arrow {
-                display: none;
-            }
-        }
-
-
-        /* FOTOGRAFI */
-        .photo-teaser-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 3px;
-            margin-top: 0.5rem;
-        }
-
-        .photo-teaser {
-            position: relative;
-            display: block;
-            aspect-ratio: 2 / 3;
-            overflow: hidden;
-            background: var(--paper-warm);
-            text-decoration: none;
-        }
-
-        .photo-teaser picture,
-        .photo-teaser img {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        .photo-teaser img {
-            object-fit: cover;
-            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-        .photo-teaser::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(transparent 55%, rgba(26, 25, 23, 0.62));
-            pointer-events: none;
-        }
-
-        .photo-teaser:hover img { transform: scale(1.04); }
-
-        .photo-teaser-label {
-            position: absolute;
-            left: 1.25rem;
-            bottom: 1.15rem;
-            z-index: 2;
-            font-family: var(--serif);
-            font-size: 1.35rem;
-            font-weight: 400;
-            color: var(--paper);
-            letter-spacing: 0.02em;
-        }
-
-        .photo-teaser-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: 1.75rem;
-            font-size: 0.78rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--ink);
-            text-decoration: none;
-            border-bottom: 1px solid var(--accent-light);
-            padding-bottom: 0.25rem;
-            transition: color 0.2s, border-color 0.2s;
-        }
-
-        .photo-teaser-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 900px) {
-            .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
-            .hero-eyebrow { justify-content: center; }
-            .hero-desc { margin-left: auto; margin-right: auto; }
-            .hero-actions { justify-content: center; }
-            .profile-frame { width: 280px; height: 340px; }
-            .hero-image-wrap { order: -1; }
-
-            .about-grid { grid-template-columns: 1fr 1fr; }
-            .about-card:nth-child(2) { border-right: none; }
-            .about-card:nth-child(1),
-            .about-card:nth-child(2) { border-bottom: 1px solid var(--paper-mid); }
-
-            .skills-grid { grid-template-columns: 1fr; }
-            .skill-row { border-right: none !important; }
-            .skill-row:last-child { border-bottom: none; }
-
-            .tl-item { grid-template-columns: 80px 1px 1fr; gap: 0 1.5rem; }
-
-            .contact-grid { grid-template-columns: 1fr; }
-            .contact-card { border-right: none; border-bottom: 1px solid var(--paper-mid); }
-            .contact-card:last-child { border-bottom: none; }
-        }
-
-        @media (max-width: 600px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-
-            .about-grid { grid-template-columns: 1fr; }
-            .about-card { border-right: none; border-bottom: 1px solid var(--paper-mid); }
-            .about-card:last-child { border-bottom: none; }
-
-            .tl-item { grid-template-columns: 1fr; }
-            .tl-date { text-align: left; padding-bottom: 0.5rem; }
-            .tl-line { display: none; }
-
-            .profile-frame { width: 240px; height: 290px; }
-            .profile-badge { bottom: -1rem; right: -1rem; }
-
-            .photo-teaser-grid { grid-template-columns: 1fr; }
-        }
-    </style>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -806,27 +61,24 @@
       "sameAs": [
         "https://github.com/Williamxx7",
         "https://linkedin.com/in/william-larsen-5b12002a0/",
-        "https://lab.williamlarsen.dk/",
         "https://tryhackme.com/p/r3dp4nda"
       ],
       "knowsAbout": [
         "Cybersikkerhed",
         "Netværkssikkerhed",
         "Penetration testing",
+        "SIEM",
         "Python",
         "Java",
         "JavaScript"
       ],
       "image": "https://williamlarsen.dk/images/photography/portræt/William_Larsen_1-800.webp",
-      "description": "Cybersikkerhedsstuderende på AAU København med erfaring i sikre systemer, udvikling og fotografi.",
+      "description": "Cybersikkerhedsstuderende på AAU København. Bygger og tester systemer, driver et Wazuh-homelab og skriver CTF-writeups.",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "Aalborg Universitet"
       },
-      "knowsLanguage": [
-        "da",
-        "en"
-      ]
+      "knowsLanguage": ["da", "en"]
     }
     </script>
     <script type="application/ld+json">
@@ -843,380 +95,331 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="/nav-20261021c.css">
-    <script src="/nav-20261021.js" defer></script>
 </head>
 <body>
 
-<a class="skip-link" href="#om">Spring til indhold</a>
+<a class="skip-link" href="#indhold">Spring til indhold</a>
 
 <header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
-        <a href="/" class="is-active" aria-current="page">Forside</a>
-        <a href="/projekter/">Projekter</a>
-        <a href="/fotografi/">Fotografi</a>
-        <a href="/certifikater/">Certifikater</a>
+      <a href="/" class="is-active" aria-current="page">Forside</a>
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
-        <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
 
-    <a href="#om" class="scroll-arrow" aria-label="Scroll ned">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 5v14M5 12l7 7 7-7"/>
-        </svg>
-    </a>
+<main id="indhold">
 
-    <section class="hero">
-        <div class="hero-inner">
-            <div class="hero-text reveal">
-                <p class="hero-eyebrow">Aalborg Universitet · København</p>
-            <h1>
-                Sikkerhed,<br>
-                <em>programmering</em><br>
-                <span style="display:block; margin-top: 0.2em;">&amp; fotografering</span>
-            </h1>
-                <p class="hero-desc">
-                    Læser Cyber- og Computerteknologi på AAU København, hvor jeg arbejder med netværkssikkerhed, SIEM og programmering.
-                </p>
-                <div class="hero-actions">
-                    <a href="#uddannelse" class="btn-ghost">Uddannelse</a>
-                    <a href="#erfaring" class="btn-ghost">Erfaring</a>
-                    <a href="#kontakt" class="btn-ghost">Kontakt</a>
-                </div>
-            </div>
-            <div class="hero-image-wrap reveal" style="transition-delay: 0.15s">
-                <div class="profile-frame">
-<picture>
-    <source type="image/avif"
-        srcset="
-            /images/photography/portræt/William_Larsen_1-400.avif 400w,
-            /images/photography/portræt/William_Larsen_1-800.avif 800w,
-            /images/photography/portræt/William_Larsen_1-1200.avif 1200w,
-            /images/photography/portræt/William_Larsen_1-1600.avif 1600w"
-        sizes="(max-width: 600px) 100vw, (max-width: 900px) 280px, 380px">
-    <source type="image/webp"
-        srcset="
-            /images/photography/portræt/William_Larsen_1-400.webp 400w,
-            /images/photography/portræt/William_Larsen_1-800.webp 800w,
-            /images/photography/portræt/William_Larsen_1-1200.webp 1200w,
-            /images/photography/portræt/William_Larsen_1-1600.webp 1600w"
-        sizes="(max-width: 600px) 100vw, (max-width: 900px) 280px, 380px">
-    <img class="profile-img"
-        src="/images/photography/portræt/William_Larsen_1-800.webp"
-        alt="William Larsen"
-        loading="eager"
-        fetchpriority="high"
-        decoding="sync"
-        width="380"
-        height="460">
-</picture>  
-            <div class="profile-badge">William Larsen</div>
-                </div>
-            </div>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> AAU København · 3. semester</p>
+        <h1>Jeg bygger, tester<br>og <em>hærder</em> systemer.</h1>
+        <p class="lead">
+          Læser Cyber- og Computerteknologi på Aalborg Universitet. Arbejder med
+          netværkssikkerhed, SIEM og loganalyse i mit eget homelab, og bygger
+          værktøjer i Python og JavaScript.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/projekter/">Se projekter</a>
+          <a class="btn" href="#kontakt">Kontakt</a>
         </div>
-    </section>
+      </div>
 
-    <section id="om">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Hvad jeg laver</h2>
-            <div class="about-grid reveal" style="transition-delay: 0.1s">
-                <div class="about-card">
-                    <div class="about-card-num">01</div>
-                    <h3 class="about-card-title">Cybersikkerhed</h3>
-                    <p class="about-card-text">Netværkssikkerhed, penetration testing og sikker systemdesign. Arbejder med Wazuh SIEM, loganalyse og hærdning af egne systemer.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-card-num">02</div>
-                    <h3 class="about-card-title">Udvikling</h3>
-                    <p class="about-card-text">Bygger værktøjer og webapplikationer i Python og JavaScript, blandt andet et sikkerhedstoolkit til portscanning og OSINT.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-card-num">03</div>
-                    <h3 class="about-card-title">AI</h3>
-                    <p class="about-card-text">Bygger AI-assistenter og bruger sprogmodeller i den daglige udvikling, blandt andet chat-assistenten på denne side.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-card-num">04</div>
-                    <h3 class="about-card-title">Fotografering</h3>
-                    <p class="about-card-text">Bryllup, forlovelse, sport, portræt og event for private og virksomheder.</p>
-                </div>
-            </div>
+      <figure class="hero-portrait reveal" style="transition-delay:.1s">
+        <div class="portrait-frame">
+          <picture>
+            <source type="image/avif"
+              srcset="/images/photography/portræt/William_Larsen_1-400.avif 400w,
+                      /images/photography/portræt/William_Larsen_1-800.avif 800w"
+              sizes="340px">
+            <img src="/images/photography/portræt/William_Larsen_1-800.webp"
+              srcset="/images/photography/portræt/William_Larsen_1-400.webp 400w,
+                      /images/photography/portræt/William_Larsen_1-800.webp 800w"
+              sizes="340px"
+              alt="William Larsen"
+              width="340" height="425"
+              loading="eager" fetchpriority="high" decoding="async">
+          </picture>
+          <figcaption class="portrait-caption">
+            <strong>William Larsen</strong>
+            <span><span class="dot" aria-hidden="true"></span> København</span>
+          </figcaption>
         </div>
-    </section>
-
-    <section id="uddannelse">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Uddannelse</h2>
-            <div class="timeline">
-                <div class="tl-item reveal">
-                    <div class="tl-date">2025 — nu</div>
-                    <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-                    <div class="tl-body">
-                        <h3 class="tl-title">Cyber- og Computerteknologi (CCT)</h3>
-                        <p class="tl-subtitle">Aalborg Universitet · København · Bachelor</p>
-                        <p class="tl-text">Bachelor med fokus på internetteknologier, indlejrede systemer, programmering, systemudvikling, cybersikkerhed og bæredygtighed.</p>
-                        <ul class="tl-list">
-                            <li>1. semester: Iterativ programmering i C, computer engineering og problembaseret læring.</li>
-                            <li>2. semester: Agil systemudvikling, SCRUM, objektorienteret udvikling og diskrete strukturer.</li>
-                            <li>3. semester: Indlejrede systemer, algoritmer, lineær algebra og projektarbejde med sikkerhed.</li>
-                        </ul>
-                        <a class="tl-link" href="/projekter/#kode">Se uddannelsesprojekter →</a>
-                    </div>
-                </div>
-                <div class="tl-item reveal" style="transition-delay: 0.1s">
-                    <div class="tl-date">2021 — 2024</div>
-                    <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-                    <div class="tl-body">
-                        <h3 class="tl-title">HTX, Computer Science</h3>
-                        <p class="tl-subtitle">Sukkertoppen Gymnasium</p>
-                        <p class="tl-text">Fokus på programmering, design og naturvidenskab.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="erfaring">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Erfaring</h2>
-            <div class="timeline">
-                <div class="tl-item reveal">
-                    <div class="tl-date">2024 — nu</div>
-                    <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-                    <div class="tl-body">
-                        <h3 class="tl-title">Børnefoto</h3>
-                        <p class="tl-subtitle">Fotograf</p>
-                        <ul class="tl-list">
-                            <li>Fotografering af bryllupper og events.</li>
-                            <li>Portrætter til familier og erhverv.</li>
-                            <li>Salg af produkter samt inventar i virksomhed og butik.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="tl-item reveal" style="transition-delay: 0.1s">
-                    <div class="tl-date">2020 — nu</div>
-                    <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-                    <div class="tl-body">
-                        <h3 class="tl-title">PHO2ONE</h3>
-                        <p class="tl-subtitle">Selvstændig eventfotograf</p>
-                        <ul class="tl-list">
-                            <li>Driver eventfotografi-firma med ansvar for deadlines og levering.</li>
-                            <li>Teknisk erfaring med billed- og videoredigering samt opbygning af hjemmesider.</li>
-                            <li>Hele processen fra planlægning af fotografering til levering og fakturering.</li>
-                            <li>Kunder som Løberen, Verpan, B.93 og Campfire Security.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="tl-item reveal" style="transition-delay: 0.2s">
-                    <div class="tl-date">2023 — 2025</div>
-                    <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
-                    <div class="tl-body">
-                        <h3 class="tl-title">Netto</h3>
-                        <p class="tl-subtitle">1. assistent · Lukkeansvarlig</p>
-                        <ul class="tl-list">
-                            <li>Koordinerede opgaver og havde ansvar for ungarbejdere.</li>
-                            <li>Udviklede kunde- og kommunikationsevner samt evnen til at arbejde struktureret under pres.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="kompetencer" class="skills-section">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Tekniske kompetencer</h2>
-            <div class="skills-domains reveal" style="transition-delay: 0.1s">
-
-                <div class="domain-col">
-                    <p class="domain-title">Cybersikkerhed</p>
-                    <div class="domain-tags">
-                        <span class="dtag">Network Security</span>
-                        <span class="dtag">Penetration Testing</span>
-                        <span class="dtag">Wazuh SIEM</span>
-                        <span class="dtag">Loganalyse</span>
-                        <span class="dtag">Kryptografi</span>
-                        <span class="dtag">Linux</span>
-                        <span class="dtag">CTF</span>
-                        <span class="dtag">Nmap</span>
-                    </div>
-                </div>
-
-                <div class="domain-col">
-                    <p class="domain-title">Programmering</p>
-                    <div class="domain-tags">
-                        <span class="dtag">Python</span>
-                        <span class="dtag">Java</span>
-                        <span class="dtag">C</span>
-                        <span class="dtag">JavaScript</span>
-                        <span class="dtag">SQL</span>
-                    </div>
-                </div>
-
-                <div class="domain-col">
-                    <p class="domain-title">Web & drift</p>
-                    <div class="domain-tags">
-                        <span class="dtag">HTML / CSS</span>
-                        <span class="dtag">Git</span>
-                        <span class="dtag">GitHub Actions</span>
-                        <span class="dtag">Serverdrift</span>
-                        <span class="dtag">Docker</span>
-                        <span class="dtag">PostgreSQL</span>
-                        <span class="dtag">Cloudflare Workers</span>
-                        <span class="dtag">Thymeleaf</span>
-                    </div>
-                </div>
-
-                <div class="domain-col">
-                    <p class="domain-title">AI</p>
-                    <div class="domain-tags">
-                        <span class="dtag">Sprogmodeller</span>
-                        <span class="dtag">AI-agenter</span>
-                        <span class="dtag">Prompt engineering</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="fotografi" class="photo-section">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Fotografi</h2>
-            <div class="photo-teaser-grid reveal" style="transition-delay: 0.1s">
-                <a class="photo-teaser" href="/fotografi/bryllup/">
-                    <picture>
-                        <source type="image/avif" srcset="/images/photography/Bryllup/PX7_0332-400.avif 400w, /images/photography/Bryllup/PX7_0332-800.avif 800w, /images/photography/Bryllup/PX7_0332-1200.avif 1200w, /images/photography/Bryllup/PX7_0332-1600.avif 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <source type="image/webp" srcset="/images/photography/Bryllup/PX7_0332-400.webp 400w, /images/photography/Bryllup/PX7_0332-800.webp 800w, /images/photography/Bryllup/PX7_0332-1200.webp 1200w, /images/photography/Bryllup/PX7_0332-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <img src="/images/photography/Bryllup/PX7_0332-800.webp" alt="Bryllupsfotografi" width="800" height="1200" loading="lazy" decoding="async">
-                    </picture>
-                    <span class="photo-teaser-label">Bryllup</span>
-                </a>
-                <a class="photo-teaser" href="/fotografi/sport/">
-                    <picture>
-                        <source type="image/avif" srcset="/images/photography/Sport/WX7_8724-400.avif 400w, /images/photography/Sport/WX7_8724-800.avif 800w, /images/photography/Sport/WX7_8724-1200.avif 1200w, /images/photography/Sport/WX7_8724-1600.avif 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <source type="image/webp" srcset="/images/photography/Sport/WX7_8724-400.webp 400w, /images/photography/Sport/WX7_8724-800.webp 800w, /images/photography/Sport/WX7_8724-1200.webp 1200w, /images/photography/Sport/WX7_8724-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <img src="/images/photography/Sport/WX7_8724-800.webp" alt="Sportfotografi" width="800" height="1200" loading="lazy" decoding="async">
-                    </picture>
-                    <span class="photo-teaser-label">Sport</span>
-                </a>
-                <a class="photo-teaser" href="/fotografi/portraet/">
-                    <picture>
-                        <source type="image/avif" srcset="/images/photography/portræt/Jens_Myrup_1-400.avif 400w, /images/photography/portræt/Jens_Myrup_1-800.avif 800w, /images/photography/portræt/Jens_Myrup_1-1200.avif 1200w, /images/photography/portræt/Jens_Myrup_1-1600.avif 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <source type="image/webp" srcset="/images/photography/portræt/Jens_Myrup_1-400.webp 400w, /images/photography/portræt/Jens_Myrup_1-800.webp 800w, /images/photography/portræt/Jens_Myrup_1-1200.webp 1200w, /images/photography/portræt/Jens_Myrup_1-1600.webp 1600w" sizes="(max-width: 600px) 100vw, 33vw">
-                        <img src="/images/photography/portræt/Jens_Myrup_1-800.webp" alt="Portrætfotografi" width="800" height="1200" loading="lazy" decoding="async">
-                    </picture>
-                    <span class="photo-teaser-label">Portræt</span>
-                </a>
-            </div>
-            <a class="photo-teaser-link" href="/fotografi/">Se hele fotogalleriet <span aria-hidden="true">→</span></a>
-        </div>
-    </section>
-
-    <section id="kontakt" class="contact-section">
-        <div class="section-inner">
-            <h2 class="section-label reveal">Kontakt</h2>
-            <div class="contact-grid reveal" style="transition-delay: 0.1s">
-                <div class="contact-card">
-                    <p class="contact-type">Email</p>
-                    <a href="mailto:william@aekko.com" class="contact-value">william@aekko.com</a>
-                </div>
-                <div class="contact-card">
-                    <p class="contact-type">Telefon</p>
-                    <a href="tel:+4522417026" class="contact-value">+45 22 41 70 26</a>
-                </div>
-                <div class="contact-card">
-                    <p class="contact-type">LinkedIn</p>
-                    <a href="https://linkedin.com/in/william-larsen-5b12002a0/" target="_blank" class="contact-value">linkedin.com/in/william-larsen</a>
-                </div>
-                <div class="contact-card">
-                    <p class="contact-type">GitHub</p>
-                    <a href="https://github.com/Williamxx7" target="_blank" class="contact-value">github.com/Williamxx7</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <p>© 2026 William Larsen</p>
-        <nav class="footer-links" aria-label="Sidefodet navigation">
-            <a href="/projekter/">Projekter</a>
-            <a href="/fotografi/">Fotografi</a>
-            <a href="/certifikater/">Certifikater</a>
-      <a href="/ctf/">CTF</a>
-            <a href="https://lab.williamlarsen.dk/">Lab</a>
-            <a href="https://github.com/Williamxx7">GitHub</a>
-            <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
-            <a href="mailto:william@aekko.com">Email</a>
-            <a href="tel:+4522417026">+45 22 41 70 26</a>
-        </nav>
-    </footer>
-
-    <script>
-        // Scroll reveal
-        const reveals = document.querySelectorAll('.reveal');
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.classList.add('visible');
-                    io.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.12 });
-        reveals.forEach(el => io.observe(el));
-
-        // Skill bars
-        const bars = document.querySelectorAll('.skill-bar-fill');
-        const barIO = new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting) {
-                    e.target.style.width = e.target.dataset.w + '%';
-                    barIO.unobserve(e.target);
-                }
-            });
-        }, { threshold: 0.5 });
-        bars.forEach(b => barIO.observe(b));
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(a => {
-            a.addEventListener('click', e => {
-                const t = document.querySelector(a.getAttribute('href'));
-                if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            });
-        });
-
-        // Hamburger
-        // Scroll arrow — skjul ved scroll eller klik
-        // Scroll arrow
-        const scrollArrow = document.querySelector('.scroll-arrow');
-
-        if (scrollArrow) {
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 300) {
-                    scrollArrow.style.opacity = '0';
-                    scrollArrow.style.pointerEvents = 'none';
-                } else {
-                    scrollArrow.style.opacity = '1';
-                    scrollArrow.style.pointerEvents = 'auto';
-                }
-            }, { passive: true });
-        }
-
-
-    </script>
-
-    <div class="pixel-chat">
-        <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
-        <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
+      </figure>
     </div>
-    <script src="/pixel-william.js" defer></script>
-    <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
+
+    <div class="wrap">
+      <dl class="status-strip reveal">
+        <div><dt>studie</dt><dd>CCT · AAU København</dd></div>
+        <div><dt>lab</dt><dd>Wazuh · Suricata · Cowrie</dd></div>
+        <div><dt>fokus</dt><dd>Netværk · SIEM · hærdning</dd></div>
+        <div><dt>værktøj</dt><dd>Python · Docker · Linux</dd></div>
+        <div><dt>status</dt><dd><span class="status-live"><span class="dot" aria-hidden="true"></span> søger studiejob</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="om">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">01 / Fokus</p>
+          <h2>Det arbejder jeg med</h2>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card reveal">
+          <p class="card-num">01</p>
+          <h3>Sikkerhed</h3>
+          <p>Netværkssikkerhed, hærdning og loganalyse. Driver Wazuh SIEM i eget lab og arbejder med detection og hændelsesforløb.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.08s">
+          <p class="card-num">02</p>
+          <h3>Udvikling</h3>
+          <p>Værktøjer og webapplikationer i Python og JavaScript. Fra portscanning og OSINT til Cloudflare Workers og D1.</p>
+        </article>
+        <article class="card reveal" style="transition-delay:.16s">
+          <p class="card-num">03</p>
+          <h3>AI</h3>
+          <p>Bygger assistenter og bruger sprogmodeller i den daglige udvikling, blandt andet chat-assistenten på denne side.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projekter">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">02 / Udvalgt arbejde</p>
+          <h2>Projekter</h2>
+        </div>
+        <a class="link-arrow" href="/projekter/">Alle projekter →</a>
+      </div>
+
+      <div class="project-grid">
+        <a class="project reveal" href="/projekter/sentinel/">
+          <div class="project-meta">
+            <span>Cybersikkerhed</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> Live</span>
+          </div>
+          <h3>Sentinel</h3>
+          <p>Personligt sikkerhedsdashboard til enheder, uptime, hændelser og krypterede noter. En agent scanner netværket og sender data til en Cloudflare Worker med D1.</p>
+          <div class="project-stack">
+            <span>Astro</span><span>TypeScript</span><span>Workers</span><span>D1</span>
+          </div>
+          <span class="project-more">Læs case →</span>
+        </a>
+
+        <a class="project reveal" href="/projekter/homelab/" style="transition-delay:.08s">
+          <div class="project-meta">
+            <span>Homelab</span>
+            <span class="project-status"><span class="dot" aria-hidden="true"></span> I drift</span>
+          </div>
+          <h3>Homelab og Wazuh</h3>
+          <p>Proxmox med isolerede netværkssegmenter, Wazuh SIEM, Kali og et Ubuntu-mål. Brugt til at øve angreb og bagefter følge dem i logs og alarmer.</p>
+          <div class="project-stack">
+            <span>Proxmox</span><span>Wazuh</span><span>Kali</span><span>Ubuntu</span>
+          </div>
+          <span class="project-more">Læs case →</span>
+        </a>
+
+        <a class="project reveal" href="https://github.com/Williamxx7/Cyber_toolkit" target="_blank" rel="noopener" style="transition-delay:.16s">
+          <div class="project-meta">
+            <span>Værktøj</span>
+            <span class="project-status">Open source</span>
+          </div>
+          <h3>Cybersecurity Terminal Toolkit</h3>
+          <p>Python-værktøj til egne systemer, CTF og lab. Samler portscanning, OSINT, domæne-recon og JWT-analyse i én terminalapplikation.</p>
+          <div class="project-stack">
+            <span>Python</span><span>Network</span><span>Kryptografi</span>
+          </div>
+          <span class="project-more">GitHub →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kompetencer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">03 / Værktøjskasse</p>
+          <h2>Tekniske kompetencer</h2>
+        </div>
+      </div>
+      <div class="skill-rows reveal">
+        <div class="skill-row">
+          <h3>Cybersikkerhed</h3>
+          <div class="skill-tags">
+            <span>Network Security</span>
+            <span>Penetration Testing</span>
+            <span>Wazuh SIEM</span>
+            <span>Loganalyse</span>
+            <span>Kryptografi</span>
+            <span>Linux</span>
+            <span>CTF</span>
+            <span>Nmap</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>Programmering</h3>
+          <div class="skill-tags">
+            <span>Python</span>
+            <span>Java</span>
+            <span>C</span>
+            <span>JavaScript</span>
+            <span>SQL</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>Web og drift</h3>
+          <div class="skill-tags">
+            <span>HTML / CSS</span>
+            <span>Git</span>
+            <span>GitHub Actions</span>
+            <span>Serverdrift</span>
+            <span>Docker</span>
+            <span>PostgreSQL</span>
+            <span>Cloudflare Workers</span>
+            <span>Thymeleaf</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <h3>AI</h3>
+          <div class="skill-tags">
+            <span>Sprogmodeller</span>
+            <span>AI-agenter</span>
+            <span>Prompt engineering</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="baggrund">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="label">04 / Baggrund</p>
+          <h2>Uddannelse og erfaring</h2>
+        </div>
+      </div>
+
+      <div class="bg-grid">
+        <div class="bg-col reveal">
+          <h3>Uddannelse</h3>
+
+          <div class="bg-item">
+            <p class="bg-date">2025 — nu</p>
+            <h4>Cyber- og Computerteknologi (CCT)</h4>
+            <p class="bg-sub">Aalborg Universitet · København · Bachelor</p>
+            <p>Internetteknologier, indlejrede systemer, programmering og systemudvikling. 1. semester i C, 2. semester med agil udvikling og objektorientering, 3. semester med indlejrede systemer og sikkerhed.</p>
+          </div>
+
+          <div class="bg-item">
+            <p class="bg-date">2021 — 2024</p>
+            <h4>HTX, Computer Science</h4>
+            <p class="bg-sub">Sukkertoppen Gymnasium</p>
+            <p>Programmering, design og naturvidenskab.</p>
+          </div>
+        </div>
+
+        <div class="bg-col reveal" style="transition-delay:.08s">
+          <h3>Erfaring</h3>
+
+          <div class="bg-item">
+            <p class="bg-date">2024 — nu</p>
+            <h4>Fotograf</h4>
+            <p class="bg-sub">Børnefoto</p>
+            <p>Bryllupper, events og portrætter for private og erhverv. Salg og varehåndtering i butik.</p>
+          </div>
+
+          <div class="bg-item">
+            <p class="bg-date">2020 — nu</p>
+            <h4>Selvstændig eventfotograf</h4>
+            <p class="bg-sub">PHO2ONE</p>
+            <p>Egen virksomhed med ansvar for hele forløbet fra planlægning til levering og fakturering. Kunder som Løberen, Verpan, B.93 og Campfire Security.</p>
+          </div>
+
+          <div class="bg-item">
+            <p class="bg-date">2023 — 2025</p>
+            <h4>1. assistent · Lukkeansvarlig</h4>
+            <p class="bg-sub">Netto</p>
+            <p>Koordinering af opgaver og ansvar for ungarbejdere i et højt tempo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="kontakt">
+    <div class="wrap">
+      <div class="contact reveal">
+        <div>
+          <p class="label">05 / Kontakt</p>
+          <h2>Lad os tale sammen</h2>
+          <p>Søger studiejob inden for IT, software eller sikkerhed. Skriv hvis du vil høre mere.</p>
+          <a class="contact-mail" href="mailto:william@aekko.com">william@aekko.com</a>
+          <div class="contact-links">
+            <a href="tel:+4522417026">+45 22 41 70 26</a>
+            <a href="https://github.com/Williamxx7" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/william-larsen-5b12002a0/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://foto.williamlarsen.dk/">Fotografi</a>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="mailto:william@aekko.com">Skriv til mig</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Sidefodet navigation">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/">CTF</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
+</script>
+
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
 </body>
 </html>

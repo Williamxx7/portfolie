@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://williamlarsen.dk/image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+<meta property="og:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
 <meta property="og:url" content="https://williamlarsen.dk/ctf/0day/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="da_DK">
@@ -18,16 +18,17 @@
 <meta name="twitter:title" content="0day — CTF-writeup | William Larsen">
 <meta name="twitter:description" content="Exploitation-opgave med Shellshock og privilege escalation via overlayfs.">
 <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
+<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
 <meta name="theme-color" content="#8b6c4f">
 <title>0day — CTF-writeup | William Larsen</title>
 <link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/projekter/case-20261021b.css">
 <link rel="stylesheet" href="/ctf/ctf.css">
-<link rel="stylesheet" href="/nav-20261021c.css">
+<link rel="stylesheet" href="/nav-20261127.css">
+<link rel="stylesheet" href="/theme-20261127.css">
 <script src="/nav-20261021.js" defer></script>
 <script type="application/ld+json">
 {
@@ -58,17 +59,15 @@
 <body>
 <header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
       <a href="/">Forside</a>
       <a href="/projekter/">Projekter</a>
-      <a href="/fotografi/">Fotografi</a>
       <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/" class="is-active" aria-current="page">CTF</a>
-      <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
@@ -217,10 +216,9 @@ root</code></pre>
   <span>© 2026 William Larsen</span>
   <div class="footer-links">
     <a href="/projekter/">Projekter</a>
-    <a href="/fotografi/">Fotografi</a>
+    <a href="https://foto.williamlarsen.dk/">Fotografi</a>
     <a href="/certifikater/">Certifikater</a>
     <a href="/ctf/">CTF</a>
-    <a href="https://lab.williamlarsen.dk/">Lab</a>
     <a href="https://github.com/Williamxx7">GitHub</a>
     <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
     <a href="tel:+4522417026">+45 22 41 70 26</a>
