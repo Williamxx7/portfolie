@@ -12,56 +12,12 @@ https://portfolio.williamlarsen2005.workers.dev/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tryhackme.com https://*.tryhackme.com; connect-src 'self' https://william-chat.williamlarsen2005.workers.dev https://cloudflareinsights.com; frame-src https://tryhackme.com https://*.tryhackme.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests
 
+# Images rarely change, so they can be cached for a month.
 /images/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
 /image.png
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/data/*
-  ! Cache-Control
-  Cache-Control: public, max-age=300
-
-/fotografi/style-20261021b.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/fotografi/*.js
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/projekter/case-20261021b.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/projekter/case-20261021d.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/nav-20261021c.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/site-20261127.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/nav-20261127.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/theme-20261127.css
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-
-/nav-20261021.js
-  ! Cache-Control
-  Cache-Control: public, max-age=2592000
-
-/certifikater/*.css
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
@@ -76,3 +32,17 @@ https://portfolio.williamlarsen2005.workers.dev/*
 /certifikater/*.webp
   ! Cache-Control
   Cache-Control: public, max-age=2592000
+
+/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=300
+
+# CSS and JS change during development. Five minutes keeps edits visible
+# without renaming files, and stale-while-revalidate keeps it fast.
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
