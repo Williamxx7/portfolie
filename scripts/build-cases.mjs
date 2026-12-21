@@ -257,6 +257,8 @@ const cases = [
         src: "/projekter/homelab/homelab-v4.png",
         srcset: "/projekter/homelab/homelab-v4.png 1x, /projekter/homelab/homelab-v4-2x.png 2x",
         href: "/projekter/homelab/homelab-v4-2x.png",
+        width: 1880,
+        height: 1190,
         alt: "Netværksdiagram over hjemmelabbet med Proxmox, LAN, lab-segment og isoleret målesegment",
         caption: "Netværksdiagram for hjemmelabbet. Adresserne er dokumentationsadresser eller placeholders, ikke de faktiske. Klik for at åbne i fuld størrelse."
       }
@@ -419,8 +421,10 @@ const page = item => {
   ${section.paragraphs.map(paragraph => `<p>${esc(paragraph)}</p>`).join("\n  ")}
 </section>`).join("\n");
 
-  const figures = item.figures && item.figures.length ? item.figures.map(figure => {
-    const img = `<img src="${esc(figure.src)}"${figure.srcset ? ` srcset="${esc(figure.srcset)}"` : ""} alt="${esc(figure.alt)}" loading="lazy" decoding="async">`;
+  const figures = item.figures && item.figures.length ? item.figures.map((figure, index) => {
+    const dims = figure.width && figure.height ? ` width="${figure.width}" height="${figure.height}"` : "";
+    const priority = index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
+    const img = `<img src="${esc(figure.src)}"${figure.srcset ? ` srcset="${esc(figure.srcset)}"` : ""} alt="${esc(figure.alt)}"${dims}${priority} decoding="async">`;
     const media = figure.href ? `<a class="case-figure-link" href="${esc(figure.href)}" data-lightbox-src="${esc(figure.href)}" data-lightbox-alt="${esc(figure.alt)}">${img}</a>` : img;
     return `<figure class="case-figure">
   ${media}

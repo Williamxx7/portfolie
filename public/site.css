@@ -294,9 +294,8 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--sp-5);
   margin: clamp(36px, 5vw, 60px) 0 0;
-  padding-block: var(--sp-5);
+  padding-top: var(--sp-5);
   border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .fact-list dt {
@@ -327,6 +326,11 @@ h3 {
   align-items: start;
   padding-block: var(--sp-5);
   border-bottom: 1px solid var(--line);
+}
+
+.project-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .project-row-meta {
@@ -381,6 +385,11 @@ h3 {
   gap: var(--sp-5);
   padding-block: var(--sp-4);
   border-bottom: 1px solid var(--line);
+}
+
+.skill-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
 }
 
 .skill-row h3 {
@@ -952,18 +961,18 @@ body.lightbox-open .pixel-chat-bubble {
 }
 
 .cert-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  position: relative;
   aspect-ratio: 16 / 9;
-  padding: var(--sp-4);
+  overflow: hidden;
   background: var(--surface-2);
   border-bottom: 1px solid var(--line);
 }
 
 .cert-media img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: var(--sp-4);
+  width: calc(100% - var(--sp-4) * 2);
+  height: calc(100% - var(--sp-4) * 2);
   object-fit: contain;
 }
 

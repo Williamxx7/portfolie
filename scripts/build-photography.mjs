@@ -191,16 +191,18 @@ const lightbox = `
 
 await mkdir(outDir, { recursive: true });
 
-const categoryCards = categories.map(category => {
+const categoryCards = categories.map((category, index) => {
   const images = gallery[category.key] || [];
   const first = images[0];
   const { width, height } = sizeFor(first);
+  const loading = index < 2 ? "eager" : "lazy";
+  const priority = index === 0 ? ' fetchpriority="high"' : "";
   return `<a class="category-card" href="/${category.slug}/">
   <div class="category-media">
     <picture>
       <source type="image/avif" srcset="${esc(first.avifSrcset)}" sizes="(max-width: 760px) 100vw, 50vw">
       <source type="image/webp" srcset="${esc(first.webpSrcset)}" sizes="(max-width: 760px) 100vw, 50vw">
-      <img src="${esc(srcLast(first.webpSrcset))}" alt="${esc(category.alt)}" width="${width}" height="${height}" loading="lazy" decoding="async">
+      <img src="${esc(srcLast(first.webpSrcset))}" alt="${esc(category.alt)}" width="${width}" height="${height}" loading="${loading}"${priority} decoding="async">
     </picture>
   </div>
   <div class="category-copy">
@@ -264,16 +266,18 @@ for (const category of categories) {
   const pagePath = `/${category.slug}/`;
   const canonical = fotoAbsolute(pagePath);
   const first = images[0];
+  const col = Math.ceil(images.length / 3);
   const imageMarkup = images.map((image, index) => {
     const { width, height } = sizeFor(image);
     const caption = captionFor(category, index);
     const full = srcLast(image.webpSrcset);
+    const eager = index === 0 || index === 1 || index === col || index === col * 2;
     return `<figure class="photo-card">
   <a class="photo-link" href="${esc(full)}" data-full="${esc(full)}" data-caption="${esc(caption)}" aria-label="Åbn ${esc(caption)}">
     <picture>
       <source type="image/avif" srcset="${esc(image.avifSrcset)}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw">
       <source type="image/webp" srcset="${esc(image.webpSrcset)}" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw">
-      <img src="${esc(srcLast(image.webpSrcset))}" alt="${esc(caption)}" width="${width}" height="${height}" loading="${index === 0 ? "eager" : "lazy"}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ""}>
+      <img src="${esc(srcLast(image.webpSrcset))}" alt="${esc(caption)}" width="${width}" height="${height}" loading="${eager ? "eager" : "lazy"}" decoding="async"${index === 0 ? ' fetchpriority="high"' : ""}>
     </picture>
   </a>
 </figure>`;
