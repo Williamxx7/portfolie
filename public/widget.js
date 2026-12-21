@@ -31,16 +31,16 @@
     --p2-ink: var(--text, #1a1917);
     --p2-muted: var(--muted, #6b6760);
     --p2-line: var(--line, #e8e5e0);
-    --p2-accent: var(--accent, #8b6c4f);
-    --p2-accent-ink: var(--bg, #faf9f7);
-    --p2-user: var(--accent, #8b6c4f);
+    --p2-accent: var(--accent, #e06d2b);
+    --p2-accent-ink: var(--accent-ink, #ffffff);
+    --p2-user: var(--accent, #e06d2b);
     --p2-bot: var(--surface-2, #f3f1ed);
     --p2-head: var(--surface-2, #fffdf9);
     position: fixed;
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));
     z-index: 2147483000;
-    font: 15px/1.45 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 15px/1.45 var(--sans, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
     color: var(--p2-ink);
   }
   .p2-root * { box-sizing: border-box; }
@@ -75,7 +75,7 @@
     height: min(520px, calc(100dvh - 90px));
     background: var(--p2-bg);
     border: 1px solid var(--p2-line);
-    border-radius: 14px;
+    border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
   }

@@ -1,64 +1,99 @@
+/* Shared navigation and accessibility helpers for williamlarsen.dk and foto.williamlarsen.dk */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 300;
+  background: var(--accent, #e06d2b);
+  color: var(--accent-ink, #131517);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--sans, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent, #e06d2b);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .wx-header {
   position: sticky;
   top: 0;
   z-index: 200;
-  background: rgba(250, 249, 247, 0.95);
-  border-bottom: 1px solid #e8e5e0;
-  backdrop-filter: blur(12px);
+  background: var(--nav-bg, rgba(19, 21, 23, 0.92));
+  border-bottom: 1px solid var(--line, #282c30);
+  backdrop-filter: blur(10px);
 }
 
 .wx-header-inner {
   width: 100%;
-  margin: 0 auto;
-  padding: 1rem 5%;
+  max-width: var(--wrap, 1120px);
+  min-height: 64px;
+  margin-inline: auto;
+  padding-inline: var(--gutter, clamp(20px, 4vw, 40px));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .wx-logo {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 1.2rem;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  color: #1a1917;
+  font-family: var(--mono, "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text, #eae7e1);
   text-decoration: none;
   flex-shrink: 0;
+}
+
+.wx-logo span {
+  color: var(--accent, #e06d2b);
 }
 
 .wx-nav {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
-  max-width: none;
-  margin: 0 0 0 auto;
+  gap: 1.75rem;
+  margin-left: auto;
 }
 
 .wx-nav a {
-  font-family: "DM Sans", system-ui, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #6b6760;
+  font-family: var(--sans, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted, #9da4aa);
   text-decoration: none;
   padding-bottom: 0.2rem;
   border-bottom: 1px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  transition: color 0.16s, border-color 0.16s;
 }
 
-.wx-nav a:hover { color: #1a1917; }
-.wx-nav a.is-active { color: #8b6c4f; border-bottom-color: #c4a882; }
+.wx-nav a:hover {
+  color: var(--text, #eae7e1);
+}
+
+.wx-nav a.is-active {
+  color: var(--text, #eae7e1);
+  border-bottom-color: var(--accent, #e06d2b);
+}
 
 .wx-menu-btn {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 34px;
-  height: 34px;
-  padding: 7px;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -68,42 +103,52 @@
   display: block;
   width: 20px;
   height: 1.5px;
-  background: #1a1917;
+  background: var(--text, #eae7e1);
   transition: transform 0.2s, opacity 0.2s;
 }
 
-.wx-menu-btn.is-open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.wx-menu-btn.is-open span:nth-child(2) { opacity: 0; }
-.wx-menu-btn.is-open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-.wx-menu-btn:focus-visible { outline: 2px solid #8b6c4f; outline-offset: 2px; }
+.wx-menu-btn.is-open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.wx-menu-btn.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.wx-menu-btn.is-open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
 
 @media (max-width: 760px) {
   .wx-header-inner {
-    padding: 0.95rem 5%;
+    min-height: 56px;
   }
 
-  .wx-menu-btn { display: flex; }
+  .wx-menu-btn {
+    display: flex;
+  }
 
   .wx-nav {
     position: absolute;
     top: 100%;
-    right: 0;
     left: 0;
+    right: 0;
     display: none;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.15rem;
+    gap: 1rem;
     margin: 0;
-    padding: 1.5rem 5% 1.75rem;
-    background: rgba(250, 249, 247, 0.98);
-    border-bottom: 1px solid #e8e5e0;
-    box-shadow: 0 12px 24px rgba(26, 25, 23, 0.06);
+    padding: 1.25rem var(--gutter, clamp(20px, 4vw, 40px)) 1.5rem;
+    background: var(--bg, #131517);
+    border-bottom: 1px solid var(--line, #282c30);
   }
 
-  .wx-nav.is-open { display: flex; }
+  .wx-nav.is-open {
+    display: flex;
+  }
 
   .wx-nav a {
-    font-size: 0.78rem;
-    padding-bottom: 0.1rem;
+    font-size: 0.95rem;
+    padding-bottom: 0.15rem;
   }
 }

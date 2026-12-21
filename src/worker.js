@@ -4,8 +4,11 @@ const FOTO_HOST = "foto.williamlarsen.dk";
 // Assets that live at the root of the public folder and are shared by both sites.
 const SHARED_PREFIXES = [
   "/images/",
+  "/nav.css",
+  "/nav.js",
   "/nav-",
   "/favicon",
+  "/apple-touch-icon.png",
   "/pixel-william.js",
   "/widget.js"
 ];
@@ -39,6 +42,14 @@ export default {
 
     // Photography now lives on its own subdomain.
     if (host === FOTO_HOST) {
+      if (url.pathname === "/fotografi" || url.pathname.startsWith("/fotografi/")) {
+        const target = new URL(request.url);
+        target.protocol = "https:";
+        target.hostname = FOTO_HOST;
+        const rest = url.pathname.replace(/^\/fotografi/, "");
+        target.pathname = rest || "/";
+        return Response.redirect(target.toString(), 301);
+      }
       const target = new URL(request.url);
       target.pathname = fotoAssetPath(url.pathname);
       return env.ASSETS.fetch(new Request(target.toString(), request));

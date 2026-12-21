@@ -39,12 +39,24 @@ test("photography on the main domain redirects to the subdomain", async () => {
   }
 });
 
+test("photography host redirects legacy /fotografi/ prefix to root", async () => {
+  for (const [from, to] of [
+    ["https://foto.williamlarsen.dk/fotografi", "https://foto.williamlarsen.dk/"],
+    ["https://foto.williamlarsen.dk/fotografi/", "https://foto.williamlarsen.dk/"],
+    ["https://foto.williamlarsen.dk/fotografi/bryllup/", "https://foto.williamlarsen.dk/bryllup/"]
+  ]) {
+    const res = await call(from, "foto.williamlarsen.dk");
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("location"), to, from);
+  }
+});
+
 test("photography host maps pages to the /fotografi folder", async () => {
   const cases = [
     ["https://foto.williamlarsen.dk/", "/fotografi/"],
     ["https://foto.williamlarsen.dk/bryllup/", "/fotografi/bryllup/"],
-    ["https://foto.williamlarsen.dk/style-20261030.css", "/fotografi/style-20261030.css"],
-    ["https://foto.williamlarsen.dk/fotografi/bryllup/", "/fotografi/bryllup/"]
+    ["https://foto.williamlarsen.dk/style.css", "/fotografi/style.css"],
+    ["https://foto.williamlarsen.dk/gallery.js", "/fotografi/gallery.js"]
   ];
   for (const [url, expected] of cases) {
     const res = await call(url, "foto.williamlarsen.dk");
@@ -56,12 +68,15 @@ test("photography host maps pages to the /fotografi folder", async () => {
 test("photography host leaves shared assets at the root", async () => {
   for (const path of [
     "/images/photography/Bryllup/PX7_0332-800.webp",
-    "/nav-20261021c.css",
+    "/nav.css",
+    "/nav.js",
+    "/apple-touch-icon.png",
     "/favicon.svg",
     "/pixel-william.js",
     "/widget.js"
   ]) {
     const res = await call(`https://foto.williamlarsen.dk${path}`, "foto.williamlarsen.dk");
+    assert.equal(res.status, 200, path);
     assert.equal(await res.text(), path, path);
   }
 });

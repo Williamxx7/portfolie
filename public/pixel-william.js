@@ -174,11 +174,11 @@
       ".pw.pw-live canvas{animation:pw-bob 1.4s steps(1,end) infinite}" +
       "@keyframes pw-bob{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(calc(var(--pw-px) * -1))}}" +
       ".pixel-chat{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom, 0px));z-index:2147483000;display:flex;flex-direction:column;align-items:flex-end;gap:6px}" +
-      ".pixel-chat-bubble{position:relative;max-width:220px;padding:7px 10px;background:var(--surface,#fffdf9);color:var(--text,#1a1917);border:1px solid var(--line-strong,#1a1917);box-shadow:3px 3px 0 rgba(0,0,0,.45);font:500 10.5px/1.5 var(--mono,'JetBrains Mono',ui-monospace,Menlo,monospace);letter-spacing:.07em;text-transform:uppercase;text-align:left;border-radius:3px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}" +
+      ".pixel-chat-bubble{position:relative;max-width:220px;padding:7px 10px;background:var(--surface,#fffdf9);color:var(--text,#141618);border:1px solid var(--line-strong,#3a4046);box-shadow:0 4px 14px rgba(0,0,0,.25);font:500 12px/1.4 var(--sans,system-ui,sans-serif);text-align:left;border-radius:4px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}" +
       ".pixel-chat-bubble.is-visible{opacity:1;visibility:visible;transform:translateY(0)}" +
-      ".pixel-chat-bubble::after{content:'';position:absolute;left:auto;right:20px;bottom:-5px;width:9px;height:9px;background:var(--surface,#fffdf9);border-right:1px solid var(--line-strong,#1a1917);border-bottom:1px solid var(--line-strong,#1a1917);transform:rotate(45deg)}" +
+      ".pixel-chat-bubble::after{content:'';position:absolute;left:auto;right:20px;bottom:-5px;width:9px;height:9px;background:var(--surface,#fffdf9);border-right:1px solid var(--line-strong,#3a4046);border-bottom:1px solid var(--line-strong,#3a4046);transform:rotate(45deg)}" +
       "@media(prefers-reduced-motion:reduce){.pixel-chat-bubble{transition:none}}" +
-      "@media(max-width:520px){.pixel-chat-bubble{max-width:158px;padding:6px 8px;font-size:9.5px}}" +
+      "@media(max-width:520px){.pixel-chat-bubble{max-width:170px;padding:6px 8px;font-size:11px}}" +
       ".pw.pw-jump{animation:pw-jump .5s steps(1,end)}" +
       "@keyframes pw-jump{0%,100%{transform:translateY(0)}20%,80%{transform:translateY(calc(var(--pw-px) * -2))}40%,60%{transform:translateY(calc(var(--pw-px) * -4))}}" +
       ".pw-flash canvas{filter:brightness(1.8)}";
@@ -187,7 +187,7 @@
 
   function autoTheme() {
     var path = window.location.pathname;
-    if (path.indexOf("/fotografi") === 0) return "camera";
+    if (window.location.hostname.indexOf("foto.") === 0 || path.indexOf("/fotografi") === 0) return "camera";
     if (path.indexOf("/certifikater") === 0) return "certificate";
     if (path.indexOf("/projekter") === 0 || path.indexOf("/lab") === 0) return "laptop";
     return "default";

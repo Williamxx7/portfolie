@@ -5,43 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Writeup af Campfire-opgaven Who Left a Clue. Base64 i et blogindlæg, EXIF og binwalk på billeder, login, og ffuf mod CPR-API'et med seq-genererede kandidater.">
 <link rel="canonical" href="https://williamlarsen.dk/ctf/who-left-a-clue/">
-<meta property="og:title" content="Who Left a Clue — CTF-writeup | William Larsen">
+<meta property="og:title" content="Who Left a Clue, CTF-writeup | William Larsen">
 <meta property="og:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
 <meta property="og:image" content="https://williamlarsen.dk/image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
+<meta property="og:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
 <meta property="og:url" content="https://williamlarsen.dk/ctf/who-left-a-clue/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="da_DK">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Who Left a Clue — CTF-writeup | William Larsen">
+<meta name="twitter:title" content="Who Left a Clue, CTF-writeup | William Larsen">
 <meta name="twitter:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
 <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
-<meta name="theme-color" content="#8b6c4f">
-<title>Who Left a Clue — CTF-writeup | William Larsen</title>
-<link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
+<meta name="twitter:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
+<meta name="theme-color" content="#131517">
+<title>Who Left a Clue, CTF-writeup | William Larsen</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projekter/case-20261021b.css">
-<link rel="stylesheet" href="/ctf/ctf.css">
-<link rel="stylesheet" href="/nav-20261128.css">
-<link rel="stylesheet" href="/theme-20261128.css">
-<script src="/nav-20261021.js" defer></script>
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/nav.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Who Left a Clue — CTF-writeup",
+  "headline": "Who Left a Clue, CTF-writeup",
   "description": "OSINT og web med base64, EXIF, binwalk, login og ffuf mod et CPR-API.",
   "url": "https://williamlarsen.dk/ctf/who-left-a-clue/",
   "inLanguage": "da-DK",
   "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" },
   "publisher": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" },
   "about": ["Capture The Flag", "OSINT", "EXIF", "ffuf", "Web enumeration"],
-  "isPartOf": { "@type": "CollectionPage", "name": "CTF & writeups", "url": "https://williamlarsen.dk/ctf/" }
+  "isPartOf": { "@type": "CollectionPage", "name": "CTF og writeups", "url": "https://williamlarsen.dk/ctf/" }
 }
 </script>
 <script type="application/ld+json">
@@ -50,13 +48,14 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://williamlarsen.dk/" },
-    { "@type": "ListItem", "position": 2, "name": "CTF & writeups", "item": "https://williamlarsen.dk/ctf/" },
+    { "@type": "ListItem", "position": 2, "name": "CTF og writeups", "item": "https://williamlarsen.dk/ctf/" },
     { "@type": "ListItem", "position": 3, "name": "Who Left a Clue", "item": "https://williamlarsen.dk/ctf/who-left-a-clue/" }
   ]
 }
 </script>
 </head>
 <body>
+<a class="skip-link" href="#indhold">Spring til indhold</a>
 <header class="wx-header">
   <div class="wx-header-inner">
     <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
@@ -71,27 +70,22 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main id="indhold">
+  <div class="wrap page-hero">
+    <div class="case-body">
   <nav class="breadcrumbs" aria-label="Brødkrumme">
-    <a href="/">Forside</a><span>/</span><a href="/ctf/">CTF</a><span>/</span><span>Who Left a Clue</span>
+    <a href="/">Forside</a><span aria-hidden="true">/</span><a href="/ctf/">CTF</a><span aria-hidden="true">/</span><span>Who Left a Clue</span>
   </nav>
-  <p class="eyebrow">Campfire · writeup</p>
+  <p class="page-kicker">Campfire, writeup</p>
   <h1>Who Left a Clue</h1>
-  <p class="lead">En opgave hvor svarene ikke lå i sårbarheder, men i det folk glemmer at rydde op efter: base64 i et blogindlæg, EXIF i et billede og en zipfil gemt bag et JPEG. Adgangen til bloggen gav en fødselsdag, og den blev brugt til at brute-force et CPR-nummer og trække resten ud af to API-endpoints.</p>
+  <p class="lead">Svarene lå i det, folk glemmer at rydde op efter: base64 i et blogindlæg, EXIF i et billede og en zipfil gemt bag et JPEG. Adgangen til bloggen gav en fødselsdag, og den blev brugt til at brute-force et CPR-nummer og trække resten ud af to API-endpoints.</p>
   <div class="meta-row">
     <span class="meta-chip live">Løst</span>
     <span class="meta-chip">OSINT / Web</span>
     <span class="meta-chip">Campfire</span>
     <span class="meta-chip">2026</span>
   </div>
-  <div class="tech-tags">
-    <span>base64</span>
-    <span>EXIF</span>
-    <span>binwalk</span>
-    <span>seq</span>
-    <span>ffuf</span>
-    <span>curl</span>
-  </div>
+  <p class="stack-line">base64, EXIF, binwalk, seq, ffuf, curl</p>
 
   <div class="writeup-note">Flags er fjernet fra denne offentlige version, og personoplysninger er udeladt eller skrevet som REDACTED. Alle data i opgaven er fiktive.</div>
 
@@ -155,7 +149,7 @@ curl -sS http://TARGET/user/BRUGERNAVN | python3 -m json.tool</code></pre>
 
     <h2>Hvad jeg lærte</h2>
     <p>Ingen af fundene krævede en exploit. De krævede, at man kiggede de steder, folk glemmer: i sidekilden, i metadata og i filer, der ligger i webroden. Det er også derfor, opgaven er god træning frem for bare sjov.</p>
-    <p>Den anden lærdom er om søgerum. Da fødselsdagen var kendt, var der kun 10.000 kandidater tilbage, og det er små nok til at køre igennem på under et minut. Det er samme princip som ved brugernavne med tal-suffix: kend formatet, og søgningen bliver pludselig overskuelig.</p>
+    <p>Den anden lærdom er om søgerum. Da fødselsdagen var kendt, var der kun 10.000 kandidater tilbage, og det er småt nok til at køre igennem på under et minut. Det er samme princip som ved brugernavne med tal-suffix: kend formatet, og søgningen bliver pludselig overskuelig.</p>
     <p>Den tredje er, at <code>ffuf</code> ikke kun er til mapper og filer. Den kan lige så godt bruges mod et API, hvor parameteren er en identifikator.</p>
 
     <h2>Udbedring</h2>
@@ -171,20 +165,25 @@ curl -sS http://TARGET/user/BRUGERNAVN | python3 -m json.tool</code></pre>
   </article>
 
   <div class="writeup-footer">
-    <a href="/ctf/">← Alle CTF-writeups</a>
+    <a href="/ctf/">Alle CTF-writeups</a>
     <span class="note">Flags er fjernet. Personoplysninger er udeladt eller skrevet som REDACTED.</span>
+  </div>
+    </div>
   </div>
 </main>
 <footer class="site-footer">
-  <span>© 2026 William Larsen</span>
-  <div class="footer-links">
-    <a href="/projekter/">Projekter</a>
-    <a href="https://foto.williamlarsen.dk/">Fotografi</a>
-    <a href="/certifikater/">Certifikater</a>
-    <a href="/ctf/">CTF</a>
-    <a href="https://github.com/Williamxx7">GitHub</a>
-    <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
-    <a href="tel:+4522417026">+45 22 41 70 26</a>
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Navigation i sidefoden">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/">CTF</a>
+      <a href="https://foto.williamlarsen.dk/">Fotografi</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
   </div>
 </footer>
 <div class="pixel-chat">

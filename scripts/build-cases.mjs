@@ -19,13 +19,13 @@ const cases = [
       {
         title: "Problemet",
         paragraphs: [
-          "Jeg havde brug for ét sted at se status på enheder, tjenester og hændelser i hjemmelabbet. Målet var ikke endnu et overvågningsværktøj, men et samlet overblik."
+          "Jeg ville have ét samlet sted til status på enheder, tjenester og hændelser i hjemmelabbet, uden at sprede data i løse regneark."
         ]
       },
       {
         title: "Løsningen",
         paragraphs: [
-          "Sentinel samler enhedsregister, uptime, hændelseslog, breach-check og krypterede noter. En agent på Proxmox scanner netværket og sender data til dashboardet."
+          "En agent på Proxmox scanner netværket hvert tiende minut og uploader nye og forsvundne enheder, porte og sårbarheder til dashboardet, hvor hændelser, uptime og krypterede noter samles."
         ]
       },
       {
@@ -55,13 +55,13 @@ const cases = [
       "Automatisk netværksscanning fra Proxmox"
     ],
     links: [
-      { label: "Se dashboard", href: "https://sentinel.williamlarsen2005.workers.dev/", primary: true }
+      { label: "Åbn dashboard (kræver login)", href: "https://sentinel.williamlarsen2005.workers.dev/", primary: true }
     ],
     note: "Projektet er personligt og kræver login. Derfor er der ingen offentlig demo."
   },
   {
     slug: "egalitarian",
-    tag: "P1 + P2 · AAU",
+    tag: "P1 og P2, AAU",
     title: "Egalitarian",
     displayTitle: "Egalitarian: Digital Management System",
     description: "Et internationalt studieprojekt om affaldsindsamlere i Brasilien. P1 var en ESP32-vægtenhed med Bluetooth, og P2 var en multi-kooperativ platform med rollebaseret adgang og JWT.",
@@ -112,7 +112,7 @@ const cases = [
   },
   {
     slug: "p3",
-    tag: "P3 · AAU",
+    tag: "P3, AAU",
     title: "P3",
     displayTitle: "Akustisk tastetryk",
     description: "Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.",
@@ -195,7 +195,7 @@ const cases = [
       "Eksport til regneark og PDF"
     ],
     links: [
-      { label: "Åbn beregner", href: "/skat/", primary: true },
+      { label: "Åbn beregner", href: "https://lab.williamlarsen.dk/skat/", primary: true },
       { label: "GitHub", href: "https://github.com/Williamxx7/Dansk_skat_beregner" }
     ],
     note: "Beregneren er et hjælpeværktøj og erstatter ikke en konkret vurdering fra Skattestyrelsen."
@@ -224,12 +224,6 @@ const cases = [
         ]
       },
       {
-        title: "Funktioner",
-        paragraphs: [
-          "Værktøjet kan læse EXIF, vise GPS og kameraoplysninger, konvertere billedfiler og samle filer i en ZIP."
-        ]
-      },
-      {
         title: "Afgrænsning",
         paragraphs: [
           "Ikke alle filformater og metadatafelter understøttes. Værktøjet er lavet til almindelige billedfiler."
@@ -244,7 +238,7 @@ const cases = [
       "Ingen upload til server"
     ],
     links: [
-      { label: "Åbn værktøj", href: "/exif/", primary: true }
+      { label: "Åbn værktøj", href: "https://lab.williamlarsen.dk/exif/", primary: true }
     ],
     note: "Billederne behandles lokalt i browseren og uploades ikke."
   },
@@ -271,7 +265,7 @@ const cases = [
       {
         title: "Baggrund",
         paragraphs: [
-          "Labbet startede som et sted at øve sig uden at røre produktion eller andre folks systemer. Målet var at få praktisk erfaring med virtualisering, netværksopdeling, logindsamling og detektion, ikke kun at køre et angreb én gang.",
+          "Labbet startede som et sted at øve sig uden at røre produktion eller andre folks systemer. Målet var at få praktisk erfaring med virtualisering, netværksopdeling, logindsamling og detektion i et lukket miljø.",
           "Det er bygget på eget udstyr og bruges løbende til små øvelser, hvor jeg både kan følge angrebet fra Kali og se konsekvenserne i Wazuh bagefter."
         ]
       },
@@ -302,7 +296,7 @@ const cases = [
         paragraphs: [
           "I Wazuh gav forsøgene flere lag. sshd-logs viste gentagne Failed password og forsøg på ikke-eksisterende brugere, og Wazuh samlede dem til en brute force-detektion med kilden og antallet af forsøg.",
           "Det vellykkede SSH-login kunne ses som en separat hændelse, og auditd og whodata viste hvilke processer der blev startet, og om der blev skrevet i /etc eller /home. Det gjorde det muligt at følge rækkefølgen: scanning, brute force, login og aktivitet på maskinen.",
-          "Pointen var ikke selve indbruddet, men at se hvor tidligt det kunne være opdaget, og hvilke spor der manglede, hvis man kun kiggede på én logkilde."
+          "Øvelsen viste, hvor tidligt et brute force-angreb kan opdages, og hvilke spor man går glip af ved kun at kigge på én logkilde."
         ]
       },
       {
@@ -350,8 +344,8 @@ const cases = [
       {
         title: "Figuren",
         paragraphs: [
-          "Pixel er en sprite på 16 x 24 felter, der tegnes direkte i siden med ren HTML og CSS. Der er ingen billeder, spritesheets eller biblioteker, så figuren fylder næsten ingenting og kan skaleres uden at blive sløret.",
-          "Figuren har temaer, som vælges ud fra stien: kamera på /fotografi, certifikat på /certifikater og laptop på /projekter. Temaet kan overstyres med et data-attribut, hvis en side skal vise noget andet."
+          "Pixel er en sprite på 16 x 24 felter, der tegnes på et canvas-element i ren JavaScript uden billeder eller eksterne biblioteker. Figuren fylder næsten ingenting og skaleres skarpt.",
+          "Figuren har temaer, som vælges ud fra stien og domænet: kamera på foto.williamlarsen.dk, certifikat på /certifikater og laptop på /projekter. Temaet kan overstyres med et data-attribut, hvis en side skal vise noget andet."
         ]
       },
       {
@@ -482,7 +476,9 @@ const page = item => {
   </ul>
 </section>` : "";
 
-  const links = item.links.map(link => `<a class="${link.primary ? "" : "secondary"}" href="${esc(link.href)}"${link.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(link.label)} →</a>`).join("\n      ");
+  const links = item.links.length ? `<div class="case-links">
+    ${item.links.map(link => `<a class="btn${link.primary ? " btn-primary" : ""}" href="${esc(link.href)}"${link.href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(link.label)}</a>`).join("\n    ")}
+  </div>` : "";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -507,97 +503,105 @@ const page = item => {
   return `<!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${canonical}">
-<meta property="og:title" content="${esc(item.displayTitle)} | William Larsen">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${absolute("/image.png")}">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
-<meta property="og:url" content="${canonical}">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="da_DK">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(item.displayTitle)} | William Larsen">
-<meta name="twitter:description" content="${esc(description)}">
-<meta name="twitter:image" content="${absolute("/image.png")}">
-<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed, udvikling og fotografi">
-<meta name="theme-color" content="#8b6c4f">
-<title>${esc(item.displayTitle)} | William Larsen</title>
-<link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projekter/case-20261021d.css">
-<link rel="stylesheet" href="/nav-20261021c.css">
-<script src="/nav-20261021.js" defer></script>
-<script type="application/ld+json">${JSON.stringify(jsonLd, null, 2)}</script>
-<script type="application/ld+json">${JSON.stringify(crumbs, null, 2)}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${canonical}">
+  <meta property="og:title" content="${esc(item.displayTitle)} | William Larsen">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${absolute("/image.png")}">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="da_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(item.displayTitle)} | William Larsen">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${absolute("/image.png")}">
+  <meta name="twitter:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
+  <meta name="theme-color" content="#131517">
+  <title>${esc(item.displayTitle)} | William Larsen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/nav.js" defer></script>
+  <script type="application/ld+json">${JSON.stringify(jsonLd, null, 2)}</script>
+  <script type="application/ld+json">${JSON.stringify(crumbs, null, 2)}</script>
 </head>
 <body>
+
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+
 <header class="wx-header">
   <div class="wx-header-inner">
-    <a class="wx-logo" href="/">WX7</a>
+    <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
     <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
       <span></span><span></span><span></span>
     </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
       <a href="/">Forside</a>
       <a href="/projekter/" class="is-active" aria-current="page">Projekter</a>
-      <a href="/fotografi/">Fotografi</a>
       <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
-      <a href="https://lab.williamlarsen.dk/">Lab</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <nav class="breadcrumbs" aria-label="Brødkrumme">
-    <a href="/">Forside</a><span>/</span><a href="/projekter/">Projekter</a><span>/</span><span>${esc(item.displayTitle)}</span>
-  </nav>
-  <p class="eyebrow">${esc(item.tag)}</p>
-  <h1>${esc(item.displayTitle)}</h1>
-  <p class="lead">${esc(description)}</p>
-  <div class="meta-row">
-    <span class="meta-chip ${esc(item.statusClass || "live")}">${esc(item.status)}</span>
-    <span class="meta-chip">${esc(item.period)}</span>
-  </div>
-  <div class="tech-tags">
-    ${item.tech.map(tech => `<span>${esc(tech)}</span>`).join("\n    ")}
-  </div>
+
+<main id="indhold">
+  <div class="wrap page-hero">
+    <nav class="breadcrumbs" aria-label="Brødkrumme">
+      <a href="/">Forside</a><span aria-hidden="true">/</span><a href="/projekter/">Projekter</a><span aria-hidden="true">/</span><span>${esc(item.displayTitle)}</span>
+    </nav>
+    <div class="case-body">
+      <p class="page-kicker">${esc(item.tag)}</p>
+      <h1>${esc(item.displayTitle)}</h1>
+      <p class="lead">${esc(description)}</p>
+      <div class="meta-row">
+        <span class="meta-chip ${esc(item.statusClass || "live")}">${esc(item.status)}</span>
+        <span class="meta-chip">${esc(item.period)}</span>
+      </div>
+      <p class="stack-line">${esc(item.tech.join(", "))}</p>
 ${figures}${sections}
 ${features}
 ${item.note ? `<p class="note">${esc(item.note)}</p>` : ""}
-  <div class="case-links">
-    ${links}
-    <a class="secondary" href="/projekter/">Alle projekter →</a>
+${links}
+      <a class="back-link" href="/projekter/">Tilbage til projekter</a>
+    </div>
   </div>
-  <a class="back-link" href="/projekter/">← Tilbage til projekter</a>
 </main>
+
 <footer class="site-footer">
-  <span>© 2026 William Larsen</span>
-  <div class="footer-links">
-    <a href="/projekter/">Projekter</a>
-    <a href="/fotografi/">Fotografi</a>
-    <a href="/certifikater/">Certifikater</a>
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Navigation i sidefoden">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
-    <a href="https://lab.williamlarsen.dk/">Lab</a>
-    <a href="https://github.com/Williamxx7">GitHub</a>
-    <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="https://foto.williamlarsen.dk/">Fotografi</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
   </div>
 </footer>
-    <div class="pixel-chat">
-        <div class="pixel-chat-bubble" role="status">Stil spørgsmål om William</div>
-        <div data-pixel-william data-chat-trigger="true" data-scale="4"></div>
-    </div>
-    <script src="/pixel-william.js" defer></script>
-    <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
+
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status" aria-hidden="true">Stil spørgsmål om William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
 ${lightbox}
 </body>
-</html>`;
+</html>
+`;
 };
 
 for (const item of cases) {

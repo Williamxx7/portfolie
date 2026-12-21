@@ -30,7 +30,7 @@
     }
     show(nextIndex);
     lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("lightbox-open");
     requestAnimationFrame(() => {
       lightbox.classList.add("open");
       closeButton.focus();
@@ -40,7 +40,7 @@
 
   function close() {
     lightbox.classList.remove("open");
-    document.body.style.overflow = "";
+    document.body.classList.remove("lightbox-open");
     document.removeEventListener("keydown", onKeydown);
     closeTimer = setTimeout(() => {
       lightbox.hidden = true;

@@ -1,89 +1,90 @@
 <!DOCTYPE html>
 <html lang="da">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CTF-writeups fra Campfire og TryHackMe. Fokus på metode, værktøjer og læring, uden flags eller følsomme lab-detaljer.">
-<link rel="canonical" href="https://williamlarsen.dk/ctf/">
-<meta property="og:title" content="CTF & writeups | William Larsen">
-<meta property="og:description" content="Praktisk cybersikkerhed fra Campfire og TryHackMe. Writeups med fokus på metode og læring.">
-<meta property="og:image" content="https://williamlarsen.dk/image.png">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
-<meta property="og:url" content="https://williamlarsen.dk/ctf/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="da_DK">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CTF & writeups | William Larsen">
-<meta name="twitter:description" content="Praktisk cybersikkerhed fra Campfire og TryHackMe.">
-<meta name="twitter:image" content="https://williamlarsen.dk/image.png">
-<meta name="twitter:image:alt" content="William Larsen — cybersikkerhed og systemudvikling">
-<meta name="theme-color" content="#8b6c4f">
-<title>CTF & writeups | William Larsen</title>
-<link rel="icon" type="image/svg+xml" href="/favicon-20261021.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/projekter/case-20261021b.css">
-<link rel="stylesheet" href="/ctf/ctf.css">
-<link rel="stylesheet" href="/nav-20261128.css">
-<link rel="stylesheet" href="/theme-20261128.css">
-<script src="/nav-20261021.js" defer></script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://williamlarsen.dk/" },
-    { "@type": "ListItem", "position": 2, "name": "CTF & writeups", "item": "https://williamlarsen.dk/ctf/" }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "CTF-writeups",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "item": {
-        "@type": "TechArticle",
-        "name": "It's Samba Time!",
-        "url": "https://williamlarsen.dk/ctf/its-samba-time/",
-        "description": "Network- og exploitation-opgave med Samba, Nmap og Metasploit.",
-        "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CTF-writeups fra Campfire og TryHackMe. Fokus på metode, værktøjer og læring, uden flags eller følsomme lab-detaljer.">
+  <link rel="canonical" href="https://williamlarsen.dk/ctf/">
+  <meta property="og:title" content="CTF og writeups | William Larsen">
+  <meta property="og:description" content="Praktisk cybersikkerhed fra Campfire og TryHackMe. Writeups med fokus på metode og læring.">
+  <meta property="og:image" content="https://williamlarsen.dk/image.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
+  <meta property="og:url" content="https://williamlarsen.dk/ctf/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CTF og writeups | William Larsen">
+  <meta name="twitter:description" content="Praktisk cybersikkerhed fra Campfire og TryHackMe.">
+  <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
+  <meta name="twitter:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
+  <meta name="theme-color" content="#131517">
+  <title>CTF og writeups | William Larsen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/nav.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Forside", "item": "https://williamlarsen.dk/" },
+      { "@type": "ListItem", "position": 2, "name": "CTF og writeups", "item": "https://williamlarsen.dk/ctf/" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "CTF-writeups",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "TechArticle",
+          "name": "It's Samba Time!",
+          "url": "https://williamlarsen.dk/ctf/its-samba-time/",
+          "description": "Network- og exploitation-opgave med Samba, Nmap og Metasploit.",
+          "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "TechArticle",
+          "name": "0day",
+          "url": "https://williamlarsen.dk/ctf/0day/",
+          "description": "Exploitation-opgave med Shellshock og privilege escalation via overlayfs.",
+          "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "TechArticle",
+          "name": "Who Left a Clue",
+          "url": "https://williamlarsen.dk/ctf/who-left-a-clue/",
+          "description": "OSINT og web-enumerering med base64, EXIF, binwalk og ffuf.",
+          "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
+        }
       }
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "item": {
-        "@type": "TechArticle",
-        "name": "0day",
-        "url": "https://williamlarsen.dk/ctf/0day/",
-        "description": "Exploitation-opgave med Shellshock og privilege escalation via overlayfs.",
-        "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
-      }
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "item": {
-        "@type": "TechArticle",
-        "name": "Who Left a Clue",
-        "url": "https://williamlarsen.dk/ctf/who-left-a-clue/",
-        "description": "OSINT og web-enumerering med base64, EXIF, binwalk og ffuf.",
-        "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/" }
-      }
-    }
-  ]
-}
-</script>
+    ]
+  }
+  </script>
 </head>
 <body>
+
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+
 <header class="wx-header">
   <div class="wx-header-inner">
     <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
@@ -98,88 +99,92 @@
     </nav>
   </div>
 </header>
-<main class="wrap">
-  <nav class="breadcrumbs" aria-label="Brødkrumme">
-    <a href="/">Forside</a><span>/</span><span>CTF &amp; writeups</span>
-  </nav>
-  <p class="eyebrow">Praktisk sikkerhed</p>
-  <h1>CTF &amp; <em>writeups</em></h1>
-  <p class="lead ctf-intro">Capture The Flag-opgaver er min praktiske træning i netværk, exploitation og analyse. Her samler jeg writeups med fokus på metoden og det, jeg lærte undervejs.</p>
 
-  <div class="ctf-stats" aria-label="Overblik">
-    <div class="ctf-stat"><strong>3</strong><span>offentlige writeups</span></div>
-    <div class="ctf-stat"><strong>Campfire</strong><span>første platform</span></div>
-    <div class="ctf-stat"><strong>TryHackMe</strong><span>seneste platform</span></div>
-  </div>
+<main id="indhold">
+  <div class="wrap page-hero">
+    <nav class="breadcrumbs" aria-label="Brødkrumme">
+      <a href="/">Forside</a><span aria-hidden="true">/</span><span>CTF og writeups</span>
+    </nav>
+    <h1>CTF og writeups</h1>
+    <p class="lead">Capture The Flag-opgaver er min praktiske træning i netværk, exploitation og analyse. Her samler jeg writeups med fokus på metoden og det, jeg lærte undervejs.</p>
 
-  <div class="ctf-filters" role="group" aria-label="Filtrér efter platform">
-    <button class="ctf-filter active" type="button" data-platform="alle" aria-pressed="true">Alle (3)</button>
-    <button class="ctf-filter" type="button" data-platform="campfire" aria-pressed="false">Campfire (2)</button>
-    <button class="ctf-filter" type="button" data-platform="tryhackme" aria-pressed="false">TryHackMe (1)</button>
-  </div>
+    <div class="ctf-filters" role="group" aria-label="Filtrér efter platform">
+      <button class="ctf-filter active" type="button" data-platform="alle" aria-pressed="true">Alle (3)</button>
+      <button class="ctf-filter" type="button" data-platform="campfire" aria-pressed="false">Campfire (2)</button>
+      <button class="ctf-filter" type="button" data-platform="tryhackme" aria-pressed="false">TryHackMe (1)</button>
+    </div>
 
-  <section class="ctf-grid" id="ctfGrid" aria-label="CTF-writeups">
-    <a class="ctf-card" href="/ctf/0day/" data-platform="tryhackme">
-      <div class="ctf-cover" aria-hidden="true">
-        <div class="ctf-cover-top"><span>TryHackMe</span><span>Exploitation / PrivEsc</span></div>
-        <pre><span class="prompt">$</span> curl -H "user-agent: () { :; };"
+    <section class="ctf-grid" id="ctfGrid" aria-label="CTF-writeups">
+      <a class="ctf-card" href="/ctf/0day/" data-platform="tryhackme">
+        <div class="ctf-cover" aria-hidden="true">
+          <div class="ctf-cover-top"><span>TryHackMe</span><span>Exploitation / PrivEsc</span></div>
+          <pre><span class="prompt">$</span> curl -H "user-agent: () { :; };"
 <span class="prompt">$</span> uname -a
 <span class="prompt">&gt;</span> 3.13.0-32-generic</pre>
-      </div>
-      <div class="ctf-body">
-        <span class="ctf-platform">TryHackMe</span>
-        <h2 class="ctf-title">0day</h2>
-        <p class="ctf-desc">Shellshock i en CGI-tjeneste giver en shell, og en gammel kernel giver root via overlayfs.</p>
-        <div class="ctf-tags"><span>Shellshock</span><span>Privilege Escalation</span><span>Bash</span><span>Overlayfs</span></div>
-        <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup →</strong></div>
-      </div>
-    </a>
-    <a class="ctf-card" href="/ctf/who-left-a-clue/" data-platform="campfire">
-      <div class="ctf-cover" aria-hidden="true">
-        <div class="ctf-cover-top"><span>Campfire CTF</span><span>OSINT / Web</span></div>
-        <pre><span class="prompt">$</span> exiftool bil2.jpg
+        </div>
+        <div class="ctf-body">
+          <span class="ctf-platform">TryHackMe</span>
+          <h2 class="ctf-title">0day</h2>
+          <p class="ctf-desc">Shellshock i en CGI-tjeneste giver en shell, og en gammel kernel giver root via overlayfs.</p>
+          <p class="stack-line">Shellshock, Privilege Escalation, Bash, Overlayfs</p>
+          <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup</strong></div>
+        </div>
+      </a>
+
+      <a class="ctf-card" href="/ctf/who-left-a-clue/" data-platform="campfire">
+        <div class="ctf-cover" aria-hidden="true">
+          <div class="ctf-cover-top"><span>Campfire CTF</span><span>OSINT / Web</span></div>
+          <pre><span class="prompt">$</span> exiftool bil2.jpg
 <span class="prompt">$</span> seq 0 9999 &gt; cpr.txt
 <span class="prompt">$</span> ffuf -u TARGET/cpr/011090-FUZZ</pre>
-      </div>
-      <div class="ctf-body">
-        <span class="ctf-platform">Campfire</span>
-        <h2 class="ctf-title">Who Left a Clue</h2>
-        <p class="ctf-desc">Base64 i et blogindlæg, EXIF og en zipfil bag et JPEG giver login, og fødselsdagen brute-forces til et CPR-nummer.</p>
-        <div class="ctf-tags"><span>OSINT</span><span>EXIF</span><span>ffuf</span><span>Web</span></div>
-        <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup →</strong></div>
-      </div>
-    </a>
-    <a class="ctf-card" href="/ctf/its-samba-time/" data-platform="campfire">
-      <div class="ctf-cover" aria-hidden="true">
-        <div class="ctf-cover-top"><span>Campfire CTF</span><span>Network / Exploitation</span></div>
-        <pre><span class="prompt">$</span> nmap -sV TARGET
+        </div>
+        <div class="ctf-body">
+          <span class="ctf-platform">Campfire</span>
+          <h2 class="ctf-title">Who Left a Clue</h2>
+          <p class="ctf-desc">Base64 i et blogindlæg, EXIF og en zipfil bag et JPEG giver login, og fødselsdagen brute-forces til et CPR-nummer.</p>
+          <p class="stack-line">OSINT, EXIF, ffuf, Web</p>
+          <div class="ctf-card-foot"><span>2026</span><strong>Læs writeup</strong></div>
+        </div>
+      </a>
+
+      <a class="ctf-card" href="/ctf/its-samba-time/" data-platform="campfire">
+        <div class="ctf-cover" aria-hidden="true">
+          <div class="ctf-cover-top"><span>Campfire CTF</span><span>Network / Exploitation</span></div>
+          <pre><span class="prompt">$</span> nmap -sV TARGET
 <span class="prompt">$</span> search Samba
 <span class="prompt">&gt;</span> usermap_script</pre>
-      </div>
-      <div class="ctf-body">
-        <span class="ctf-platform">Campfire</span>
-        <h2 class="ctf-title">It's Samba Time!</h2>
-        <p class="ctf-desc">En SMB-tjeneste med en gammel Samba-version bliver udgangspunktet for et klassisk exploitation-forløb.</p>
-        <div class="ctf-tags"><span>Network</span><span>Exploitation</span><span>Nmap</span><span>Metasploit</span></div>
-        <div class="ctf-card-foot"><span>2026 · 35 point</span><strong>Læs writeup →</strong></div>
-      </div>
-    </a>
-  </section>
-  <p class="ctf-empty" id="ctfEmpty">Der er endnu ingen offentlige writeups fra denne platform. De kommer, når jeg har noget, jeg vil dele.</p>
+        </div>
+        <div class="ctf-body">
+          <span class="ctf-platform">Campfire</span>
+          <h2 class="ctf-title">It's Samba Time!</h2>
+          <p class="ctf-desc">En SMB-tjeneste med en gammel Samba-version bliver udgangspunktet for et klassisk exploitation-forløb.</p>
+          <p class="stack-line">Network, Exploitation, Nmap, Metasploit</p>
+          <div class="ctf-card-foot"><span>2026, 35 point</span><strong>Læs writeup</strong></div>
+        </div>
+      </a>
+    </section>
+    <p class="ctf-empty" id="ctfEmpty">Der er endnu ingen offentlige writeups fra denne platform. De kommer, når jeg har noget, jeg vil dele.</p>
 
-  <p class="note">Writeups er skrevet som læring og dokumentation. Flags, adgangskoder og følsomme lab-detaljer er fjernet. Jeg deler metoden, ikke svarene.</p>
+    <p class="note">Writeups er skrevet som læring og dokumentation. Flags, adgangskoder og følsomme lab-detaljer er fjernet. Jeg deler metoden, ikke svarene.</p>
+  </div>
 </main>
+
 <footer class="site-footer">
-  <span>© 2026 William Larsen</span>
-  <div class="footer-links">
-    <a href="/projekter/">Projekter</a>
-    <a href="/certifikater/">Certifikater</a>
-    <a href="/ctf/">CTF</a>
-    <a href="https://github.com/Williamxx7">GitHub</a>
-    <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
-    <a href="tel:+4522417026">+45 22 41 70 26</a>
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Navigation i sidefoden">
+      <a href="/projekter/">Projekter</a>
+      <a href="/certifikater/">Certifikater</a>
+      <a href="/ctf/">CTF</a>
+      <a href="https://foto.williamlarsen.dk/">Fotografi</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
   </div>
 </footer>
+
 <script>
   (function () {
     var filters = document.querySelectorAll('.ctf-filter');
@@ -214,11 +219,11 @@
     if (initial === 'campfire' || initial === 'tryhackme') setFilter(initial, false);
   })();
 </script>
-    <div class="pixel-chat">
-        <div class="pixel-chat-bubble" role="status" aria-hidden="true">Stil spørgsmål om William</div>
-        <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
-    </div>
-    <script src="/pixel-william.js" defer></script>
-    <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status" aria-hidden="true">Stil spørgsmål om William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
 </body>
 </html>
