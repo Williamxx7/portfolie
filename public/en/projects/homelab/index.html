@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta name="description" content="A self-built homelab on Proxmox with isolated network segments, Wazuh SIEM, Kali, and an Ubuntu target. Used to practice attacks and see how the same events appear in logs and alerts.">
+  <link rel="canonical" href="https://williamlarsen.dk/en/projects/homelab/">
+  <link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/homelab/">
+  <link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/homelab/">
+  <link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/homelab/">
+  <meta property="og:title" content="Homelab and Wazuh lab | William Larsen">
+  <meta property="og:description" content="A self-built homelab on Proxmox with isolated network segments, Wazuh SIEM, Kali, and an Ubuntu target. Used to practice attacks and see how the same events appear in logs and alerts.">
+  <meta property="og:image" content="https://williamlarsen.dk/image.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="William Larsen, cybersecurity and software development">
+  <meta property="og:url" content="https://williamlarsen.dk/en/projects/homelab/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Homelab and Wazuh lab | William Larsen">
+  <meta name="twitter:description" content="A self-built homelab on Proxmox with isolated network segments, Wazuh SIEM, Kali, and an Ubuntu target. Used to practice attacks and see how the same events appear in logs and alerts.">
+  <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
+  <meta name="twitter:image:alt" content="William Larsen, cybersecurity and software development">
+  <meta name="theme-color" content="#131517">
+  <title>Homelab and Wazuh lab | William Larsen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/nav.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Homelab and Wazuh lab",
+  "url": "https://williamlarsen.dk/en/projects/homelab/",
+  "description": "A self-built homelab on Proxmox with isolated network segments, Wazuh SIEM, Kali, and an Ubuntu target. Used to practice attacks and see how the same events appear in logs and alerts.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "William Larsen",
+    "url": "https://williamlarsen.dk/"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://williamlarsen.dk/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://williamlarsen.dk/en/projects/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Homelab and Wazuh lab",
+      "item": "https://williamlarsen.dk/en/projects/homelab/"
+    }
+  ]
+}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="wx-header">
+  <div class="wx-header-inner">
+    <a class="wx-logo" href="/en/">WX7<span aria-hidden="true">.</span></a>
+    <nav class="wx-nav" id="wx-nav" aria-label="Primary navigation">
+      <a href="/en/">Home</a>
+      <a href="/en/projects/" class="is-active" aria-current="page">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/">CTF</a>
+    </nav>
+    <div class="wx-lang" role="group" aria-label="Language">
+      <a href="/projekter/homelab/" hreflang="da" lang="da" aria-label="Skift til dansk">DA</a>
+      <span class="wx-lang-sep" aria-hidden="true">/</span>
+      <span class="wx-lang-current" aria-current="true">EN</span>
+    </div>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap page-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/projects/">Projects</a><span aria-hidden="true">/</span><span>Homelab and Wazuh lab</span>
+    </nav>
+    <div class="case-body">
+      <p class="page-kicker">Homelab</p>
+      <h1>Homelab and Wazuh lab</h1>
+      <p class="lead">A self-built homelab on Proxmox with isolated network segments, Wazuh SIEM, Kali, and an Ubuntu target. Used to practice attacks and see how the same events appear in logs and alerts.</p>
+      <div class="meta-row">
+        <span class="meta-chip live">Running</span>
+        <span class="meta-chip">2025 to 2026</span>
+      </div>
+      <p class="stack-line">Proxmox VE, Wazuh, Kali Linux, Ubuntu, Docker, Tailscale, Hydra, SSH</p>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/homelab/homelab-v4-2x.png" data-lightbox-src="/projekter/homelab/homelab-v4-2x.png" data-lightbox-alt="Network diagram of the homelab showing Proxmox, LAN, lab segment, and isolated target segment"><img src="/projekter/homelab/homelab-v4.png" srcset="/projekter/homelab/homelab-v4.png 1x, /projekter/homelab/homelab-v4-2x.png 2x" alt="Network diagram of the homelab showing Proxmox, LAN, lab segment, and isolated target segment" width="1880" height="1190" loading="eager" fetchpriority="high" decoding="async"></a>
+  <figcaption>Network diagram for the homelab. Addresses are documentation addresses or placeholders, not the actual ones. Click to open in full size.</figcaption>
+</figure>
+<section class="case-section">
+  <h2>Background</h2>
+  <p>The lab started as a place to practice without touching production or anyone else&#39;s systems. The goal was to gain hands-on experience with virtualization, network segmentation, log collection, and detection in a closed environment.</p>
+  <p>It runs on my own hardware and is used regularly for small exercises where I can both execute an attack from Kali and follow the aftermath in Wazuh.</p>
+</section>
+<section class="case-section">
+  <h2>Architecture</h2>
+  <p>Proxmox VE runs on a Lenovo Legion Y520 with 8 vCPU, 23 GB RAM, and a 256 GB NVMe. There are three bridges: LAN for the home network, a lab segment with NAT to the internet, and an isolated target segment without a gateway.</p>
+  <p>Wazuh runs as an all-in-one VM with manager, indexer, filebeat, and dashboard. Kali sits on the lab segment and the Ubuntu target sits on the target segment, so the attack machine can reach the target while the target cannot reach the internet.</p>
+  <p>Proxmox management and SSH are only accessible via Tailscale, and the lab bridge drops everything else. Snapshots are taken after each milestone so any exercise can be rolled back.</p>
+</section>
+<section class="case-section">
+  <h2>Wazuh setup</h2>
+  <p>The target runs a Wazuh agent, auditd with execve logging, and whodata monitoring on /etc and /home. That provides both network and log events plus visibility into which user or process modified a file.</p>
+  <p>OWASP Juice Shop runs in Docker on port 3000 as an extra practice target. Agent traffic runs on ports 1514 and 1515 inside the target segment, and the Wazuh manager pulls CVE feeds and updates through its second network interface.</p>
+</section>
+<section class="case-section">
+  <h2>Attack exercise: Hydra against SSH</h2>
+  <p>The exercise aimed to observe what an SSH brute-force attack leaves behind. From Kali, I ran Hydra against the target with a wordlist and a deliberately weak test account. No real passwords or data from other systems were used.</p>
+  <p>Once Hydra found a match, I logged in over SSH as that account to give Wazuh something to correlate: many failed attempts from the same source followed by a successful session.</p>
+</section>
+<section class="case-section">
+  <h2>Log analysis in Wazuh</h2>
+  <p>In Wazuh, the attempts surfaced across several layers. sshd logs showed repeated Failed password entries and attempts against non-existent users, which Wazuh grouped into a brute-force detection with source IP and attempt count.</p>
+  <p>The successful SSH login appeared as a separate event, and auditd and whodata showed which processes were spawned and whether anything was written under /etc or /home. That made it possible to trace the full sequence: scanning, brute force, login, and post-login activity.</p>
+  <p>The exercise showed how early a brute-force attack can be detected, and what signals you miss if you only monitor a single log source.</p>
+</section>
+<section class="case-section">
+  <h2>Scope</h2>
+  <p>Everything runs on my own hardware in an isolated segment without internet access. No client data is stored, and test accounts and passwords exist strictly for the lab.</p>
+  <p>The lab is private and cannot be reached externally. The diagram is meant for documentation and therefore omits real addresses.</p>
+</section>
+<section class="case-section">
+  <h2>Next steps</h2>
+  <p>The disk has been unstable, so the next step is external backup and better cooling. After that, I plan to explore Active Response and Suricata to tie network detection closer to Wazuh.</p>
+</section>
+<section class="case-section">
+  <h2>Features</h2>
+  <ul class="feature-list">
+    <li>Three network segments with an isolated target</li>
+    <li>Wazuh all-in-one SIEM</li>
+    <li>Agent on the target with auditd and whodata</li>
+    <li>Hydra against SSH in a closed lab</li>
+    <li>Log analysis of sshd, auth, and process activity</li>
+    <li>Snapshots before and after exercises</li>
+  </ul>
+</section>
+<p class="note">The lab is private and has no public demo. The diagram and IP addresses are for documentation.</p>
+
+      <a class="back-link" href="/en/projects/">Back to projects</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/">CTF</a>
+      <a href="https://foto.williamlarsen.dk/en/">Photography</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status" aria-hidden="true">Ask about William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/en/#contact" data-hide-button="true" data-pixel-trigger="true" defer></script>
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Image in full size" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

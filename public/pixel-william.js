@@ -188,8 +188,8 @@
   function autoTheme() {
     var path = window.location.pathname;
     if (window.location.hostname.indexOf("foto.") === 0 || path.indexOf("/fotografi") === 0) return "camera";
-    if (path.indexOf("/certifikater") === 0) return "certificate";
-    if (path.indexOf("/projekter") === 0 || path.indexOf("/lab") === 0) return "laptop";
+    if (path.indexOf("/certifikater") === 0 || path.indexOf("/en/certificates") === 0) return "certificate";
+    if (path.indexOf("/projekter") === 0 || path.indexOf("/en/projects") === 0 || path.indexOf("/lab") === 0) return "laptop";
     return "default";
   }
 
@@ -205,7 +205,13 @@
     btn.type = "button";
     btn.className = "pw" + (still ? "" : " pw-live");
     btn.style.setProperty("--pw-px", scale + "px");
-    btn.setAttribute("aria-label", opts.label || (chatTrigger ? "Åbn chat med William" : "Pixelfigur af William. Tryk for at tage et billede."));
+    var isEn = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    btn.setAttribute(
+      "aria-label",
+      opts.label || (chatTrigger
+        ? (isEn ? "Open chat with William" : "Åbn chat med William")
+        : (isEn ? "Pixel figure of William. Click to take a photo." : "Pixelfigur af William. Tryk for at tage et billede."))
+    );
     var cv = document.createElement("canvas");
     cv.width = 18; cv.height = 26;
     cv.style.width = 18 * scale + "px";

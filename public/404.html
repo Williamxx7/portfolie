@@ -21,15 +21,20 @@
 <header class="wx-header">
   <div class="wx-header-inner">
     <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
-    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
-      <span></span><span></span><span></span>
-    </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
       <a href="/">Forside</a>
       <a href="/projekter/">Projekter</a>
       <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/">CTF</a>
     </nav>
+    <div class="wx-lang" role="group" aria-label="Sprog">
+      <span class="wx-lang-current" aria-current="true">DA</span>
+      <span class="wx-lang-sep" aria-hidden="true">/</span>
+      <a href="/en/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -37,8 +42,10 @@
   <h1>404</h1>
   <h2>Siden findes ikke</h2>
   <p class="lead">Siden kan være flyttet, eller linket kan være forkert. Prøv en af vejene herunder.</p>
+  <p class="lead" lang="en">Page not found. Try one of the links below or switch to the English site.</p>
   <div class="links">
     <a class="btn btn-primary" href="/">Forside</a>
+    <a class="btn" href="/en/" hreflang="en" lang="en">English</a>
     <a class="btn" href="/projekter/">Projekter</a>
     <a class="btn" href="https://foto.williamlarsen.dk/">Fotografi</a>
   </div>

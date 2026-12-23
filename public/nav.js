@@ -3,10 +3,15 @@
   const nav = document.getElementById("wx-nav");
   if (!button || !nav) return;
 
+  const isEn = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+
   function setOpen(open) {
     button.classList.toggle("is-open", open);
     button.setAttribute("aria-expanded", open ? "true" : "false");
-    button.setAttribute("aria-label", open ? "Luk menu" : "Åbn menu");
+    button.setAttribute(
+      "aria-label",
+      open ? (isEn ? "Close menu" : "Luk menu") : (isEn ? "Open menu" : "Åbn menu")
+    );
     nav.classList.toggle("is-open", open);
   }
 

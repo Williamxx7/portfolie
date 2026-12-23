@@ -1,10 +1,129 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://foto.williamlarsen.dk/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/bryllup/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/forlovelser/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/sport/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/portraet/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/street/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://foto.williamlarsen.dk/landskab/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://foto.williamlarsen.dk/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/bryllup/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/bryllup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/weddings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/bryllup/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/weddings/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/bryllup/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/weddings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/bryllup/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/forlovelser/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/forlovelser/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/engagements/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/forlovelser/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/engagements/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/forlovelser/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/engagements/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/forlovelser/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/sport/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/sport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/sports/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/sport/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/sports/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/sport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/sports/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/sport/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/portraet/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/portraet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/portraits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/portraet/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/portraits/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/portraet/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/portraits/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/portraet/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/street/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/street/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/street/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/street/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/street/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/street/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/street/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/street/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/landskab/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/landskab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/landscapes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/landskab/"/>
+  </url>
+  <url>
+    <loc>https://foto.williamlarsen.dk/en/landscapes/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://foto.williamlarsen.dk/landskab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://foto.williamlarsen.dk/en/landscapes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://foto.williamlarsen.dk/landskab/"/>
+  </url>
 </urlset>

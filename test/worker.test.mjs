@@ -80,3 +80,27 @@ test("photography host leaves shared assets at the root", async () => {
     assert.equal(await res.text(), path, path);
   }
 });
+
+test("English paths pass through on main site and map on photography host", async () => {
+  for (const [url, host, expected] of [
+    ["https://williamlarsen.dk/en/", "williamlarsen.dk", "/en/"],
+    ["https://williamlarsen.dk/en/projects/sentinel/", "williamlarsen.dk", "/en/projects/sentinel/"],
+    ["https://foto.williamlarsen.dk/en/", "foto.williamlarsen.dk", "/fotografi/en/"],
+    ["https://foto.williamlarsen.dk/en/weddings/", "foto.williamlarsen.dk", "/fotografi/en/weddings/"]
+  ]) {
+    const res = await call(url, host);
+    assert.equal(res.status, 200, url);
+    assert.equal(await res.text(), expected, url);
+  }
+});
+
+test("English photography legacy /fotografi/en/ paths redirect cleanly", async () => {
+  for (const [url, host, to] of [
+    ["https://williamlarsen.dk/fotografi/en/", "williamlarsen.dk", "https://foto.williamlarsen.dk/en/"],
+    ["https://foto.williamlarsen.dk/fotografi/en/weddings/", "foto.williamlarsen.dk", "https://foto.williamlarsen.dk/en/weddings/"]
+  ]) {
+    const res = await call(url, host);
+    assert.equal(res.status, 301, url);
+    assert.equal(res.headers.get("location"), to, url);
+  }
+});

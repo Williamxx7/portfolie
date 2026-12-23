@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta name="description" content="A browser-based tool for reading EXIF metadata and converting image files without uploading anything.">
+  <link rel="canonical" href="https://williamlarsen.dk/en/projects/exif/">
+  <link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/exif/">
+  <link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/exif/">
+  <link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/exif/">
+  <meta property="og:title" content="EXIF Inspector | William Larsen">
+  <meta property="og:description" content="A browser-based tool for reading EXIF metadata and converting image files without uploading anything.">
+  <meta property="og:image" content="https://williamlarsen.dk/image.png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="William Larsen, cybersecurity and software development">
+  <meta property="og:url" content="https://williamlarsen.dk/en/projects/exif/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="da_DK">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EXIF Inspector | William Larsen">
+  <meta name="twitter:description" content="A browser-based tool for reading EXIF metadata and converting image files without uploading anything.">
+  <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
+  <meta name="twitter:image:alt" content="William Larsen, cybersecurity and software development">
+  <meta name="theme-color" content="#131517">
+  <title>EXIF Inspector | William Larsen</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/nav.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/nav.js" defer></script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EXIF Inspector",
+  "url": "https://williamlarsen.dk/en/projects/exif/",
+  "description": "A browser-based tool for reading EXIF metadata and converting image files without uploading anything.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "William Larsen",
+    "url": "https://williamlarsen.dk/"
+  }
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://williamlarsen.dk/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://williamlarsen.dk/en/projects/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "EXIF Inspector",
+      "item": "https://williamlarsen.dk/en/projects/exif/"
+    }
+  ]
+}</script>
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="wx-header">
+  <div class="wx-header-inner">
+    <a class="wx-logo" href="/en/">WX7<span aria-hidden="true">.</span></a>
+    <nav class="wx-nav" id="wx-nav" aria-label="Primary navigation">
+      <a href="/en/">Home</a>
+      <a href="/en/projects/" class="is-active" aria-current="page">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/">CTF</a>
+    </nav>
+    <div class="wx-lang" role="group" aria-label="Language">
+      <a href="/projekter/exif/" hreflang="da" lang="da" aria-label="Skift til dansk">DA</a>
+      <span class="wx-lang-sep" aria-hidden="true">/</span>
+      <span class="wx-lang-current" aria-current="true">EN</span>
+    </div>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap page-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/projects/">Projects</a><span aria-hidden="true">/</span><span>EXIF Inspector</span>
+    </nav>
+    <div class="case-body">
+      <p class="page-kicker">Privacy</p>
+      <h1>EXIF Inspector</h1>
+      <p class="lead">A browser-based tool for reading EXIF metadata and converting image files without uploading anything.</p>
+      <div class="meta-row">
+        <span class="meta-chip live">Live</span>
+        <span class="meta-chip">2026</span>
+      </div>
+      <p class="stack-line">HTML, CSS, JavaScript, exif-js, JSZip, Cloudflare Workers</p>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/exif/exif-2x.png" data-lightbox-src="/projekter/exif/exif-2x.png" data-lightbox-alt="EXIF Inspector in the browser with a local file picker for metadata and file conversion"><img src="/projekter/exif/exif.png" srcset="/projekter/exif/exif.png 1x, /projekter/exif/exif-2x.png 2x" alt="EXIF Inspector in the browser with a local file picker for metadata and file conversion" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async"></a>
+  <figcaption>The start screen of EXIF Inspector. Files are read and converted locally in the browser without uploading. Click to open in full size.</figcaption>
+</figure>
+<section class="case-section">
+  <h2>The problem</h2>
+  <p>Images often contain hidden metadata such as camera model, timestamp, and GPS coordinates. That can be useful, but also sensitive.</p>
+</section>
+<section class="case-section">
+  <h2>The solution</h2>
+  <p>EXIF Inspector displays metadata and lets you convert files. Everything is processed in the browser, so images never leave your device.</p>
+</section>
+<section class="case-section">
+  <h2>Scope</h2>
+  <p>Not all file formats and metadata fields are supported. The tool is designed for common image files.</p>
+</section>
+<section class="case-section">
+  <h2>Features</h2>
+  <ul class="feature-list">
+    <li>EXIF metadata and GPS</li>
+    <li>Camera and capture time</li>
+    <li>In-browser file conversion</li>
+    <li>Batch processing and ZIP download</li>
+    <li>No server upload</li>
+  </ul>
+</section>
+<p class="note">Images are processed locally in the browser and are never uploaded.</p>
+<div class="case-links">
+    <a class="btn btn-primary" href="https://lab.williamlarsen.dk/exif/" target="_blank" rel="noopener">Open tool</a>
+  </div>
+      <a class="back-link" href="/en/projects/">Back to projects</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/">CTF</a>
+      <a href="https://foto.williamlarsen.dk/en/">Photography</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status" aria-hidden="true">Ask about William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/en/#contact" data-hide-button="true" data-pixel-trigger="true" defer></script>
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Image in full size" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
+</body>
+</html>

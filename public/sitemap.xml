@@ -1,93 +1,273 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://williamlarsen.dk/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/sentinel/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/sentinel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/sentinel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/sentinel/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/sentinel/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/sentinel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/sentinel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/sentinel/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/skat/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/skat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/skat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/skat/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/skat/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/skat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/skat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/skat/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/exif/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/exif/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/exif/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/exif/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/exif/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/exif/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/exif/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/exif/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/lon/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/lon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/lon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/lon/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/lon/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/lon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/lon/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/lon/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/egalitarian/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/egalitarian/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/egalitarian/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/egalitarian/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/egalitarian/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/egalitarian/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/egalitarian/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/egalitarian/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/p3/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/p3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/p3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/p3/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/p3/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/p3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/p3/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/p3/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/homelab/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/homelab/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/homelab/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/homelab/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/homelab/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/pixel/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/pixel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/pixel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/pixel/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/projects/pixel/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/pixel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/pixel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/pixel/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/certifikater/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/certifikater/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/certifikater/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/certificates/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/certifikater/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/certificates/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/certifikater/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/ctf/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/ctf/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/ctf/0day/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/0day/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/0day/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/0day/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/ctf/0day/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/0day/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/0day/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/0day/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/ctf/its-samba-time/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/its-samba-time/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/its-samba-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/its-samba-time/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/ctf/its-samba-time/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/its-samba-time/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/its-samba-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/its-samba-time/"/>
   </url>
   <url>
     <loc>https://williamlarsen.dk/ctf/who-left-a-clue/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/who-left-a-clue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/who-left-a-clue/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/who-left-a-clue/"/>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/en/ctf/who-left-a-clue/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/who-left-a-clue/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/who-left-a-clue/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/who-left-a-clue/"/>
   </url>
 </urlset>

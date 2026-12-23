@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Writeup of the Campfire challenge It's Samba Time! using Nmap, Samba, and Metasploit. Flags and lab IPs have been removed.">
+<link rel="canonical" href="https://williamlarsen.dk/en/ctf/its-samba-time/">
+<link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/its-samba-time/">
+<link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/its-samba-time/">
+<link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/its-samba-time/">
+<meta property="og:title" content="It's Samba Time!, CTF writeup | William Larsen">
+<meta property="og:description" content="Network and exploitation challenge using Samba, Nmap, and Metasploit.">
+<meta property="og:image" content="https://williamlarsen.dk/image.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="William Larsen, cybersecurity and software development">
+<meta property="og:url" content="https://williamlarsen.dk/en/ctf/its-samba-time/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="da_DK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="It's Samba Time!, CTF writeup | William Larsen">
+<meta name="twitter:description" content="Network and exploitation challenge using Samba, Nmap, and Metasploit.">
+<meta name="twitter:image" content="https://williamlarsen.dk/image.png">
+<meta name="twitter:image:alt" content="William Larsen, cybersecurity and software development">
+<meta name="theme-color" content="#131517">
+<title>It's Samba Time!, CTF writeup | William Larsen</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/nav.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "It's Samba Time!, CTF writeup",
+  "description": "Network and exploitation challenge using Samba, Nmap, and Metasploit.",
+  "url": "https://williamlarsen.dk/en/ctf/its-samba-time/",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/en/" },
+  "publisher": { "@type": "Person", "name": "William Larsen", "url": "https://williamlarsen.dk/en/" },
+  "about": ["Capture The Flag", "Samba", "Nmap", "Metasploit"],
+  "isPartOf": { "@type": "CollectionPage", "name": "CTF and writeups", "url": "https://williamlarsen.dk/en/ctf/" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://williamlarsen.dk/en/" },
+    { "@type": "ListItem", "position": 2, "name": "CTF and writeups", "item": "https://williamlarsen.dk/en/ctf/" },
+    { "@type": "ListItem", "position": 3, "name": "It's Samba Time!", "item": "https://williamlarsen.dk/en/ctf/its-samba-time/" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="wx-header">
+  <div class="wx-header-inner">
+    <a class="wx-logo" href="/en/">WX7<span aria-hidden="true">.</span></a>
+    <nav class="wx-nav" id="wx-nav" aria-label="Primary navigation">
+      <a href="/en/">Home</a>
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/" class="is-active" aria-current="page">CTF</a>
+    </nav>
+    <div class="wx-lang" role="group" aria-label="Language">
+      <a href="/ctf/its-samba-time/" hreflang="da" lang="da" aria-label="Skift til dansk">DA</a>
+      <span class="wx-lang-sep" aria-hidden="true">/</span>
+      <span class="wx-lang-current" aria-current="true">EN</span>
+    </div>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="content">
+  <div class="wrap page-hero">
+    <div class="case-body">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/ctf/">CTF</a><span aria-hidden="true">/</span><span>It's Samba Time!</span>
+  </nav>
+  <p class="page-kicker">Campfire CTF, writeup</p>
+  <h1>It's Samba Time!</h1>
+  <p class="lead">A classic network and exploitation challenge: find a vulnerable SMB service, choose the right tool, and understand why an outdated Samba version is a serious risk.</p>
+  <div class="meta-row">
+    <span class="meta-chip live">Solved</span>
+    <span class="meta-chip">Network / Exploitation</span>
+    <span class="meta-chip">35 points</span>
+    <span class="meta-chip">2026</span>
+  </div>
+  <p class="stack-line">Nmap, Metasploit Framework, Samba, SMB</p>
+
+  <div class="writeup-note">Flags, passwords, and lab IP addresses have been removed from this public version. Commands use <code>TARGET</code> and <code>&lt;subnet&gt;</code> as placeholders.</div>
+
+  <article class="writeup-body">
+    <h2>The challenge</h2>
+    <blockquote>Find a server running a vulnerable version of the SMB protocol and exploit the vulnerability to gain access. Then find the flag.</blockquote>
+
+    <h2>1. Reconnaissance</h2>
+    <p>I started by checking my own position on the lab network and identifying the subnet used by the challenge. That gave me a defined scope to scan instead of searching blindly.</p>
+
+    <h2>2. Network sweep</h2>
+    <p>A ping sweep revealed several active hosts on the subnet. One stood out because it responded on the SMB ports, so I used it as the target for the next scan.</p>
+<pre><code>nmap -sn &lt;subnet&gt;</code></pre>
+
+    <h2>3. Version scan</h2>
+    <p>A service and version scan of the target showed SMB on the classic ports 139 and 445. Nmap identified Samba as <code>3.X - 4.X</code>, pointing toward an older installation and a known vulnerability.</p>
+<pre><code>nmap -sV TARGET</code></pre>
+
+    <h2>4. Choosing an exploit</h2>
+    <p>I searched for Samba modules in Metasploit and selected <code>exploit/multi/samba/usermap_script</code>. The module exploits <code>CVE-2007-2447</code> in Samba's <code>username map script</code> feature and requires no prior authentication.</p>
+    <p>It was a deliberate choice based on the module's rank and the version returned by the scan. I checked what the exploit actually did before running it.</p>
+
+    <h2>5. Exploitation</h2>
+    <p>I configured the target host and SMB port in the module and launched a reverse shell. The session opened cleanly and returned a shell as <code>root</code>.</p>
+<pre><code>use exploit/multi/samba/usermap_script
+set RHOSTS TARGET
+set RPORT 139
+run</code></pre>
+
+    <h2>6. Post-exploitation</h2>
+    <p>I verified which user the shell was running as and searched for the flag file. The flag itself is not reproduced here, but locating it confirmed that the exploit granted access to the target file.</p>
+<pre><code>whoami
+find ./ -name "flag.txt"</code></pre>
+
+    <h2>What I learned</h2>
+    <p>The challenge highlights how dangerous an outdated SMB service can be. <code>usermap_script</code> requires no valid login and provides direct command execution, so an unpatched Samba installation can be a very short path to root.</p>
+    <p>The exploit command itself is only a few lines. What mattered was the sequence: scope the network, find the service, verify the version, understand the vulnerability, and only then pick the tool.</p>
+  </article>
+
+  <div class="writeup-footer">
+    <a href="/en/ctf/">All CTF writeups</a>
+    <span class="note">No flags or sensitive lab details are shared.</span>
+  </div>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 William Larsen</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/certificates/">Certificates</a>
+      <a href="/en/ctf/">CTF</a>
+      <a href="https://foto.williamlarsen.dk/en/">Photography</a>
+      <a href="https://github.com/Williamxx7">GitHub</a>
+      <a href="https://linkedin.com/in/william-larsen-5b12002a0/">LinkedIn</a>
+      <a href="mailto:william@aekko.com">Email</a>
+      <a href="tel:+4522417026">+45 22 41 70 26</a>
+    </nav>
+  </div>
+</footer>
+<div class="pixel-chat">
+  <div class="pixel-chat-bubble" role="status" aria-hidden="true">Ask about William</div>
+  <div data-pixel-william data-chat-trigger="true" data-scale="3"></div>
+</div>
+<script src="/pixel-william.js" defer></script>
+<script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/en/#contact" data-hide-button="true" data-pixel-trigger="true" defer></script>
+</body>
+</html>

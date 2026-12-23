@@ -86,6 +86,40 @@
   border-bottom-color: var(--accent, #e06d2b);
 }
 
+.wx-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--line, #282c30);
+  font-family: var(--mono, "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.wx-lang-current {
+  color: var(--text, #eae7e1);
+  font-weight: 500;
+}
+
+.wx-lang-sep {
+  color: var(--faint, #6d747b);
+}
+
+.wx-lang a {
+  color: var(--muted, #9da4aa);
+  text-decoration: none;
+  padding: 0.25rem 0.15rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s, border-color 0.16s;
+}
+
+.wx-lang a:hover {
+  color: var(--accent, #e06d2b);
+  border-bottom-color: var(--accent, #e06d2b);
+}
+
 .wx-menu-btn {
   display: none;
   flex-direction: column;
@@ -122,6 +156,17 @@
 @media (max-width: 760px) {
   .wx-header-inner {
     min-height: 56px;
+    gap: 0.75rem;
+  }
+
+  .wx-lang {
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .wx-lang a {
+    padding: 0.45rem 0.25rem;
   }
 
   .wx-menu-btn {

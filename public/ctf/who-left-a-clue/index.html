@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Writeup af Campfire-opgaven Who Left a Clue. Base64 i et blogindlæg, EXIF og binwalk på billeder, login, og ffuf mod CPR-API'et med seq-genererede kandidater.">
 <link rel="canonical" href="https://williamlarsen.dk/ctf/who-left-a-clue/">
+<link rel="alternate" hreflang="da" href="https://williamlarsen.dk/ctf/who-left-a-clue/">
+<link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/ctf/who-left-a-clue/">
+<link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/ctf/who-left-a-clue/">
 <meta property="og:title" content="Who Left a Clue, CTF-writeup | William Larsen">
 <meta property="og:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
 <meta property="og:image" content="https://williamlarsen.dk/image.png">
@@ -14,6 +17,7 @@
 <meta property="og:url" content="https://williamlarsen.dk/ctf/who-left-a-clue/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="da_DK">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Who Left a Clue, CTF-writeup | William Larsen">
 <meta name="twitter:description" content="OSINT og web: base64, EXIF, binwalk, login, seq og ffuf mod et CPR-API.">
@@ -59,15 +63,20 @@
 <header class="wx-header">
   <div class="wx-header-inner">
     <a class="wx-logo" href="/">WX7<span aria-hidden="true">.</span></a>
-    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
-      <span></span><span></span><span></span>
-    </button>
     <nav class="wx-nav" id="wx-nav" aria-label="Primær navigation">
       <a href="/">Forside</a>
       <a href="/projekter/">Projekter</a>
       <a href="/certifikater/">Certifikater</a>
       <a href="/ctf/" class="is-active" aria-current="page">CTF</a>
     </nav>
+    <div class="wx-lang" role="group" aria-label="Sprog">
+      <span class="wx-lang-current" aria-current="true">DA</span>
+      <span class="wx-lang-sep" aria-hidden="true">/</span>
+      <a href="/en/ctf/who-left-a-clue/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+    <button class="wx-menu-btn" type="button" aria-expanded="false" aria-controls="wx-nav" aria-label="Åbn menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 <main id="indhold">

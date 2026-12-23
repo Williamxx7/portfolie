@@ -9,9 +9,41 @@
 (function () {
   var script = document.currentScript;
   var ENDPOINT = script && script.dataset.endpoint;
-  var CONTACT = (script && script.dataset.contact) || "https://williamlarsen.dk/#kontakt";
+  var isEn = ((script && script.dataset.lang) || document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+  var CONTACT = (script && script.dataset.contact) || (isEn ? "https://williamlarsen.dk/en/#contact" : "https://williamlarsen.dk/#kontakt");
   var HIDE_BUTTON = script && script.dataset.hideButton === "true";
   var PIXEL_TRIGGER = script && script.dataset.pixelTrigger === "true";
+  var STR = isEn ? {
+    title: "Ask about William",
+    sub: "AI assistant, not William himself",
+    close: "Close chat",
+    placeholder: "Type your question",
+    inputLabel: "Your question",
+    send: "Send",
+    footnote: "Do not share sensitive information. Messages are processed by an AI provider.",
+    greeting: "Hi! Ask me about William's education, projects, experience, or photography.",
+    contactLink: "Use the contact section",
+    limitNote: "This conversation has reached its limit.",
+    genericError: "Something went wrong.",
+    orPrefix: "Or:",
+    connError: "Could not connect.",
+    retryPrefix: "Try again later or:"
+  } : {
+    title: "Spørg om William",
+    sub: "AI-assistent, ikke William selv",
+    close: "Luk chat",
+    placeholder: "Skriv dit spørgsmål",
+    inputLabel: "Dit spørgsmål",
+    send: "Send",
+    footnote: "Skriv ikke følsomme oplysninger. Beskeder behandles af en AI-udbyder.",
+    greeting: "Hej! Spørg mig om Williams uddannelse, projekter, erfaring eller fotografi.",
+    contactLink: "Brug kontaktsektionen",
+    limitNote: "Samtalen er nået sin grænse.",
+    genericError: "Noget gik galt.",
+    orPrefix: "Eller:",
+    connError: "Kunne ikke få forbindelse.",
+    retryPrefix: "Prøv igen senere eller:"
+  };
   if (!ENDPOINT) return console.error("chat-widget: mangler data-endpoint");
   try { new URL(ENDPOINT); } catch (e) { return console.error("chat-widget: ugyldig data-endpoint"); }
 
@@ -186,16 +218,16 @@
   var root = document.createElement("div");
   root.className = "p2-root" + (HIDE_BUTTON ? " p2-hide-button" : "") + (PIXEL_TRIGGER ? " p2-pixel-trigger" : "");
   root.innerHTML =
-    '<button class="p2-btn" type="button" aria-expanded="false" aria-controls="p2-chat-panel">Spørg om William</button>' +
+    '<button class="p2-btn" type="button" aria-expanded="false" aria-controls="p2-chat-panel">' + STR.title + '</button>' +
     '<section class="p2-panel" id="p2-chat-panel" role="dialog" aria-labelledby="p2-chat-title">' +
-    '<div class="p2-head"><div><div class="p2-title" id="p2-chat-title">Spørg om William</div>' +
-    '<div class="p2-sub">AI-assistent, ikke William selv</div></div>' +
-    '<button class="p2-close" type="button" aria-label="Luk chat">×</button></div>' +
+    '<div class="p2-head"><div><div class="p2-title" id="p2-chat-title">' + STR.title + '</div>' +
+    '<div class="p2-sub">' + STR.sub + '</div></div>' +
+    '<button class="p2-close" type="button" aria-label="' + STR.close + '">×</button></div>' +
     '<div class="p2-log" aria-live="polite"></div>' +
     '<form class="p2-form"><input class="p2-input" type="text" maxlength="' + MAX_CHARS +
-    '" placeholder="Skriv dit spørgsmål" aria-label="Dit spørgsmål" autocomplete="off">' +
-    '<button class="p2-send" type="submit">Send</button></form>' +
-    '<div class="p2-footnote">Skriv ikke følsomme oplysninger. Beskeder behandles af en AI-udbyder.</div></section>';
+    '" placeholder="' + STR.placeholder + '" aria-label="' + STR.inputLabel + '" autocomplete="off">' +
+    '<button class="p2-send" type="submit">' + STR.send + '</button></form>' +
+    '<div class="p2-footnote">' + STR.footnote + '</div></section>';
   document.body.appendChild(root);
 
   var openBtn = root.querySelector(".p2-btn");
@@ -250,7 +282,7 @@
     el.appendChild(document.createTextNode(prefix + " "));
     var a = document.createElement("a");
     a.href = CONTACT;
-    a.textContent = "Brug kontaktsektionen";
+    a.textContent = STR.contactLink;
     el.appendChild(a);
     log.appendChild(el);
     log.scrollTop = log.scrollHeight;
@@ -262,7 +294,7 @@
     if (open) {
       evt("open");
       if (!log.children.length) {
-        add("bot", "Hej! Spørg mig om Williams uddannelse, projekter, erfaring eller fotografi.");
+        add("bot", STR.greeting);
         log.scrollTop = 0;
       }
       input.focus();
@@ -286,7 +318,7 @@
     var text = input.value.trim();
     if (!text || busy) return;
     if (history.length + 1 >= MAX_MESSAGES) {
-      addContactNote("Samtalen er nået sin grænse.");
+      addContactNote(STR.limitNote);
       input.disabled = true;
       send.disabled = true;
       return;
@@ -325,16 +357,16 @@
           wait.remove();
           evt("done");
           history.pop();
-          add("note", (res.data && res.data.error) || "Noget gik galt.");
-          addContactNote("Eller:");
+          add("note", (res.data && res.data.error) || STR.genericError);
+          addContactNote(STR.orPrefix);
         }
       })
       .catch(function () {
         wait.remove();
         evt("done");
         history.pop();
-        add("note", "Kunne ikke få forbindelse.");
-        addContactNote("Prøv igen senere eller:");
+        add("note", STR.connError);
+        addContactNote(STR.retryPrefix);
       })
       .then(function () {
         clearTimeout(timer);
