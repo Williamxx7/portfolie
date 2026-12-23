@@ -8,25 +8,31 @@
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/sentinel/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/skat/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/exif/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://williamlarsen.dk/projekter/lon/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -50,7 +56,7 @@
   </url>
   <url>
     <loc>https://williamlarsen.dk/projekter/pixel/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

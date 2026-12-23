@@ -103,6 +103,14 @@
         <span class="meta-chip">2025 til 2026</span>
       </div>
       <p class="stack-line">Astro, TypeScript, Cloudflare Workers, D1, Tailwind</p>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/sentinel/sentinel-enheder-2x.png" data-lightbox-src="/projekter/sentinel/sentinel-enheder-2x.png" data-lightbox-alt="Enhedsregister i Sentinel med status, porte og godkendelse af enheder på netværket"><img src="/projekter/sentinel/sentinel-enheder.png" srcset="/projekter/sentinel/sentinel-enheder.png 1x, /projekter/sentinel/sentinel-enheder-2x.png 2x" alt="Enhedsregister i Sentinel med status, porte og godkendelse af enheder på netværket" width="1440" height="775" loading="eager" fetchpriority="high" decoding="async"></a>
+  <figcaption>Enhedsregister i Sentinel med status, åbne porte og godkendelse. IP-adresser, MAC-adresser og værtsnavne er udskiftet med eksempelværdier. Klik for at åbne i fuld størrelse.</figcaption>
+</figure>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/sentinel/sentinel-lab-2x.png" data-lightbox-src="/projekter/sentinel/sentinel-lab-2x.png" data-lightbox-alt="Proxmox-inventar i Sentinel med containere, virtuelle maskiner, netværk og porte"><img src="/projekter/sentinel/sentinel-lab.png" srcset="/projekter/sentinel/sentinel-lab.png 1x, /projekter/sentinel/sentinel-lab-2x.png 2x" alt="Proxmox-inventar i Sentinel med containere, virtuelle maskiner, netværk og porte" width="1440" height="775" loading="lazy" decoding="async"></a>
+  <figcaption>Proxmox-inventar i Sentinel med overblik over containere, virtuelle maskiner og netværksbroer. Alle adresser og navne er eksempelværdier.</figcaption>
+</figure>
 <section class="case-section">
   <h2>Problemet</h2>
   <p>Jeg ville have ét samlet sted til status på enheder, tjenester og hændelser i hjemmelabbet, uden at sprede data i løse regneark.</p>
@@ -164,6 +172,45 @@
 </div>
 <script src="/pixel-william.js" defer></script>
 <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
-
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Billede i fuld størrelse" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Luk billedet">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
 </body>
 </html>

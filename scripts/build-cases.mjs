@@ -15,6 +15,26 @@ const cases = [
     status: "Live",
     statusClass: "live",
     tech: ["Astro", "TypeScript", "Cloudflare Workers", "D1", "Tailwind"],
+    figures: [
+      {
+        src: "/projekter/sentinel/sentinel-enheder.png",
+        srcset: "/projekter/sentinel/sentinel-enheder.png 1x, /projekter/sentinel/sentinel-enheder-2x.png 2x",
+        href: "/projekter/sentinel/sentinel-enheder-2x.png",
+        width: 1440,
+        height: 775,
+        alt: "Enhedsregister i Sentinel med status, porte og godkendelse af enheder på netværket",
+        caption: "Enhedsregister i Sentinel med status, åbne porte og godkendelse. IP-adresser, MAC-adresser og værtsnavne er udskiftet med eksempelværdier. Klik for at åbne i fuld størrelse."
+      },
+      {
+        src: "/projekter/sentinel/sentinel-lab.png",
+        srcset: "/projekter/sentinel/sentinel-lab.png 1x, /projekter/sentinel/sentinel-lab-2x.png 2x",
+        href: "/projekter/sentinel/sentinel-lab-2x.png",
+        width: 1440,
+        height: 775,
+        alt: "Proxmox-inventar i Sentinel med containere, virtuelle maskiner, netværk og porte",
+        caption: "Proxmox-inventar i Sentinel med overblik over containere, virtuelle maskiner og netværksbroer. Alle adresser og navne er eksempelværdier."
+      }
+    ],
     sections: [
       {
         title: "Problemet",
@@ -160,6 +180,17 @@ const cases = [
     status: "Live",
     statusClass: "live",
     tech: ["HTML", "CSS", "JavaScript", "xlsx", "jsPDF", "Cloudflare Workers"],
+    figures: [
+      {
+        src: "/projekter/skat/skat.png",
+        srcset: "/projekter/skat/skat.png 1x, /projekter/skat/skat-2x.png 2x",
+        href: "/projekter/skat/skat-2x.png",
+        width: 1440,
+        height: 900,
+        alt: "Skatteberegner 2026 med mellemregninger, effektiv skattesats og estimeret udbetaling",
+        caption: "Eksempelberegning i Skatteberegner 2026 med fiktive tal. Alt regnes lokalt i browseren. Klik for at åbne i fuld størrelse."
+      }
+    ],
     sections: [
       {
         title: "Problemet",
@@ -210,6 +241,17 @@ const cases = [
     status: "Live",
     statusClass: "live",
     tech: ["HTML", "CSS", "JavaScript", "exif-js", "JSZip", "Cloudflare Workers"],
+    figures: [
+      {
+        src: "/projekter/exif/exif.png",
+        srcset: "/projekter/exif/exif.png 1x, /projekter/exif/exif-2x.png 2x",
+        href: "/projekter/exif/exif-2x.png",
+        width: 1440,
+        height: 900,
+        alt: "EXIF Inspector i browseren med lokal filvælger til metadata og filkonvertering",
+        caption: "Startskærmen i EXIF Inspector. Filer læses og konverteres lokalt i browseren uden upload. Klik for at åbne i fuld størrelse."
+      }
+    ],
     sections: [
       {
         title: "Problemet",
@@ -327,6 +369,81 @@ const cases = [
     note: "Labbet er privat og har ingen offentlig demo. Diagram og IP-adresser er til dokumentation."
   },
   {
+    slug: "lon",
+    tag: "Finans",
+    title: "Løn",
+    displayTitle: "Løn: vagter, tillæg og udbetaling",
+    description: "Et multi-user lønsystem til vagter, tillæg, overarbejde, skattekort og SU. Henter vagter fra et read-only kalenderlink og beregner forventet udbetaling pr. måned.",
+    period: "2026",
+    status: "Kræver login",
+    statusClass: "live",
+    tech: ["Astro", "TypeScript", "Cloudflare Workers", "D1"],
+    figures: [
+      {
+        src: "/projekter/lon/lon-overblik.png",
+        srcset: "/projekter/lon/lon-overblik.png 1x, /projekter/lon/lon-overblik-2x.png 2x",
+        href: "/projekter/lon/lon-overblik-2x.png",
+        width: 1440,
+        height: 900,
+        alt: "Udbetalingsoverblik i Løn med forventet nettobeløb, AM-bidrag, skat, feriepenge og fordeling på jobs og SU",
+        caption: "Udbetalingsoverblik i Løn med forventet nettobeløb, AM-bidrag, skat og feriepenge. Tallene er fiktive eksempeldata. Klik for at åbne i fuld størrelse."
+      },
+      {
+        src: "/projekter/lon/lon-vagter.png",
+        srcset: "/projekter/lon/lon-vagter.png 1x, /projekter/lon/lon-vagter-2x.png 2x",
+        href: "/projekter/lon/lon-vagter-2x.png",
+        width: 1440,
+        height: 900,
+        alt: "Vagtoversigt i Løn med formular til vagtregistrering, jobfilter og beregnede tillæg pr. vagt",
+        caption: "Vagtoversigt i Løn med hurtig registrering, jobfilter og beregnede tillæg. Alle vagter er fiktive eksempeldata."
+      }
+    ],
+    sections: [
+      {
+        title: "Problemet",
+        paragraphs: [
+          "Når man har studiejob, forskellige tillæg, skiftende vagter og SU ved siden af, er det svært at se, hvad man faktisk får udbetalt næste måned. En almindelig skatteberegner regner ikke lønperioder, tillæg og flere skattekort sammen."
+        ]
+      },
+      {
+        title: "Løsningen",
+        paragraphs: [
+          "Løn samler jobs, vagter, tillægsregler og SU ét sted. Hvert job har sin egen lønperiode, udbetalingsdag, timeløn eller fast månedsløn, hovedkort eller bikort samt regler for aften, weekend, helligdage og overarbejde."
+        ]
+      },
+      {
+        title: "Kalender og import",
+        paragraphs: [
+          "Vagter kan registreres manuelt eller hentes automatisk hver time fra et read-only ICS-link fra blandt andet iCloud, Google Kalender eller Outlook. Slettede og flyttede vagter opdateres ved næste import, uden at man skal dele Apple-adgangskoder."
+        ]
+      },
+      {
+        title: "Sikkerhed",
+        paragraphs: [
+          "Hver bruger har sin egen konto, og alle data er adskilt pr. bruger i D1. Adgangskoder hashes med PBKDF2-SHA256, sessioner bruger HttpOnly-cookies, og kalenderlinks gemmes krypteret på serveren."
+        ]
+      },
+      {
+        title: "Afgrænsning",
+        paragraphs: [
+          "Beregningen er et estimat og erstatter ikke den officielle lønseddel. Billederne på denne side er taget med en fiktiv demokonto uden rigtige løntal."
+        ]
+      }
+    ],
+    features: [
+      "Flere jobs med egen lønperiode og udbetalingsdag",
+      "Aften, weekend, helligdags- og overarbejdstillæg",
+      "Hovedkort, bikort, AM-bidrag og SU",
+      "Automatisk import fra read-only kalenderlink",
+      "Multi-user adskillelse i Cloudflare D1",
+      "Krypterede kalenderlinks og PBKDF2-SHA256"
+    ],
+    links: [
+      { label: "Åbn Løn", href: "https://lon.williamlarsen.dk/", primary: true }
+    ],
+    note: "Systemet kræver brugerkonto. Billederne viser kun fiktive eksempeldata."
+  },
+  {
     slug: "pixel",
     tag: "Web",
     title: "Pixel-assistent",
@@ -336,6 +453,17 @@ const cases = [
     status: "Live",
     statusClass: "live",
     tech: ["HTML", "CSS", "JavaScript", "Cloudflare Workers"],
+    figures: [
+      {
+        src: "/projekter/pixel/pixel-chat.png",
+        srcset: "/projekter/pixel/pixel-chat.png 1x, /projekter/pixel/pixel-chat-2x.png 2x",
+        href: "/projekter/pixel/pixel-chat-2x.png",
+        width: 1440,
+        height: 900,
+        alt: "Pixel-figuren med åbent chatpanel på forsiden af williamlarsen.dk",
+        caption: "Pixel-figuren og det åbne chatpanel på forsiden af williamlarsen.dk. Klik for at åbne i fuld størrelse."
+      }
+    ],
     sections: [
       {
         title: "Problemet",
@@ -490,7 +618,7 @@ const page = item => {
     name: item.title,
     url: canonical,
     description,
-    applicationCategory: item.slug === "skat" ? "FinanceApplication" : item.slug === "exif" ? "UtilitiesApplication" : "SecurityApplication",
+    applicationCategory: item.slug === "skat" || item.slug === "lon" ? "FinanceApplication" : item.slug === "exif" ? "UtilitiesApplication" : "SecurityApplication",
     operatingSystem: "Web",
     isAccessibleForFree: true,
     inLanguage: "da-DK",

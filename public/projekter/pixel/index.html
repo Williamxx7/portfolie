@@ -103,6 +103,10 @@
         <span class="meta-chip">2026</span>
       </div>
       <p class="stack-line">HTML, CSS, JavaScript, Cloudflare Workers</p>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/pixel/pixel-chat-2x.png" data-lightbox-src="/projekter/pixel/pixel-chat-2x.png" data-lightbox-alt="Pixel-figuren med åbent chatpanel på forsiden af williamlarsen.dk"><img src="/projekter/pixel/pixel-chat.png" srcset="/projekter/pixel/pixel-chat.png 1x, /projekter/pixel/pixel-chat-2x.png 2x" alt="Pixel-figuren med åbent chatpanel på forsiden af williamlarsen.dk" width="1440" height="900" loading="eager" fetchpriority="high" decoding="async"></a>
+  <figcaption>Pixel-figuren og det åbne chatpanel på forsiden af williamlarsen.dk. Klik for at åbne i fuld størrelse.</figcaption>
+</figure>
 <section class="case-section">
   <h2>Problemet</h2>
   <p>Chat-assistenten på siden havde brug for at vise, at den lyttede, tænkte og svarede. En anonym tænkeboble gav ingen fornemmelse af, hvad der foregik, og figuren skulle samtidig kunne bruges overalt uden at gøre siderne tungere.</p>
@@ -173,6 +177,45 @@
 </div>
 <script src="/pixel-william.js" defer></script>
 <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
-
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Billede i fuld størrelse" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Luk billedet">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
 </body>
 </html>
