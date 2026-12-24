@@ -335,6 +335,21 @@ const cases = [
         }
       },
       {
+        src: "/projekter/p3/p3-spectrogram.png",
+        srcset: "/projekter/p3/p3-spectrogram.png 1x, /projekter/p3/p3-spectrogram-2x.png 2x",
+        href: "/projekter/p3/p3-spectrogram-2x.png",
+        width: 1440,
+        height: 520,
+        da: {
+          alt: "Mel-spektrogram over otte sekunders tastetryk fra en P3-optagelse med markerede taster",
+          caption: "Mel-spektrogram over otte sekunders tastetryk fra en P3-optagelse. Hvert tastetryk ses som to tydelige udslag: et ved nedtryk og et ved slip. Klik for at åbne i fuld størrelse."
+        },
+        en: {
+          alt: "Mel spectrogram of an eight-second typing recording from P3 with labeled keystrokes",
+          caption: "Mel spectrogram of eight seconds of typing from a P3 recording. Each keystroke appears as two distinct peaks: one when pressed down and one when released. Click to open in full size."
+        }
+      },
+      {
         src: "/projekter/p3/p3-prototype.jpg",
         srcset: "/projekter/p3/p3-prototype.jpg 1x, /projekter/p3/p3-prototype-2x.jpg 2x",
         href: "/projekter/p3/p3-prototype-2x.jpg",
