@@ -317,6 +317,54 @@ const cases = [
     slug: "p3",
     statusClass: "study",
     applicationCategory: "SecurityApplication",
+    figures: [
+      {
+        type: "video",
+        src: "/projekter/p3/p3-demo.mp4",
+        mime: "video/mp4",
+        poster: "/projekter/p3/p3-demo-poster.jpg",
+        width: 1280,
+        height: 720,
+        da: {
+          ariaLabel: "Video af den færdige prototype der optager tastetryk på et frakoblet tastatur og gætter adgangskoden password",
+          caption: "Demo af den færdige prototype. Tastaturet er ikke tilsluttet computeren. Knappen på breadboardet starter og stopper optagelsen, modellen gætter pasxwzrd, og ordlisteopslaget finder password som første bud. Slå lyd til for at høre tastetrykkene."
+        },
+        en: {
+          ariaLabel: "Video of the final prototype recording keystrokes on an unplugged keyboard and predicting the password",
+          caption: "Demo of the final prototype. The keyboard is unplugged from the computer. The button on the breadboard starts and stops recording, the model predicts pasxwzrd, and dictionary matching returns password as the top guess. Turn on sound to hear the keystrokes."
+        }
+      },
+      {
+        src: "/projekter/p3/p3-prototype.jpg",
+        srcset: "/projekter/p3/p3-prototype.jpg 1x, /projekter/p3/p3-prototype-2x.jpg 2x",
+        href: "/projekter/p3/p3-prototype-2x.jpg",
+        width: 900,
+        height: 675,
+        da: {
+          alt: "Raspberry Pi 5 forbundet til et breadboard med INMP441-mikrofon, fysisk knap og rød status-LED",
+          caption: "Hardwareopstillingen med Raspberry Pi 5 og breadboard med INMP441-mikrofon, optageknap og status-LED. Klik for at åbne i fuld størrelse."
+        },
+        en: {
+          alt: "Raspberry Pi 5 wired to a breadboard with an INMP441 microphone, push button, and red status LED",
+          caption: "The hardware setup with a Raspberry Pi 5 wired to a breadboard holding the INMP441 microphone, record button, and status LED. Click to open in full size."
+        }
+      },
+      {
+        src: "/projekter/p3/p3-skematik.jpg",
+        srcset: "/projekter/p3/p3-skematik.jpg 1x, /projekter/p3/p3-skematik-2x.jpg 2x",
+        href: "/projekter/p3/p3-skematik-2x.jpg",
+        width: 1200,
+        height: 848,
+        da: {
+          alt: "KiCad-skematik over forbindelserne mellem Raspberry Pi 5, INMP441-mikrofon, knap, LED, LCD-modul og USB-C-strømforsyning",
+          caption: "KiCad-skematik for forbindelserne på Raspberry Pi 5 (I2S til INMP441, GPIO til knap og status-LED samt I2C til LCD-modul). Klik for at åbne i fuld størrelse."
+        },
+        en: {
+          alt: "KiCad wiring schematic connecting the Raspberry Pi 5, INMP441 microphone, button, LED, LCD module, and USB-C power supply",
+          caption: "KiCad schematic showing the Raspberry Pi 5 wiring (I2S for the INMP441 microphone, GPIO for the button and status LED, and I2C for the LCD module). Click to open in full size."
+        }
+      }
+    ],
     da: {
       tag: "P3, AAU",
       title: "P3",
@@ -335,7 +383,7 @@ const cases = [
         {
           title: "Sådan virker det",
           paragraphs: [
-            "Prototypen er en lille boks med en Raspberry Pi 5, en INMP441-mikrofon og en fysisk knap. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.",
+            "Prototypen består af en Raspberry Pi 5 koblet til et breadboard med en INMP441-mikrofon, en fysisk knap og en status-LED. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.",
             "I Python bliver lydoptagelsen klippet op i ét udsnit for hvert tastetryk, hvor både nedtryk og slip ses i signalet. Hvert udsnit omdannes til et mel-spektrogram, som et convolutional neural network (CNN) i PyTorch klassificerer til sandsynligheder for de enkelte taster.",
             "Til sidst matcher en post-processing-del tastsandsynlighederne mod en ordliste over almindelige adgangskoder for at finde det mest sandsynlige ord."
           ]
@@ -384,7 +432,7 @@ const cases = [
         {
           title: "How it works",
           paragraphs: [
-            "The prototype is a small enclosure housing a Raspberry Pi 5, an INMP441 microphone, and a physical button. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.",
+            "The prototype consists of a Raspberry Pi 5 wired to a breadboard with an INMP441 microphone, a physical button, and a status LED. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.",
             "In Python, the recording is segmented into one clip per keystroke, where both the key press and release show up in the signal. Each clip is converted into a mel spectrogram and passed to a convolutional neural network (CNN) in PyTorch that outputs probabilities for each key.",
             "Finally, a post-processing step matches the per-key probabilities against a list of common passwords to find the most likely candidate."
           ]
@@ -1139,6 +1187,17 @@ const page = (item, lang) => {
 
   const figures = item.figures && item.figures.length ? item.figures.map((figure, index) => {
     const fcopy = figure[lang];
+    if (figure.type === "video") {
+      const dims = figure.width && figure.height ? ` width="${figure.width}" height="${figure.height}"` : "";
+      const poster = figure.poster ? ` poster="${esc(figure.poster)}"` : "";
+      const aria = fcopy.ariaLabel ? ` aria-label="${esc(fcopy.ariaLabel)}"` : "";
+      return `<figure class="case-figure">
+  <video controls playsinline preload="metadata"${poster}${dims}${aria}>
+    <source src="${esc(figure.src)}" type="${esc(figure.mime || "video/mp4")}">
+  </video>
+  ${fcopy.caption ? `<figcaption>${esc(fcopy.caption)}</figcaption>` : ""}
+</figure>`;
+    }
     const dims = figure.width && figure.height ? ` width="${figure.width}" height="${figure.height}"` : "";
     const priority = index === 0 ? ' loading="eager" fetchpriority="high"' : ' loading="lazy"';
     const img = `<img src="${esc(figure.src)}"${figure.srcset ? ` srcset="${esc(figure.srcset)}"` : ""} alt="${esc(fcopy.alt)}"${dims}${priority} decoding="async">`;
@@ -1149,7 +1208,7 @@ const page = (item, lang) => {
 </figure>`;
   }).join("\n") + "\n" : "";
 
-  const lightbox = item.figures && item.figures.length ? `<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="${esc(ui.lightboxLabel)}" hidden>
+  const lightbox = item.figures && item.figures.some(figure => figure.type !== "video" && figure.href) ? `<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="${esc(ui.lightboxLabel)}" hidden>
   <button class="case-lightbox-close" type="button" aria-label="${esc(ui.lightboxClose)}">&times;</button>
   <img alt="">
 </div>

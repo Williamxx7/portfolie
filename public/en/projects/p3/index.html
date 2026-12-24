@@ -112,13 +112,27 @@
         <span class="meta-chip">September to December 2026</span>
       </div>
       <p class="stack-line">C, Python, PyTorch, Raspberry Pi 5, INMP441, Signal processing</p>
+<figure class="case-figure">
+  <video controls playsinline preload="metadata" poster="/projekter/p3/p3-demo-poster.jpg" width="1280" height="720" aria-label="Video of the final prototype recording keystrokes on an unplugged keyboard and predicting the password">
+    <source src="/projekter/p3/p3-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>Demo of the final prototype. The keyboard is unplugged from the computer. The button on the breadboard starts and stops recording, the model predicts pasxwzrd, and dictionary matching returns password as the top guess. Turn on sound to hear the keystrokes.</figcaption>
+</figure>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/p3/p3-prototype-2x.jpg" data-lightbox-src="/projekter/p3/p3-prototype-2x.jpg" data-lightbox-alt="Raspberry Pi 5 wired to a breadboard with an INMP441 microphone, push button, and red status LED"><img src="/projekter/p3/p3-prototype.jpg" srcset="/projekter/p3/p3-prototype.jpg 1x, /projekter/p3/p3-prototype-2x.jpg 2x" alt="Raspberry Pi 5 wired to a breadboard with an INMP441 microphone, push button, and red status LED" width="900" height="675" loading="lazy" decoding="async"></a>
+  <figcaption>The hardware setup with a Raspberry Pi 5 wired to a breadboard holding the INMP441 microphone, record button, and status LED. Click to open in full size.</figcaption>
+</figure>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/p3/p3-skematik-2x.jpg" data-lightbox-src="/projekter/p3/p3-skematik-2x.jpg" data-lightbox-alt="KiCad wiring schematic connecting the Raspberry Pi 5, INMP441 microphone, button, LED, LCD module, and USB-C power supply"><img src="/projekter/p3/p3-skematik.jpg" srcset="/projekter/p3/p3-skematik.jpg 1x, /projekter/p3/p3-skematik-2x.jpg 2x" alt="KiCad wiring schematic connecting the Raspberry Pi 5, INMP441 microphone, button, LED, LCD module, and USB-C power supply" width="1200" height="848" loading="lazy" decoding="async"></a>
+  <figcaption>KiCad schematic showing the Raspberry Pi 5 wiring (I2S for the INMP441 microphone, GPIO for the button and status LED, and I2C for the LCD module). Click to open in full size.</figcaption>
+</figure>
 <section class="case-section">
   <h2>The problem</h2>
   <p>Every key on a keyboard sounds slightly different. For our 3rd semester P3 project at Aalborg University Copenhagen, we investigated whether sound alone is enough to determine what was typed. It is a security project exploring acoustic side-channels, where audio leaks input without access to the computer itself.</p>
 </section>
 <section class="case-section">
   <h2>How it works</h2>
-  <p>The prototype is a small enclosure housing a Raspberry Pi 5, an INMP441 microphone, and a physical button. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.</p>
+  <p>The prototype consists of a Raspberry Pi 5 wired to a breadboard with an INMP441 microphone, a physical button, and a status LED. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.</p>
   <p>In Python, the recording is segmented into one clip per keystroke, where both the key press and release show up in the signal. Each clip is converted into a mel spectrogram and passed to a convolutional neural network (CNN) in PyTorch that outputs probabilities for each key.</p>
   <p>Finally, a post-processing step matches the per-key probabilities against a list of common passwords to find the most likely candidate.</p>
 </section>
@@ -172,6 +186,45 @@
 </div>
 <script src="/pixel-william.js" defer></script>
 <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/en/#contact" data-hide-button="true" data-pixel-trigger="true" defer></script>
-
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Image in full size" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Close image">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
 </body>
 </html>

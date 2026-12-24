@@ -33,6 +33,18 @@ https://portfolio.williamlarsen2005.workers.dev/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000
 
+/projekter/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/projekter/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
+/projekter/*.mp4
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000
+
 /data/*
   ! Cache-Control
   Cache-Control: public, max-age=300

@@ -112,13 +112,27 @@
         <span class="meta-chip">September til december 2026</span>
       </div>
       <p class="stack-line">C, Python, PyTorch, Raspberry Pi 5, INMP441, Signalbehandling</p>
+<figure class="case-figure">
+  <video controls playsinline preload="metadata" poster="/projekter/p3/p3-demo-poster.jpg" width="1280" height="720" aria-label="Video af den færdige prototype der optager tastetryk på et frakoblet tastatur og gætter adgangskoden password">
+    <source src="/projekter/p3/p3-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption>Demo af den færdige prototype. Tastaturet er ikke tilsluttet computeren. Knappen på breadboardet starter og stopper optagelsen, modellen gætter pasxwzrd, og ordlisteopslaget finder password som første bud. Slå lyd til for at høre tastetrykkene.</figcaption>
+</figure>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/p3/p3-prototype-2x.jpg" data-lightbox-src="/projekter/p3/p3-prototype-2x.jpg" data-lightbox-alt="Raspberry Pi 5 forbundet til et breadboard med INMP441-mikrofon, fysisk knap og rød status-LED"><img src="/projekter/p3/p3-prototype.jpg" srcset="/projekter/p3/p3-prototype.jpg 1x, /projekter/p3/p3-prototype-2x.jpg 2x" alt="Raspberry Pi 5 forbundet til et breadboard med INMP441-mikrofon, fysisk knap og rød status-LED" width="900" height="675" loading="lazy" decoding="async"></a>
+  <figcaption>Hardwareopstillingen med Raspberry Pi 5 og breadboard med INMP441-mikrofon, optageknap og status-LED. Klik for at åbne i fuld størrelse.</figcaption>
+</figure>
+<figure class="case-figure">
+  <a class="case-figure-link" href="/projekter/p3/p3-skematik-2x.jpg" data-lightbox-src="/projekter/p3/p3-skematik-2x.jpg" data-lightbox-alt="KiCad-skematik over forbindelserne mellem Raspberry Pi 5, INMP441-mikrofon, knap, LED, LCD-modul og USB-C-strømforsyning"><img src="/projekter/p3/p3-skematik.jpg" srcset="/projekter/p3/p3-skematik.jpg 1x, /projekter/p3/p3-skematik-2x.jpg 2x" alt="KiCad-skematik over forbindelserne mellem Raspberry Pi 5, INMP441-mikrofon, knap, LED, LCD-modul og USB-C-strømforsyning" width="1200" height="848" loading="lazy" decoding="async"></a>
+  <figcaption>KiCad-skematik for forbindelserne på Raspberry Pi 5 (I2S til INMP441, GPIO til knap og status-LED samt I2C til LCD-modul). Klik for at åbne i fuld størrelse.</figcaption>
+</figure>
 <section class="case-section">
   <h2>Problemet</h2>
   <p>Hver tast på et tastatur lyder en smule forskelligt. I vores P3-projekt på 3. semester på AAU København undersøgte vi, om lyden alene kan bruges til at afgøre, hvad der bliver skrevet. Det er et sikkerhedsprojekt om akustiske side-channels, hvor lyd afslører indtastninger uden adgang til selve computeren.</p>
 </section>
 <section class="case-section">
   <h2>Sådan virker det</h2>
-  <p>Prototypen er en lille boks med en Raspberry Pi 5, en INMP441-mikrofon og en fysisk knap. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.</p>
+  <p>Prototypen består af en Raspberry Pi 5 koblet til et breadboard med en INMP441-mikrofon, en fysisk knap og en status-LED. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.</p>
   <p>I Python bliver lydoptagelsen klippet op i ét udsnit for hvert tastetryk, hvor både nedtryk og slip ses i signalet. Hvert udsnit omdannes til et mel-spektrogram, som et convolutional neural network (CNN) i PyTorch klassificerer til sandsynligheder for de enkelte taster.</p>
   <p>Til sidst matcher en post-processing-del tastsandsynlighederne mod en ordliste over almindelige adgangskoder for at finde det mest sandsynlige ord.</p>
 </section>
@@ -172,6 +186,45 @@
 </div>
 <script src="/pixel-william.js" defer></script>
 <script src="/widget.js" data-endpoint="https://william-chat.williamlarsen2005.workers.dev" data-contact="https://williamlarsen.dk/#kontakt" data-hide-button="true" data-pixel-trigger="true" defer></script>
-
+<div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Billede i fuld størrelse" hidden>
+  <button class="case-lightbox-close" type="button" aria-label="Luk billedet">&times;</button>
+  <img alt="">
+</div>
+<script>
+(function () {
+  var box = document.getElementById('case-lightbox');
+  if (!box) return;
+  var img = box.querySelector('img');
+  var closeBtn = box.querySelector('.case-lightbox-close');
+  var lastFocus = null;
+  function open(src, alt) {
+    lastFocus = document.activeElement;
+    img.src = src;
+    img.alt = alt || '';
+    box.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+  function close() {
+    box.hidden = true;
+    img.removeAttribute('src');
+    document.body.classList.remove('lightbox-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-lightbox-src]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      open(link.getAttribute('data-lightbox-src'), link.getAttribute('data-lightbox-alt'));
+    });
+  });
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (event) {
+    if (event.target === box) close();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!box.hidden && event.key === 'Escape') close();
+  });
+})();
+</script>
 </body>
 </html>

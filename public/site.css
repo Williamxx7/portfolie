@@ -687,6 +687,15 @@ h3 {
   transition: opacity 0.16s;
 }
 
+.case-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+}
+
 .case-figure-link:hover img {
   opacity: 0.92;
 }
