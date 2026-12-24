@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
-  <meta name="description" content="Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.">
+  <meta name="description" content="En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.">
   <link rel="canonical" href="https://williamlarsen.dk/projekter/p3/">
   <link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/p3/">
   <link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/p3/">
   <link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/p3/">
   <meta property="og:title" content="Akustisk tastetryk | William Larsen">
-  <meta property="og:description" content="Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.">
+  <meta property="og:description" content="En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.">
   <meta property="og:image" content="https://williamlarsen.dk/image.png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
@@ -21,7 +21,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Akustisk tastetryk | William Larsen">
-  <meta name="twitter:description" content="Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.">
+  <meta name="twitter:description" content="En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.">
   <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
   <meta name="twitter:image:alt" content="William Larsen, cybersikkerhed og systemudvikling">
   <meta name="theme-color" content="#131517">
@@ -38,7 +38,7 @@
   "@type": "SoftwareApplication",
   "name": "P3",
   "url": "https://williamlarsen.dk/projekter/p3/",
-  "description": "Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.",
+  "description": "En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.",
   "applicationCategory": "SecurityApplication",
   "operatingSystem": "Web",
   "isAccessibleForFree": true,
@@ -106,35 +106,44 @@
     <div class="case-body">
       <p class="page-kicker">P3, AAU</p>
       <h1>Akustisk tastetryk</h1>
-      <p class="lead">Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.</p>
+      <p class="lead">En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.</p>
       <div class="meta-row">
-        <span class="meta-chip wip">I gang</span>
-        <span class="meta-chip">2026</span>
+        <span class="meta-chip study">Studieprojekt</span>
+        <span class="meta-chip">September til december 2026</span>
       </div>
-      <p class="stack-line">Python, PyTorch, Raspberry Pi, INMP441, Signalbehandling</p>
+      <p class="stack-line">C, Python, PyTorch, Raspberry Pi 5, INMP441, Signalbehandling</p>
 <section class="case-section">
   <h2>Problemet</h2>
-  <p>Projektet undersøger, om akustiske signaler fra tastetryk kan bruges til at genkende, hvilke taster der bliver trykket på. Det er et sikkerhedsprojekt om side-channel-information fra lyd.</p>
+  <p>Hver tast på et tastatur lyder en smule forskelligt. I vores P3-projekt på 3. semester på AAU København undersøgte vi, om lyden alene kan bruges til at afgøre, hvad der bliver skrevet. Det er et sikkerhedsprojekt om akustiske side-channels, hvor lyd afslører indtastninger uden adgang til selve computeren.</p>
 </section>
 <section class="case-section">
-  <h2>Løsningen</h2>
-  <p>Vi optager lyd med en INMP441-mikrofon på en Raspberry Pi og arbejder med signalbehandling og klassifikation i PyTorch. Målet er at vurdere, hvor stabilt og sikkert et sådant system kan genkende tastetryk.</p>
+  <h2>Sådan virker det</h2>
+  <p>Prototypen er en lille boks med en Raspberry Pi 5, en INMP441-mikrofon og en fysisk knap. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.</p>
+  <p>I Python bliver lydoptagelsen klippet op i ét udsnit for hvert tastetryk, hvor både nedtryk og slip ses i signalet. Hvert udsnit omdannes til et mel-spektrogram, som et convolutional neural network (CNN) i PyTorch klassificerer til sandsynligheder for de enkelte taster.</p>
+  <p>Til sidst matcher en post-processing-del tastsandsynlighederne mod en ordliste over almindelige adgangskoder for at finde det mest sandsynlige ord.</p>
 </section>
 <section class="case-section">
-  <h2>Status</h2>
-  <p>Projektet er i gang på 3. semester og er ikke afsluttet endnu. Derfor er der ingen offentlig demo eller repo-link.</p>
+  <h2>Resultater</h2>
+  <p>På den færdige prototype var første gæt rigtigt for 76,3 % af tastetrykkene, og den rigtige tast lå i top tre for 86,8 %. Tallene er målt på fem testoptagelser af almindelige adgangskoder (abc123, blink182, password, princess og sunshine).</p>
+  <p>Når sandsynlighederne blev matchet mod en liste over almindelige adgangskoder, kom den rigtige adgangskode først hver gang, så længe alle tastetryk blev fundet i opdelingen og adgangskoden stod på listen. Selv når enkelte bogstaver blev gættet forkert, for eksempel to forkerte bogstaver i password, rettede opslaget det tilbage til det rigtige ord.</p>
+</section>
+<section class="case-section">
+  <h2>Begrænsninger</h2>
+  <p>Modellen var stærkt afhængig af akustikken i rummet. En model trænet i ét rum ramte 58,1 % af tasterne rigtigt i samme rum, men faldt til 12,9 % på biblioteket. Hvert nyt rum krævede derfor sine egne træningsoptagelser.</p>
+  <p>Gendannelse af hele adgangskoder kræver desuden, at segmenteringen fanger alle tastetryk, og at adgangskoden findes på ordlisten. Systemet er en studieprototype til at belyse risikoen ved akustiske side-channels.</p>
 </section>
 <section class="case-section">
   <h2>Funktioner</h2>
   <ul class="feature-list">
-    <li>Raspberry Pi-opsætning</li>
-    <li>INMP441-mikrofon</li>
-    <li>Lydoptagelse og signalbehandling</li>
-    <li>Klassifikation med PyTorch</li>
-    <li>Sikkerhedsperspektiv på side-channels</li>
+    <li>Raspberry Pi 5 med INMP441-mikrofon og optageknap</li>
+    <li>Lydoptagelse og hardwarestyring i C</li>
+    <li>Opdeling i enkelte tastetryk og mel-spektrogrammer</li>
+    <li>CNN-klassifikation i Python og PyTorch</li>
+    <li>Post-processing med opslag mod adgangskodeliste</li>
+    <li>76,3 % top-1 og 86,8 % top-3 nøjagtighed på prototypen</li>
   </ul>
 </section>
-<p class="note">Projektet er i gang og har ikke et offentligt repo endnu.</p>
+<p class="note">Gruppeprojekt på 3. semester på AAU København. Koden ligger i et privat gruppe-repo, så der er ingen offentlig demo eller repo-link.</p>
 
       <a class="back-link" href="/projekter/">Tilbage til projekter</a>
     </div>

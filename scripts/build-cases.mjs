@@ -315,83 +315,105 @@ const cases = [
   },
   {
     slug: "p3",
-    statusClass: "wip",
+    statusClass: "study",
     applicationCategory: "SecurityApplication",
     da: {
       tag: "P3, AAU",
       title: "P3",
       displayTitle: "Akustisk tastetryk",
-      description: "Et igangværende studieprojekt om akustisk genkendelse af tastetryk med Raspberry Pi, INMP441-mikrofon og PyTorch.",
-      period: "2026",
-      status: "I gang",
-      tech: ["Python", "PyTorch", "Raspberry Pi", "INMP441", "Signalbehandling"],
+      description: "En prototype der lytter til et tastatur og gætter, hvilke taster der bliver trykket på. Bygget til P3 med Raspberry Pi 5, INMP441-mikrofon, C og et neuralt netværk i PyTorch.",
+      period: "September til december 2026",
+      status: "Studieprojekt",
+      tech: ["C", "Python", "PyTorch", "Raspberry Pi 5", "INMP441", "Signalbehandling"],
       sections: [
         {
           title: "Problemet",
           paragraphs: [
-            "Projektet undersøger, om akustiske signaler fra tastetryk kan bruges til at genkende, hvilke taster der bliver trykket på. Det er et sikkerhedsprojekt om side-channel-information fra lyd."
+            "Hver tast på et tastatur lyder en smule forskelligt. I vores P3-projekt på 3. semester på AAU København undersøgte vi, om lyden alene kan bruges til at afgøre, hvad der bliver skrevet. Det er et sikkerhedsprojekt om akustiske side-channels, hvor lyd afslører indtastninger uden adgang til selve computeren."
           ]
         },
         {
-          title: "Løsningen",
+          title: "Sådan virker det",
           paragraphs: [
-            "Vi optager lyd med en INMP441-mikrofon på en Raspberry Pi og arbejder med signalbehandling og klassifikation i PyTorch. Målet er at vurdere, hvor stabilt og sikkert et sådant system kan genkende tastetryk."
+            "Prototypen er en lille boks med en Raspberry Pi 5, en INMP441-mikrofon og en fysisk knap. Man trykker på knappen, skriver på tastaturet og trykker igen for at stoppe optagelsen. Optagelse og hardwarestyring er skrevet i C.",
+            "I Python bliver lydoptagelsen klippet op i ét udsnit for hvert tastetryk, hvor både nedtryk og slip ses i signalet. Hvert udsnit omdannes til et mel-spektrogram, som et convolutional neural network (CNN) i PyTorch klassificerer til sandsynligheder for de enkelte taster.",
+            "Til sidst matcher en post-processing-del tastsandsynlighederne mod en ordliste over almindelige adgangskoder for at finde det mest sandsynlige ord."
           ]
         },
         {
-          title: "Status",
+          title: "Resultater",
           paragraphs: [
-            "Projektet er i gang på 3. semester og er ikke afsluttet endnu. Derfor er der ingen offentlig demo eller repo-link."
+            "På den færdige prototype var første gæt rigtigt for 76,3 % af tastetrykkene, og den rigtige tast lå i top tre for 86,8 %. Tallene er målt på fem testoptagelser af almindelige adgangskoder (abc123, blink182, password, princess og sunshine).",
+            "Når sandsynlighederne blev matchet mod en liste over almindelige adgangskoder, kom den rigtige adgangskode først hver gang, så længe alle tastetryk blev fundet i opdelingen og adgangskoden stod på listen. Selv når enkelte bogstaver blev gættet forkert, for eksempel to forkerte bogstaver i password, rettede opslaget det tilbage til det rigtige ord."
+          ]
+        },
+        {
+          title: "Begrænsninger",
+          paragraphs: [
+            "Modellen var stærkt afhængig af akustikken i rummet. En model trænet i ét rum ramte 58,1 % af tasterne rigtigt i samme rum, men faldt til 12,9 % på biblioteket. Hvert nyt rum krævede derfor sine egne træningsoptagelser.",
+            "Gendannelse af hele adgangskoder kræver desuden, at segmenteringen fanger alle tastetryk, og at adgangskoden findes på ordlisten. Systemet er en studieprototype til at belyse risikoen ved akustiske side-channels."
           ]
         }
       ],
       features: [
-        "Raspberry Pi-opsætning",
-        "INMP441-mikrofon",
-        "Lydoptagelse og signalbehandling",
-        "Klassifikation med PyTorch",
-        "Sikkerhedsperspektiv på side-channels"
+        "Raspberry Pi 5 med INMP441-mikrofon og optageknap",
+        "Lydoptagelse og hardwarestyring i C",
+        "Opdeling i enkelte tastetryk og mel-spektrogrammer",
+        "CNN-klassifikation i Python og PyTorch",
+        "Post-processing med opslag mod adgangskodeliste",
+        "76,3 % top-1 og 86,8 % top-3 nøjagtighed på prototypen"
       ],
       links: [],
-      note: "Projektet er i gang og har ikke et offentligt repo endnu."
+      note: "Gruppeprojekt på 3. semester på AAU København. Koden ligger i et privat gruppe-repo, så der er ingen offentlig demo eller repo-link."
     },
     en: {
       tag: "P3, AAU",
       title: "P3",
       displayTitle: "Acoustic keystroke recognition",
-      description: "An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.",
-      period: "2026",
-      status: "In progress",
-      tech: ["Python", "PyTorch", "Raspberry Pi", "INMP441", "Signal processing"],
+      description: "A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.",
+      period: "September to December 2026",
+      status: "Study project",
+      tech: ["C", "Python", "PyTorch", "Raspberry Pi 5", "INMP441", "Signal processing"],
       sections: [
         {
           title: "The problem",
           paragraphs: [
-            "The project investigates whether acoustic signals from keystrokes can be used to identify which keys are being pressed. It is a security project exploring side-channel information from sound."
+            "Every key on a keyboard sounds slightly different. For our 3rd semester P3 project at Aalborg University Copenhagen, we investigated whether sound alone is enough to determine what was typed. It is a security project exploring acoustic side-channels, where audio leaks input without access to the computer itself."
           ]
         },
         {
-          title: "The solution",
+          title: "How it works",
           paragraphs: [
-            "We record audio with an INMP441 microphone on a Raspberry Pi and work with signal processing and classification in PyTorch. The goal is to evaluate how reliably such a system can recognize keystrokes."
+            "The prototype is a small enclosure housing a Raspberry Pi 5, an INMP441 microphone, and a physical button. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.",
+            "In Python, the recording is segmented into one clip per keystroke, where both the key press and release show up in the signal. Each clip is converted into a mel spectrogram and passed to a convolutional neural network (CNN) in PyTorch that outputs probabilities for each key.",
+            "Finally, a post-processing step matches the per-key probabilities against a list of common passwords to find the most likely candidate."
           ]
         },
         {
-          title: "Status",
+          title: "Results",
           paragraphs: [
-            "The project is currently underway during the 3rd semester and is not finished yet. There is no public demo or repository link yet."
+            "On the final prototype, the first guess was right for 76.3% of keystrokes, and the right key was among the top three for 86.8%. These numbers were measured across five test recordings of common passwords (abc123, blink182, password, princess, and sunshine).",
+            "Matched against a list of common passwords, the right password ranked first every time, as long as every keystroke was detected during segmentation and the password appeared in the list. Even when individual letters were misclassified, such as two wrong letters in password, dictionary matching recovered the right word."
+          ]
+        },
+        {
+          title: "Limitations",
+          paragraphs: [
+            "The model depended heavily on room acoustics. A model trained in one room predicted 58.1% of keys correctly there, but dropped to 12.9% in the library. Each new room therefore required its own training recordings.",
+            "Full password recovery also requires segmentation to catch every key press and the password to be present in the wordlist. The system is a study prototype built to evaluate acoustic side-channel risk."
           ]
         }
       ],
       features: [
-        "Raspberry Pi setup",
-        "INMP441 microphone",
-        "Audio recording and signal processing",
-        "Classification with PyTorch",
-        "Side-channel security perspective"
+        "Raspberry Pi 5 with INMP441 microphone and record button",
+        "Audio capture and hardware control in C",
+        "Per-keystroke segmentation and mel spectrograms",
+        "CNN classification in Python and PyTorch",
+        "Post-processing with common password list matching",
+        "76.3% top-1 and 86.8% top-3 accuracy on the final prototype"
       ],
       links: [],
-      note: "The project is still in progress and does not have a public repository yet."
+      note: "3rd semester group project at AAU Copenhagen. The code lives in a private group repository, so there is no public demo or repository link."
     }
   },
   {

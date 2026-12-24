@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1673078505244c2d84f6eac9004c266e"}'></script><!-- End Cloudflare Web Analytics -->
-  <meta name="description" content="An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.">
+  <meta name="description" content="A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.">
   <link rel="canonical" href="https://williamlarsen.dk/en/projects/p3/">
   <link rel="alternate" hreflang="da" href="https://williamlarsen.dk/projekter/p3/">
   <link rel="alternate" hreflang="en" href="https://williamlarsen.dk/en/projects/p3/">
   <link rel="alternate" hreflang="x-default" href="https://williamlarsen.dk/projekter/p3/">
   <meta property="og:title" content="Acoustic keystroke recognition | William Larsen">
-  <meta property="og:description" content="An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.">
+  <meta property="og:description" content="A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.">
   <meta property="og:image" content="https://williamlarsen.dk/image.png">
   <meta property="og:image:width" content="2400">
   <meta property="og:image:height" content="1260">
@@ -21,7 +21,7 @@
   <meta property="og:locale:alternate" content="da_DK">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Acoustic keystroke recognition | William Larsen">
-  <meta name="twitter:description" content="An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.">
+  <meta name="twitter:description" content="A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.">
   <meta name="twitter:image" content="https://williamlarsen.dk/image.png">
   <meta name="twitter:image:alt" content="William Larsen, cybersecurity and software development">
   <meta name="theme-color" content="#131517">
@@ -38,7 +38,7 @@
   "@type": "SoftwareApplication",
   "name": "P3",
   "url": "https://williamlarsen.dk/en/projects/p3/",
-  "description": "An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.",
+  "description": "A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.",
   "applicationCategory": "SecurityApplication",
   "operatingSystem": "Web",
   "isAccessibleForFree": true,
@@ -106,35 +106,44 @@
     <div class="case-body">
       <p class="page-kicker">P3, AAU</p>
       <h1>Acoustic keystroke recognition</h1>
-      <p class="lead">An ongoing study project on acoustic keystroke recognition using a Raspberry Pi, an INMP441 microphone, and PyTorch.</p>
+      <p class="lead">A prototype that listens to someone typing and predicts the keys pressed. Built for P3 with a Raspberry Pi 5, an INMP441 microphone, C, and a neural network in PyTorch.</p>
       <div class="meta-row">
-        <span class="meta-chip wip">In progress</span>
-        <span class="meta-chip">2026</span>
+        <span class="meta-chip study">Study project</span>
+        <span class="meta-chip">September to December 2026</span>
       </div>
-      <p class="stack-line">Python, PyTorch, Raspberry Pi, INMP441, Signal processing</p>
+      <p class="stack-line">C, Python, PyTorch, Raspberry Pi 5, INMP441, Signal processing</p>
 <section class="case-section">
   <h2>The problem</h2>
-  <p>The project investigates whether acoustic signals from keystrokes can be used to identify which keys are being pressed. It is a security project exploring side-channel information from sound.</p>
+  <p>Every key on a keyboard sounds slightly different. For our 3rd semester P3 project at Aalborg University Copenhagen, we investigated whether sound alone is enough to determine what was typed. It is a security project exploring acoustic side-channels, where audio leaks input without access to the computer itself.</p>
 </section>
 <section class="case-section">
-  <h2>The solution</h2>
-  <p>We record audio with an INMP441 microphone on a Raspberry Pi and work with signal processing and classification in PyTorch. The goal is to evaluate how reliably such a system can recognize keystrokes.</p>
+  <h2>How it works</h2>
+  <p>The prototype is a small enclosure housing a Raspberry Pi 5, an INMP441 microphone, and a physical button. You press the button, type on the keyboard, and press it again to stop recording. Audio capture and hardware control are written in C.</p>
+  <p>In Python, the recording is segmented into one clip per keystroke, where both the key press and release show up in the signal. Each clip is converted into a mel spectrogram and passed to a convolutional neural network (CNN) in PyTorch that outputs probabilities for each key.</p>
+  <p>Finally, a post-processing step matches the per-key probabilities against a list of common passwords to find the most likely candidate.</p>
 </section>
 <section class="case-section">
-  <h2>Status</h2>
-  <p>The project is currently underway during the 3rd semester and is not finished yet. There is no public demo or repository link yet.</p>
+  <h2>Results</h2>
+  <p>On the final prototype, the first guess was right for 76.3% of keystrokes, and the right key was among the top three for 86.8%. These numbers were measured across five test recordings of common passwords (abc123, blink182, password, princess, and sunshine).</p>
+  <p>Matched against a list of common passwords, the right password ranked first every time, as long as every keystroke was detected during segmentation and the password appeared in the list. Even when individual letters were misclassified, such as two wrong letters in password, dictionary matching recovered the right word.</p>
+</section>
+<section class="case-section">
+  <h2>Limitations</h2>
+  <p>The model depended heavily on room acoustics. A model trained in one room predicted 58.1% of keys correctly there, but dropped to 12.9% in the library. Each new room therefore required its own training recordings.</p>
+  <p>Full password recovery also requires segmentation to catch every key press and the password to be present in the wordlist. The system is a study prototype built to evaluate acoustic side-channel risk.</p>
 </section>
 <section class="case-section">
   <h2>Features</h2>
   <ul class="feature-list">
-    <li>Raspberry Pi setup</li>
-    <li>INMP441 microphone</li>
-    <li>Audio recording and signal processing</li>
-    <li>Classification with PyTorch</li>
-    <li>Side-channel security perspective</li>
+    <li>Raspberry Pi 5 with INMP441 microphone and record button</li>
+    <li>Audio capture and hardware control in C</li>
+    <li>Per-keystroke segmentation and mel spectrograms</li>
+    <li>CNN classification in Python and PyTorch</li>
+    <li>Post-processing with common password list matching</li>
+    <li>76.3% top-1 and 86.8% top-3 accuracy on the final prototype</li>
   </ul>
 </section>
-<p class="note">The project is still in progress and does not have a public repository yet.</p>
+<p class="note">3rd semester group project at AAU Copenhagen. The code lives in a private group repository, so there is no public demo or repository link.</p>
 
       <a class="back-link" href="/en/projects/">Back to projects</a>
     </div>
