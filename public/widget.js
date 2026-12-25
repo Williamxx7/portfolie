@@ -10,7 +10,9 @@
   var script = document.currentScript;
   var ENDPOINT = script && script.dataset.endpoint;
   var isEn = ((script && script.dataset.lang) || document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
-  var CONTACT = (script && script.dataset.contact) || (isEn ? "https://williamlarsen.dk/en/#contact" : "https://williamlarsen.dk/#kontakt");
+  var DEFAULT_CONTACT = isEn ? "https://williamlarsen.dk/en/#contact" : "https://williamlarsen.dk/#kontakt";
+  var rawContact = (script && script.dataset.contact) || DEFAULT_CONTACT;
+  var CONTACT = /^(https?:\/\/|\/)/i.test(rawContact) ? rawContact : DEFAULT_CONTACT;
   var HIDE_BUTTON = script && script.dataset.hideButton === "true";
   var PIXEL_TRIGGER = script && script.dataset.pixelTrigger === "true";
   var STR = isEn ? {

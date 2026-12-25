@@ -26,6 +26,17 @@ function fotoAssetPath(pathname) {
   return `/fotografi${pathname}`;
 }
 
+function secureRedirect(url) {
+  return new Response(null, {
+    status: 301,
+    headers: {
+      Location: url,
+      "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -37,7 +48,7 @@ export default {
       const target = new URL(request.url);
       target.protocol = "https:";
       target.hostname = MAIN_HOST;
-      return Response.redirect(target.toString(), 301);
+      return secureRedirect(target.toString());
     }
 
     // Photography now lives on its own subdomain.
@@ -48,7 +59,7 @@ export default {
         target.hostname = FOTO_HOST;
         const rest = url.pathname.replace(/^\/fotografi/, "");
         target.pathname = rest || "/";
-        return Response.redirect(target.toString(), 301);
+        return secureRedirect(target.toString());
       }
       const target = new URL(request.url);
       target.pathname = fotoAssetPath(url.pathname);
@@ -62,7 +73,7 @@ export default {
       target.hostname = FOTO_HOST;
       const rest = url.pathname.replace(/^\/fotografi/, "");
       target.pathname = rest || "/";
-      return Response.redirect(target.toString(), 301);
+      return secureRedirect(target.toString());
     }
 
     return env.ASSETS.fetch(request);
